@@ -1,5 +1,9 @@
 # BioTrans-Audit
 
+English | [中文](README.zh-CN.md)
+
+[![tests](https://github.com/oliverde9527/biotrans-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/oliverde9527/biotrans-audit/actions/workflows/ci.yml)
+
 A local, rule-based gate that checks English → Chinese translations of clinical-trial and drug-label text, and holds back the paragraphs it cannot trust.
 
 **中文摘要**：大模型翻译临床文本，读起来通顺，却可能把 `mg/kg` 写成 `mg/m²`、把两组的数字对调，或漏掉“无统计学意义”里的“无”。本项目用一套写死的规则逐段比对原文和译文，查数字、单位、否定和术语；有严重问题的段隔离，拿不准的段转人工。目前只有开发集诊断和一次验证集诊断，没有真人评审，正式评测没有运行，所以不说译文质量达到什么程度。
@@ -126,6 +130,8 @@ Source documents, model translations, the evaluation sets and their lists, and i
 | `tests/test_gate_v053.py` | how one rule was tested, including the misses left in |
 | `glossary/core_v0.5.yaml` | controlled terms with forbidden renderings |
 | `src/biotrans_audit/split_guard.py` | how evaluation data is kept from being read by accident |
+
+This repository is generated from a private working repository by an allowlist export and is not edited by hand, so each release is one commit. The rules every change must keep are in [`INVARIANTS.md`](INVARIANTS.md).
 
 The rules, tests and documents were written with AI coding agents under one project lead.
 

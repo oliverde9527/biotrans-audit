@@ -1,6 +1,6 @@
 {
- "generated_at_utc": "2026-12-26T13:06:36Z",
- "allowlist_sha256": "e64d2e22664fb41b8a11ede22eded014f76547a2a75c14dc1922e04317a4ae43",
+ "generated_at_utc": "2026-12-26T14:36:12Z",
+ "allowlist_sha256": "4e627d53eb9bd7d432ca5db9311742cb245bfcc9ed482314d3bbc317aec4a5c2",
  "ready": true,
  "scrub": {
   "identifier_replacements": 2,
@@ -10,8 +10,16 @@
  },
  "files": [
   {
+   "path": ".github/workflows/ci.yml",
+   "sha256": "536e3bc80ac1052175c6b0ee907add31f54481647bf7dc585e51124995d46ce2"
+  },
+  {
    "path": "CHANGELOG.md",
    "sha256": "b6262e572d0b1b78beeb5f1b665660fbc358148693e1ecad79e57c1a5144bee1"
+  },
+  {
+   "path": "INVARIANTS.md",
+   "sha256": "5a9feab9af0db484032abfd2c221c253a1cdf171a43ae9b371adfdee93a9cfba"
   },
   {
    "path": "LICENSE",
@@ -27,7 +35,11 @@
   },
   {
    "path": "README.md",
-   "sha256": "d0d11cc787dc21252552524740f0a00eecf673d135c319cce845bcd627bf6627"
+   "sha256": "16185232df89a2369cbe87f1aeb6cb5b2fe9108a4c452b4c13db764b67f7a4f3"
+  },
+  {
+   "path": "README.zh-CN.md",
+   "sha256": "2a43532717edc53115276e25794cd5afe525006ce339ad6483ec62c2af0269fe"
   },
   {
    "path": "REUSE.toml",
