@@ -1,0 +1,266 @@
+{
+ "generated_at_utc": "2026-12-26T13:06:36Z",
+ "allowlist_sha256": "e64d2e22664fb41b8a11ede22eded014f76547a2a75c14dc1922e04317a4ae43",
+ "ready": true,
+ "scrub": {
+  "identifier_replacements": 2,
+  "name_replacements": 57,
+  "renamed_paths": 0,
+  "literal_rewrites": 1
+ },
+ "files": [
+  {
+   "path": "CHANGELOG.md",
+   "sha256": "b6262e572d0b1b78beeb5f1b665660fbc358148693e1ecad79e57c1a5144bee1"
+  },
+  {
+   "path": "LICENSE",
+   "sha256": "b444127f70a364a02da0de03f20fe2659d9cd07d2059ca0632f594d6451341fe"
+  },
+  {
+   "path": "LICENSES/Apache-2.0.txt",
+   "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+   "path": "LICENSES/LicenseRef-ClinicalTrials.gov-Terms.txt",
+   "sha256": "efbf2068d22b03165fc268aedbc5e5919e9e1d2fa02fa299555c1c38c1a15d86"
+  },
+  {
+   "path": "README.md",
+   "sha256": "d0d11cc787dc21252552524740f0a00eecf673d135c319cce845bcd627bf6627"
+  },
+  {
+   "path": "REUSE.toml",
+   "sha256": "fe565b4c6b76d1499737b0c4569706e9d45ee614f95620d52249ed983175d329"
+  },
+  {
+   "path": "WALKTHROUGH.md",
+   "sha256": "aa68058726f49213319c542e36f2438d76a8756402b9db71d2a7f84f9fa4d7e1"
+  },
+  {
+   "path": "examples/NCT04601857/anchor_table.csv",
+   "sha256": "7f90d95cebfecf6b5780b25363a20b997db3948bd69175550d15fbd5ce1cb859"
+  },
+  {
+   "path": "examples/NCT04601857/audit_page.md",
+   "sha256": "11f1ab5b2aaadb1355f59296b39b42242a8c61aed8a109eff6d949ef092b72f9"
+  },
+  {
+   "path": "examples/NCT04601857/study_page.md",
+   "sha256": "bcba5dd59ae611d0469d769cd7a604f60a07345ed3bea90b4989d555fa712ad3"
+  },
+  {
+   "path": "examples/README.md",
+   "sha256": "6cf6060d06406a63800e455b63932b4a6af4ff0be9f087e25cc03ab13057a419"
+  },
+  {
+   "path": "glossary/abbrev_senses_v0.5.yaml",
+   "sha256": "29ec32cfeaa2ed893be4fd8e9f71332b6f32fdae5f7856e81d8ab4529fb92455"
+  },
+  {
+   "path": "glossary/core_v0.3.yaml",
+   "sha256": "6e3c902dddf28985a21e0f9d184fe5e3017a8840a0e179445a058ad55580c126"
+  },
+  {
+   "path": "glossary/core_v0.4.yaml",
+   "sha256": "7d060d4503caae92db4be283cc333db587794cd946082d2bb2ec4e201df6cb27"
+  },
+  {
+   "path": "glossary/core_v0.5.yaml",
+   "sha256": "48629d7e1de7aa10b089f3c0b8352959bca746ba22e7fa7a55d7216cce9981fa"
+  },
+  {
+   "path": "models/profiles.yaml",
+   "sha256": "0566c49080651ec911e65bf4cf6655a8f1cb803d1eab1865c80f50751883c08b"
+  },
+  {
+   "path": "protocols/evaluation_protocol_v1.md",
+   "sha256": "6a75816a21b050092cf2ba48e7585fa8feb189a4dce0031969fb6a08812533ad"
+  },
+  {
+   "path": "protocols/evaluation_protocol_v1.yaml",
+   "sha256": "135f03bad6dbbc1559545fff38dbe23f089f85afa6f33fb957289e188d2995d3"
+  },
+  {
+   "path": "pyproject.toml",
+   "sha256": "e933941f7dcc59323207d2a67e733b24617bb0f6e8c9640adf92e68357d25412"
+  },
+  {
+   "path": "scripts/build_human_eval_html.py",
+   "sha256": "90f57b3d1df6839d68d038c55bc670c2ee94fd8282af31b64cbff8eca885613f"
+  },
+  {
+   "path": "src/biotrans_audit/__init__.py",
+   "sha256": "1d42c9348d704cd4aef39215b84f0444290b806868eeb58cbf5083cd0ce0ed3e"
+  },
+  {
+   "path": "src/biotrans_audit/aligner.py",
+   "sha256": "987959301ef73f8877a2b886ebec80b2a0f86a737473ea90212594de7ccae8c6"
+  },
+  {
+   "path": "src/biotrans_audit/batch.py",
+   "sha256": "9c6d4f7071600d3f6b6652e9c35aaebb7df6819a47cab5471ccb3c4cdb0e8b15"
+  },
+  {
+   "path": "src/biotrans_audit/benchmark_compare.py",
+   "sha256": "7d659588384f9464b4fe9a53ece579c3cdda07f9791f23b03dccd626ae30b1bd"
+  },
+  {
+   "path": "src/biotrans_audit/cli.py",
+   "sha256": "15c40dee358262d14e927636ccb4f7f4bd1c16fdde8f1e45bffac742c71c45a6"
+  },
+  {
+   "path": "src/biotrans_audit/corpus_validator.py",
+   "sha256": "4939eae63a041e7ce83cf43f024704262a1d1e98fd06cf9d135a4c118e45f668"
+  },
+  {
+   "path": "src/biotrans_audit/eval_protocol.py",
+   "sha256": "18fadc204508d2a8db3ffbaaf5cc804a732d885cf563c99a57672a27fe559ebc"
+  },
+  {
+   "path": "src/biotrans_audit/gate.py",
+   "sha256": "98968ed24cd2fdbdd7ffb3ef6aa33650c00354bc80905279f95379e228a78113"
+  },
+  {
+   "path": "src/biotrans_audit/glossary.py",
+   "sha256": "e0833422d5591b035f6d92eb42f83ffb08e98a2a853468215714841803a8a337"
+  },
+  {
+   "path": "src/biotrans_audit/html_report.py",
+   "sha256": "4ba48b8845ee0e784dd3d23b526fd08556fed1e4ebf517eb96c7e812604bb6a6"
+  },
+  {
+   "path": "src/biotrans_audit/ingest.py",
+   "sha256": "beac7501ad8146867db59aac86dc6412883d17dc60c0ec932f487ec8e828dc8b"
+  },
+  {
+   "path": "src/biotrans_audit/model_probe.py",
+   "sha256": "d2a3f76334b3d18fec890dd2cc1f384b800050f2cd568f52546e634850f353bb"
+  },
+  {
+   "path": "src/biotrans_audit/mqm_eval.py",
+   "sha256": "206610080cfe2dd71c0a9c5ff54c0ed08cf0658ca73afe08a97209804e9d9395"
+  },
+  {
+   "path": "src/biotrans_audit/provenance.py",
+   "sha256": "9e2eca719a9137b89c562da8fd37a5e7d1c8f002f1092abd1e11304d92caa8c1"
+  },
+  {
+   "path": "src/biotrans_audit/review.py",
+   "sha256": "75afe647bffdcfef0a09c52835f81b04da3210c44da4b0204b264d7330e647a7"
+  },
+  {
+   "path": "src/biotrans_audit/segmenter.py",
+   "sha256": "1e9420bf8dc3cc03466ada819954a3bb95b76b7cdf60d563ce88c48a19ec69a7"
+  },
+  {
+   "path": "src/biotrans_audit/split_guard.py",
+   "sha256": "e0420ac45c24e76c07fc6e482962a627e9caaf2c5f60d926209706e6d4425c6a"
+  },
+  {
+   "path": "src/biotrans_audit/stats.py",
+   "sha256": "436a5e0eda9b1dfba3ce5ad1f79d7bad764b620824cf134ad008c4d8f0951a9e"
+  },
+  {
+   "path": "src/biotrans_audit/study_guide.py",
+   "sha256": "45365e515a0d0219853a3f3f06477f7febed165a563389f7c3b472085d370576"
+  },
+  {
+   "path": "src/biotrans_audit/translator.py",
+   "sha256": "7ac48a30a57986a4d808efff70e467441dbd9c49f6ae7959f4a616d2df8aa4a1"
+  },
+  {
+   "path": "tests/conftest.py",
+   "sha256": "de626828d2aecc5a51c713f40f2f73722b2c72b3f87d6751a36d26dea4bcc3e6"
+  },
+  {
+   "path": "tests/test_gate_smoke.py",
+   "sha256": "aea59ef1819d3251d8175f0fc3f1dd763929e9317f8818433b02b883794757d6"
+  },
+  {
+   "path": "tests/test_gate_v051.py",
+   "sha256": "d4945b466dcbb2b2d0df793306ae86daee37d1b197415709c466852868bc300c"
+  },
+  {
+   "path": "tests/test_gate_v052.py",
+   "sha256": "69fd933d845daa0860a66cdd2c46a3fbb2193d88aa6cd45f9221aa8820bff4f9"
+  },
+  {
+   "path": "tests/test_gate_v053.py",
+   "sha256": "1da6256bcb64b33fd8b4f97468f458f1617124faaf49a45a066b341603143a52"
+  },
+  {
+   "path": "tests/test_gate_v054_overlap.py",
+   "sha256": "fa436e696a791ce9c520d29de8fd09c0f1079d9555751bf4e32e18442457cdd3"
+  },
+  {
+   "path": "tests/test_guide_semantic_binding.py",
+   "sha256": "972a9259452352881a2c279dc02fdd57dcc9dae8eaf86d5c026bea1c7208cf26"
+  },
+  {
+   "path": "tests/test_inn_class_gate.py",
+   "sha256": "d48e245202c0e30acc6474ea198d56004c15e93764e18f151bb1413a895c8937"
+  },
+  {
+   "path": "tests/test_s6_profiles_ctx.py",
+   "sha256": "8e65501ec4ca928f76da3953317a01bd55e68e15d370c697c88a8224ecdb351d"
+  },
+  {
+   "path": "tests/test_split_guard_metadata_only.py",
+   "sha256": "4cbef175cb5cff52e239dbc1a58c69849a70211eb0dfa0cc6f93387c6eb60bbd"
+  },
+  {
+   "path": "tests/test_stage15_gate_fixes.py",
+   "sha256": "9882406b250c5fd414ca945c6ff819546c9ea6e6321ed479802fea1c66319a59"
+  },
+  {
+   "path": "tests/test_stage3_ops.py",
+   "sha256": "217ecc23ef5c10354edfc55c085680d5296600cdf48dfe2561757dc65b0bb826"
+  },
+  {
+   "path": "tests/test_stage_a1_inst_trans.py",
+   "sha256": "e3c20984c0e01bfa99a93dfa6161d8c4b86bd8fe0be0e0e5ff4792bcc077e1da"
+  },
+  {
+   "path": "tests/test_stage_a2_tiered_glossary.py",
+   "sha256": "3299666d3ea6745dd3243850d45b9e80c4f022712e9a790fc7eb167f406e22ce"
+  },
+  {
+   "path": "tests/test_stage_a3_gate_v3_traps.py",
+   "sha256": "ee2bf809ed6620ea0884501069d3bf2c8e47ec9c3cacf1426d6437faab240334"
+  },
+  {
+   "path": "tests/test_stage_a4_mqm_eval.py",
+   "sha256": "9ca86c4710f79d1a27c925c51bfc4c908b6dc4b2b331221e77715478203a6a2b"
+  },
+  {
+   "path": "tests/test_stage_b1_remediation.py",
+   "sha256": "327817ec6b6e280e1f389a807d1c93ad6e5b9cc42bd87b46ecb8cd5cd22fb906"
+  },
+  {
+   "path": "tests/test_stage_b1_round2.py",
+   "sha256": "32c0466194b5864321960a2d031578564f3a43e3cc04365d46b2ebdf23865222"
+  },
+  {
+   "path": "tests/test_step1_adapters_and_gate_v2.py",
+   "sha256": "69307a04a5be3879e7133e21dde99b998de0d77ad487cc31be908cb0ee4c52e5"
+  },
+  {
+   "path": "tests/test_step2_offline_pipeline.py",
+   "sha256": "7f800eb104332af4a1cfbafc00dd952ec3e47957462c931d264ce41b0d3946df"
+  },
+  {
+   "path": "tests/test_study_guide.py",
+   "sha256": "97ff60301abfbbd191d06a50c016dc9162670c11d9d1b968c27b1726b2c15f52"
+  },
+  {
+   "path": "tests/test_translator_cli_decoding.py",
+   "sha256": "e9bb1a378b9821fe51d6b22285dec6a182bab4022bb7ff47339c6ebeb5562e49"
+  },
+  {
+   "path": "walkthrough.py",
+   "sha256": "01468a91f00215f31404c5adedb3f79af3a7364274cea4018c44bc41b5d9afae"
+  }
+ ],
+ "problem_counts": {}
+}

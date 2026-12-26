@@ -1,0 +1,6 @@
+Registry data in the files marked with this identifier comes from ClinicalTrials.gov
+(as processed on 17 December 2026, not updated since) and is used under that site's
+Terms and Conditions: https://clinicaltrials.gov/about-site/terms-conditions
+
+The data was excerpted and translated here. This file is a pointer, not a copy of
+those terms; read them at the address above before reusing the registry data.

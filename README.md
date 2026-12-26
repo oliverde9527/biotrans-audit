@@ -1,0 +1,132 @@
+# BioTrans-Audit
+
+A local, rule-based gate that checks English → Chinese translations of clinical-trial and drug-label text, and holds back the paragraphs it cannot trust.
+
+**中文摘要**：大模型翻译临床文本，读起来通顺，却可能把 `mg/kg` 写成 `mg/m²`、把两组的数字对调，或漏掉“无统计学意义”里的“无”。本项目用一套写死的规则逐段比对原文和译文，查数字、单位、否定和术语；有严重问题的段隔离，拿不准的段转人工。目前只有开发集诊断和一次验证集诊断，没有真人评审，正式评测没有运行，所以不说译文质量达到什么程度。
+
+## The problem
+
+A bad clinical translation rarely looks bad. It reads smoothly while one unit, one number or one "not" has changed. A reader who only sees the Chinese cannot tell, and asking a second model to judge adds another opinion, not a check that can be repeated. This project tests what plain, repeatable rules can catch before a person reads the text.
+
+## How it works
+
+```
+English source (.txt)
+   |  split into paragraphs, each with a fixed anchor: P001, P002, ...
+   v
+Local translation model  <--  controlled glossary (EN term -> preferred / forbidden ZH)
+   |
+   v
+Alignment check --- a paragraph is missing, extra or empty ---> whole document refused
+   |
+   v
+Rule gate, paragraph by paragraph
+   numbers · units and schedules · values tied to the right arm · negation and
+   statistical qualifiers · comparison direction · controlled terms
+   |
+   +-- HARD_FAIL ................ quarantined
+   +-- WARN needing review ...... held for a person to rule on (logged)
+   +-- PASS / minor WARN ........ released; this means "no rule fired", not "correct"
+   |
+   v
+Report (JSON / HTML) with SHA-256 fingerprints of source, glossary and model settings
+```
+
+The gate makes no model calls. The same input gives the same result, and every finding names the rule and the evidence.
+
+## Try it (no model and no data download)
+
+Python 3.10 or newer. Installing fetches a few packages from PyPI; after that the example runs offline. From the repository root:
+
+```bash
+python -m pip install -e . pytest
+```
+
+Save this as `demo.py`. The sentences are made up; the third column shows what went wrong.
+
+```python
+from biotrans_audit.aligner import verify_alignment
+from biotrans_audit.gate import run_audit_gate
+from biotrans_audit.glossary import load_glossary
+from biotrans_audit.provenance import ProvenanceBundle
+from biotrans_audit.segmenter import Segment
+
+GLOSSARY = "glossary/core_v0.5.yaml"
+CASES = [  # English, Chinese, what was done to the Chinese
+    ("The ORR was 60% in the treatment group and 20% in the control group.",
+     "治疗组的客观缓解率为60%，对照组为20%。", "faithful"),
+    ("The ORR was 60% in the treatment group and 20% in the control group.",
+     "治疗组的客观缓解率为20%，对照组为60%。", "arms swapped"),
+    ("Patients received 5.4 mg/kg Q3W.", "患者每3周接受 5.4 mg/m2 给药。", "unit changed"),
+    ("The hazard ratio was 0.68.", "风险比为0.86。", "digits swapped"),
+    ("The difference was not statistically significant.", "差异具有统计学意义。", "negation lost"),
+]
+source = [Segment(f"P{i:03d}", en) for i, (en, _, _) in enumerate(CASES, 1)]
+target = {f"P{i:03d}": zh for i, (_, zh, _) in enumerate(CASES, 1)}
+report = run_audit_gate(verify_alignment(source, target), load_glossary(GLOSSARY),
+                        ProvenanceBundle.build(GLOSSARY, GLOSSARY, {"model": "none"}))
+for seg, (_, _, note) in zip(report.segments, CASES):
+    print(f"[{seg.status}] {seg.seg_id} {note}: {', '.join(sorted({f.rule for f in seg.findings})) or '-'}")
+```
+
+```bash
+python demo.py
+```
+
+You should see one `PASS` line for the faithful sentence and four `HARD_FAIL` lines, each naming the rule that fired.
+
+To translate and check your own file you need a local OpenAI-compatible server (LM Studio or llama.cpp) with a model from `models/profiles.yaml` loaded:
+
+```bash
+python -m biotrans_audit.cli --input your_text.txt --profile index-translate-9b
+```
+
+[`examples/`](examples/) shows a finished reading page and audit page built from one ClinicalTrials.gov record (data as processed on 17 December 2026), excerpted and translated under that site's terms. It was written by an AI model, not by this program.
+
+[`WALKTHROUGH.md`](WALKTHROUGH.md) follows nine more made-up sentences from the finding back to the rule and the glossary entry, including two known misses.
+
+## Tests
+
+```bash
+python -m pytest -q
+```
+
+When this copy was exported (25 December 2026): 590 passed, 73 skipped, 6 expected failures, 0 failed. They cover the gate rules (made-up sentence pairs: faithful, wrong, and look-alikes that must stay quiet), alignment, model adapters against a fake server, batch and resume, the hold-out guard, and the scoring code. Tests that need files not published here are skipped and say which file is missing. The expected failures are gate misses already known; they stay in the suite as such. Passing tests say the code does what was written down, not that a translation is right.
+
+## What has been measured
+
+Development set / diagnostic, except the row marked as validation. The machine did the flagging; nobody judged the translations.
+
+| What | Result | Read it as |
+|---|---|---|
+| Three local models plus one control setup, on a computer with 8 GB of GPU memory | 0 failed runs; 15 documents, 184 paragraphs each | the pipeline runs end to end; 12 abstracts and 3 registry results, no drug labels |
+| Paragraphs flagged HARD_FAIL (gate v0.5.2, glossary in the prompt) | Index-Translate-9B 5/184, Qwen3.6-35B-A3B 3/184, Qwen4-35B-A3B 1/184 | machine flags, not a model ranking; the same samples were used to find and to fix rule errors |
+| One run on the validation set with a locked configuration (gate v0.5.4, glossary v0.5, Index-Translate-9B) | 529 documents, 3,261 paragraphs: 141 HARD_FAIL, 341 WARN, 2,779 PASS; 0 of 529 documents failed to process | validation set / diagnostic; machine flags, no human judgment; passed paragraphs were not spot-checked, so how many errors got through is unknown; 526 abstracts and 3 registry results, no drug labels |
+| Two rounds of made-up sentences with swapped numbers, written by a reviewing AI model that had not seen the rules | missed 1 of 6, then 2 of 8 | the gate still leaks; the kind missed in round one was fixed before round two, so the two rounds tested different versions |
+| Agreement between two AI reviewers on "is there a critical error" | Cohen's kappa 0.57 on 60 units; the bar set beforehand was 0.60 | below the bar, so formal scoring was paused; this is not human agreement |
+
+## Limits
+
+- **No human review.** No outside bilingual reviewer has taken part, the checks planned for the project lead were dropped, and there is no independent arbitration.
+- **No formal evaluation.** The validation set was run once, on 25 December 2026, as a diagnostic only. The formal evaluation in [`protocols/`](protocols/evaluation_protocol_v1.md) has not been run and the hold-out set stays sealed, because without human reviewers no error rate can be obtained.
+- **The gate version here, v0.5.4, is a candidate.** It was locked for the validation diagnostic only. Of the two AI models asked to sign off, one agreed with conditions; the other rejected two earlier drafts and was not sent the final one. The project lead decided to proceed. That decision does not extend to the formal evaluation.
+- **Known gaps.** Two numbers of the same kind can trade places unnoticed (say, a response rate and a disease control rate). Units it does not know, wrong clinical inference and awkward paraphrase are outside its rules. An abbreviation used in the wrong sense is often missed when the source never spells it out.
+- **English → Chinese only**, built with trial abstracts, registry results and label text in mind. The model runs above contained no label text.
+- **It is not a compliance tool.** The SHA-256 values show whether inputs changed. They are not electronic signatures.
+
+## What is not in this repository
+
+Source documents, model translations, the evaluation sets and their lists, and internal work records. Publisher abstracts are copyrighted and cannot be passed on; publishing evaluation lists would spoil them. Names of protected sets inside the code were replaced by neutral labels when this copy was generated. `RELEASE_MANIFEST.json` lists every file with its hash.
+
+## Where to look first
+
+| File | Why |
+|---|---|
+| `src/biotrans_audit/gate.py` | all gate rules |
+| `tests/test_gate_v053.py` | how one rule was tested, including the misses left in |
+| `glossary/core_v0.5.yaml` | controlled terms with forbidden renderings |
+| `src/biotrans_audit/split_guard.py` | how evaluation data is kept from being read by accident |
+
+The rules, tests and documents were written with AI coding agents under one project lead.
+
+License: Apache-2.0.

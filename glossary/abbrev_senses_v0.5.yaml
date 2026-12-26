@@ -1,0 +1,2588 @@
+# What the abbreviations of the glossary can mean. Input of scripts/build_glossary_v05.py; edit here, not in core_v0.5.yaml.
+# level: common / rare / none = how usual a second meaning is in clinical texts, as far as we know. An abbreviation of up to four letters
+#        (no digit or hyphen), or one with a known second meaning, counts as the glossary term only with positive evidence: its full name somewhere in
+#        the document, a telling use (own_at) or telling words (own_words). Without any it stays open, whether or not another
+#        meaning is listed here. A spelling-out in the source decides for every level.
+# own_names: further spellings of the glossary meaning; open_names: spelled out and still open; own_at / at: wording that contains
+# the abbreviation; own_words / words: telling words around it (regular expressions); zh: renderings of the other meaning.
+# Written from general knowledge of the field and checked against development documents only (dev_control.dev_only()).
+version: 0.5.0
+abbreviations:
+  PFS:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_at:
+    - (?:[Mm]edian|improved|longer|prolonged|\d-(?:year|month|yr)|landmark)\s+(?:\w+\s+){0,2}?PFS\b
+    - \bPFS\s+(?:rates?|benefits?|events?|HRs?|at\s+\d)
+    - \bPFS\b[^.;]{0,60}\b(?:months?|hazard ratio|HR)\b
+    - \b(?:PFS|OS|DFS|EFS|RFS|ORR|DCR|DOR|DoR)\b\s*(?:,|and|or|/)\s*(?:and\s+)?PFS\b
+    - \bPFS\b\s*(?:,|and|or|/)\s*(?:and\s+)?(?:PFS|OS|DFS|EFS|RFS|ORR|DCR|DOR|DoR)\b
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  mPFS:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_at:
+    - (?:[Mm]edian|improved|longer|prolonged|\d-(?:year|month|yr)|landmark)\s+(?:\w+\s+){0,2}?mPFS\b
+    - \bmPFS\s+(?:rates?|benefits?|events?|HRs?|at\s+\d)
+    - \bmPFS\b[^.;]{0,60}\b(?:months?|hazard ratio|HR)\b
+    - \b(?:PFS|OS|DFS|EFS|RFS|ORR|DCR|DOR|DoR)\b\s*(?:,|and|or|/)\s*(?:and\s+)?mPFS\b
+    - \bmPFS\b\s*(?:,|and|or|/)\s*(?:and\s+)?(?:PFS|OS|DFS|EFS|RFS|ORR|DCR|DOR|DoR)\b
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  OS:
+    level: common
+    reason: 眼科里是左眼（OD/OS/OU）
+    own_at:
+    - (?:[Mm]edian|improved|longer|prolonged|\d-(?:year|month|yr))\s+OS\b
+    - \bOS\s+(?:rates?|benefits?|events?|data|HR|analys[ie]s|curves?)\b
+    - \b(?:PFS|DFS|EFS|RFS|ORR|iDFS|IDFS)\b\s*(?:,|and|or|/|&)\s*(?:and\s+)?OS\b
+    - \bOS\b\s*(?:,|and|or|/|&)\s*(?:and\s+)?(?:PFS|DFS|EFS|RFS|ORR)\b
+    own_words:
+    - (?i)survival|\bPFS\b|\bdeaths?\b|\bdied\b|mortality|hazard ratio
+    other_senses:
+    - en: left eye
+      names:
+      - (?i)oculus sinister|\bleft eyes?\b
+      at:
+      - \bO[DU]\b[^.;]{0,40}\bOS\b|\bOS\b[^.;]{0,40}\bO[DU]\b
+      - \bOS\s+eyes?\b
+      - \beyes?\s*[(,]?\s*OS\b
+      - \bOS\b\s*(?:was|of|:|=)?\s*20/\d+
+      words:
+      - (?i)visual acuity|\bO[DU]\b|intraocular|\bretina|macula|ophthalm|\beyes?\b|fundus|\bcornea|slit[- ]lamp
+      zh:
+      - 左眼
+    - en: osteosarcoma
+      names:
+      - (?i)osteosarcomas?
+      at: []
+      words: []
+      zh:
+      - 骨肉瘤
+  mOS:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_at:
+    - (?:[Mm]edian|improved|longer|prolonged|\d-(?:year|month|yr)|landmark)\s+(?:\w+\s+){0,2}?mOS\b
+    - \bmOS\s+(?:rates?|benefits?|events?|HRs?|at\s+\d)
+    - \bmOS\b[^.;]{0,60}\b(?:months?|hazard ratio|HR)\b
+    - \b(?:PFS|OS|DFS|EFS|RFS|ORR|DCR|DOR|DoR)\b\s*(?:,|and|or|/)\s*(?:and\s+)?mOS\b
+    - \bmOS\b\s*(?:,|and|or|/)\s*(?:and\s+)?(?:PFS|OS|DFS|EFS|RFS|ORR|DCR|DOR|DoR)\b
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  ORR:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_names:
+    - overall remission rate
+    - objective remission rate
+    own_at:
+    - \b(?:confirmed|best|overall|objective|[Mm]edian)\s+ORR\b
+    - \b(?:PFS|OS|ORR|DCR|DOR|DoR|CBR|pCR|TTR)\b\s*(?:,|and|or|/)\s*(?:and\s+)?ORR\b
+    - \bORR\b\s*(?:,|and|or|/)\s*(?:and\s+)?(?:PFS|OS|ORR|DCR|DOR|DoR|CBR|TTR)\b
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  DoR:
+    level: rare
+    reason: δ 阿片受体
+    own_names:
+    - duration of objective response
+    - duration of overall response
+    - response duration
+    other_senses:
+    - en: delta opioid receptor
+      names:
+      - (?i)opioid
+      at: []
+      words:
+      - (?i)opioid
+      zh:
+      - 阿片受体
+    own_at:
+    - \b(?:confirmed|best|overall|objective|[Mm]edian)\s+DoR\b
+    - \b(?:PFS|OS|ORR|DCR|DOR|DoR|CBR|pCR|TTR)\b\s*(?:,|and|or|/)\s*(?:and\s+)?DoR\b
+    - \bDoR\b\s*(?:,|and|or|/)\s*(?:and\s+)?(?:PFS|OS|ORR|DCR|DOR|DoR|CBR|TTR)\b
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  DOR:
+    level: rare
+    reason: δ 阿片受体
+    own_names:
+    - duration of objective response
+    - duration of overall response
+    - response duration
+    other_senses:
+    - en: delta opioid receptor
+      names:
+      - (?i)opioid
+      at: []
+      words:
+      - (?i)opioid
+      zh:
+      - 阿片受体
+    own_at:
+    - \b(?:confirmed|best|overall|objective|[Mm]edian)\s+DOR\b
+    - \b(?:PFS|OS|ORR|DCR|DOR|DoR|CBR|pCR|TTR)\b\s*(?:,|and|or|/)\s*(?:and\s+)?DOR\b
+    - \bDOR\b\s*(?:,|and|or|/)\s*(?:and\s+)?(?:PFS|OS|ORR|DCR|DOR|DoR|CBR|TTR)\b
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  DCR:
+    level: rare
+    reason: 泪囊鼻腔吻合术
+    own_names:
+    - disease-control rate
+    other_senses:
+    - en: dacryocystorhinostomy
+      names:
+      - (?i)dacryo
+      at: []
+      words:
+      - (?i)lacrimal|nasolacrimal
+      zh:
+      - 泪囊
+    own_at:
+    - \b(?:confirmed|best|overall|objective|[Mm]edian)\s+DCR\b
+    - \b(?:PFS|OS|ORR|DCR|DOR|DoR|CBR|pCR|TTR)\b\s*(?:,|and|or|/)\s*(?:and\s+)?DCR\b
+    - \bDCR\b\s*(?:,|and|or|/)\s*(?:and\s+)?(?:PFS|OS|ORR|DCR|DOR|DoR|CBR|TTR)\b
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  CR:
+    level: common
+    reason: 可指肌酐（Cr 大写时）、控释剂型
+    own_names:
+    - complete remission
+    - complete tumour response
+    - complete metabolic response
+    - complete haematologic response
+    - complete cytogenetic response
+    own_at:
+    - \bCR\b\s*(?:,|/|and|or|\+|&)\s*(?:and\s+)?(?:n?PR|CRi|CRh|VGPR|sCR|SD)\b
+    - \b(?:PR|CRi|sCR|VGPR)\b\s*(?:,|/|and|or|\+|&)\s*CR\b
+    - \bCR\s+rates?\b
+    - (?:achieved|attained|had|confirmed|reached)\s+(?:an?\s+)?CR\b
+    own_words:
+    - (?i)\bresponders?\b|objective response|tumou?r response|best (?:overall )?response|RECIST|remission|\bORR\b|\btumou?rs?\b|\bMRD\b|leuk|lymphoma|myeloma|\bPR\b|response
+    other_senses:
+    - en: creatinine
+      names:
+      - (?i)\bcreatinine\b
+      at:
+      - (?i:serum|plasma|urine|urinary)\s+CR\b
+      - \bCR\s+(?:clearance|levels?)\b
+      - \bCR\b\s*(?:[<>≤≥=]|of|was)?\s*\d+(?:\.\d+)?\s*(?:mg/dL|[µμu]mol)
+      words:
+      - (?i)creatinine|\bBUN\b|urea nitrogen
+      zh:
+      - 肌酐
+    - en: controlled release
+      names:
+      - (?i)controlled[- ]release
+      at:
+      - \bCR\s+(?:tablets?|capsules?|formulations?)\b
+      - \b(?:paroxetine|zolpidem|oxycodone|carvedilol|metformin|pregabalin)\s+CR\b
+      words:
+      - (?i)extended[- ]release|formulation
+      zh:
+      - 控释
+  PR:
+    level: common
+    reason: 可指孕激素受体、心电图 PR 间期、脉率
+    own_names:
+    - partial remission
+    - partial tumour response
+    own_at:
+    - \b(?:CR|CRi|VGPR)\b\s*(?:,|/|and|or|\+|&)\s*(?:and\s+)?PR\b
+    - \bPR\b\s*(?:,|/|and|or|\+|&)\s*(?:and\s+)?(?:SD|CR|PD)\b
+    - (?:achieved|attained|had|confirmed|unconfirmed|reached)\s+(?:an?\s+)?PR\b
+    own_words:
+    - (?i)\bresponders?\b|objective response|tumou?r response|best (?:overall )?response|RECIST|remission|\bORR\b|\bSD\b|\bCR\b|partial
+    other_senses:
+    - en: progesterone receptor
+      names:
+      - (?i)progesterone[- ]receptors?
+      at:
+      - \b(?:ER|HER2)\b\s*(?:,|/|and/or|and|or|-|\+)\s*(?:and\s+)?PR\b
+      - \bPR\b\s*(?:,|/|and/or|and|or)\s*(?:and\s+)?(?:ER|HER2)\b
+      - \bPR[-\s]?(?:positiv\w*|negativ\w*|status|expression)\b
+      - \bPR\s*[+−-](?![\d\w])
+      words:
+      - (?i)o?estrogen[- ]receptor|progesterone|hormone[- ]receptor
+      zh:
+      - 孕激素受体
+      - 孕酮受体
+    - en: PR interval
+      names:
+      - (?i)\bPR[- ]interval
+      at:
+      - \bPR[-\s](?:intervals?|prolongation|segment)\b
+      words:
+      - (?i)electrocardiogra|\bECG\b|\bQRS\b|\bQTc?\b
+      zh:
+      - PR间期
+      - PR 间期
+    - en: pulse rate
+      names:
+      - (?i)\bpulse rate
+      at: []
+      words:
+      - (?i)\bpulse rate|respiratory rate
+      zh:
+      - 脉率
+      - 脉搏
+  SD:
+    level: common
+    reason: 统计里是标准差，远比疾病稳定常见；动物实验里是 SD 大鼠
+    own_at:
+    - \b(?:CR|PR)\b\s*(?:,|/|and|or|\+|&)\s*(?:and\s+)?SD\b
+    - \bSD\b\s*(?:,|/|and|or|\+|&)\s*(?:and\s+)?(?:PD|PR)\b
+    - (?:achieved|durable|prolonged|best response of)\s+(?:an?\s+)?SD\b
+    own_words:
+    - (?i)RECIST|\bPR\b|\bPD\b|best (?:overall )?response|disease control|tumou?r|objective response
+    other_senses:
+    - en: standard deviation
+      names:
+      - (?i)standard deviations?
+      at:
+      - (?i:\bmeans?\b)[^.;]{0,60}\bSDs?\b
+      - ±[^.;]{0,20}\bSD\b
+      - \d\s*[(\[]\s*SD\b
+      - \bSDs?\s+(?:of|below|above|from|scores?|units?)\b
+      - \bSD\s*[=:]
+      words:
+      - (?i)\bmeans?\b|±|standard error
+      zh:
+      - 标准差
+      - 标准偏差
+    - en: Sprague-Dawley rat
+      names:
+      - (?i)sprague[- ]dawley
+      at:
+      - \bSD\s+rats?\b
+      words:
+      - (?i)\brats?\b
+      zh:
+      - SD大鼠
+      - SD 大鼠
+  PD:
+    level: common
+    reason: 可指药效学、帕金森病、腹膜透析、程序性死亡蛋白
+    own_names:
+    - disease progression
+    - progression of disease
+    own_at:
+    - \bSD\b\s*(?:,|/|and|or|\+|&)\s*(?:and\s+)?PD\b
+    - \bPD\b\s*(?:,|/|and|or|\+|&)\s*(?:and\s+)?(?:SD|PR|death)\b
+    - \b(?:until|radiographic|confirmed|experienced|developed)\s+(?:an?\s+)?PD\b
+    own_words:
+    - (?i)RECIST|\btumou?rs?\b|\bSD\b|\bPR\b|best (?:overall )?response|progress|lesion|chemotherapy|cancer|carcinoma
+    other_senses:
+    - en: pharmacodynamics
+      names:
+      - (?i)pharmacodynamics?
+      at:
+      - \bPKs?\b\s*(?:/|,|and|or|&|-|–)\s*(?:and\s+)?PD\b
+      - \bPD\b\s*(?:/|,|and|or|&|-|–)\s*(?:and\s+)?PK\b
+      - \bPD\s+(?:thresholds?|effects?|markers?|biomarkers?|responses?|parameters?|end\s?points?|models?|modell?ing|activity|data|analys[ie]s|profiles?|assessments?|samples?)\b
+      words:
+      - (?i)pharmacodynam|pharmacokinetic|\bPK\b|receptor occupancy|concentrations?\b
+      zh:
+      - 药效学
+      - 药效动力学
+    - en: Parkinson's disease
+      names:
+      - (?i)parkinson['’]?s?\s+disease
+      at: []
+      words:
+      - (?i)parkinson|levodopa|dyskinesia|\bUPDRS\b|motor fluctuation
+      zh:
+      - 帕金森
+    - en: peritoneal dialysis
+      names:
+      - (?i)peritoneal dialysis
+      at:
+      - \bPD\s+(?:catheters?|solutions?)\b
+      words:
+      - (?i)peritoneal|h(?:a)?emodialysis
+      zh:
+      - 腹膜透析
+    - en: programmed death
+      names:
+      - (?i)programmed (?:cell )?death
+      at: []
+      words: []
+      zh:
+      - 程序性死亡
+  DFS:
+    level: rare
+    reason: 糖尿病足综合征
+    other_senses:
+    - en: diabetic foot
+      names:
+      - (?i)diabetic foot
+      at: []
+      words:
+      - (?i)foot|ulcer
+      zh:
+      - 糖尿病足
+    own_at:
+    - (?:[Mm]edian|improved|longer|prolonged|\d-(?:year|month|yr)|landmark)\s+(?:\w+\s+){0,2}?DFS\b
+    - \bDFS\s+(?:rates?|benefits?|events?|HRs?|at\s+\d)
+    - \bDFS\b[^.;]{0,60}\b(?:months?|hazard ratio|HR)\b
+    - \b(?:PFS|OS|DFS|EFS|RFS|ORR|DCR|DOR|DoR)\b\s*(?:,|and|or|/)\s*(?:and\s+)?DFS\b
+    - \bDFS\b\s*(?:,|and|or|/)\s*(?:and\s+)?(?:PFS|OS|DFS|EFS|RFS|ORR|DCR|DOR|DoR)\b
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  EFS:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_at:
+    - (?:[Mm]edian|improved|longer|prolonged|\d-(?:year|month|yr)|landmark)\s+(?:\w+\s+){0,2}?EFS\b
+    - \bEFS\s+(?:rates?|benefits?|events?|HRs?|at\s+\d)
+    - \bEFS\b[^.;]{0,60}\b(?:months?|hazard ratio|HR)\b
+    - \b(?:PFS|OS|DFS|EFS|RFS|ORR|DCR|DOR|DoR)\b\s*(?:,|and|or|/)\s*(?:and\s+)?EFS\b
+    - \bEFS\b\s*(?:,|and|or|/)\s*(?:and\s+)?(?:PFS|OS|DFS|EFS|RFS|ORR|DCR|DOR|DoR)\b
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  pCR:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_names:
+    - pathological complete remission
+    - pathological CR
+    - pathologic CR
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression|neoadjuvant|patholog
+  BICR:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_words:
+    - (?i)assess|review|RECIST|blinded|investigator|central
+  BIRC:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_words:
+    - (?i)assess|review|RECIST|blinded|investigator|central
+  INV:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_words:
+    - (?i)assess|review|RECIST|blinded|investigator|central
+  HR:
+    level: common
+    reason: 可指激素受体、心率、高分辨率成像、同源重组
+    own_names:
+    - risk ratio
+    - relative risk
+    - hazard rate
+    - hazards ratio
+    - adjusted hazard ratio
+    - subdistribution hazard ratio
+    own_at:
+    - \bHRs?\b[^.;\d]{0,25}\d{1,2}[.·]\d
+    - \bHRs?\s*[=:]?\s*\(?\s*95\s*%
+    - \b(?:adjusted|stratified|unstratified|pooled)\s+HRs?\b
+    - \bHRs?\s*[(\[,;]?\s*95\s*%
+    own_words:
+    - (?i)hazard|95\s*%\s*(?:CI|confidence)|\bCox\b|survival
+    other_senses:
+    - en: hormone receptor
+      names:
+      - (?i)hormone[- ]receptors?
+      at:
+      - \bHR\)?[-\s]?(?:positiv\w*|negativ\w*|status|expression|low)\b
+      - \bHR\)?\s*[+−-](?![\d\w])
+      - \bHR\s*\+\s*/
+      words:
+      - (?i)hormone[- ]receptor|\bHER2\b|o?estrogen receptor
+      zh:
+      - 激素受体
+    - en: heart rate
+      names:
+      - (?i)\bheart[- ]rate
+      at:
+      - \b(?:resting|maximum|mean|target)\s+HR\b(?![^.;]{0,20}\d?[.·]\d)
+      - \bHR\b[^.;]{0,20}\b(?:bpm|beats)\b
+      words:
+      - (?i)heart rate|\bbpm\b|beats per minute|bradycardia|tachycardia|blood pressure
+      zh:
+      - 心率
+    - en: high-resolution
+      names:
+      - (?i)high[- ]resolution
+      at:
+      - \bHR-?(?:p?QCT|CT|MRI)\b
+      words: []
+      zh:
+      - 高分辨
+    - en: homologous recombination
+      names:
+      - (?i)homologous[- ]recombination
+      at:
+      - \bHR[- ](?:repair|deficien\w+|proficien\w+)\b
+      words:
+      - (?i)\bBRCA|\bPARP\b|homologous
+      zh:
+      - 同源重组
+  CI:
+    level: rare
+    reason: 心脏指数、认知障碍、脑梗死；几乎总是置信区间
+    own_words:
+    - (?i)\d\s*%
+    other_senses:
+    - en: cardiac index
+      names:
+      - (?i)cardiac index|cognitive impairment|cerebral infarction|cochlear implant|contraindicat
+      at:
+      - \bCI\b[^.;]{0,15}\d(?:\.\d+)?\s*L/min
+      words:
+      - (?i)cardiac index|cardiac output
+      zh:
+      - 心脏指数
+      - 心指数
+    own_at:
+    - \d\s*%\s*(?:\w+[- ]){0,2}CIs?\b
+    - \bCIs?\s*[\[(:=,]?\s*[-−–]?\d
+    - \bCIs?\s+(?i:for|of|around|excluded?|includ\w+|cross\w*|width|limits?|bounds?)\b
+  mDoR:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_at:
+    - \b(?:confirmed|best|overall|objective|[Mm]edian)\s+mDoR\b
+    - \b(?:PFS|OS|ORR|DCR|DOR|DoR|CBR|pCR|TTR)\b\s*(?:,|and|or|/)\s*(?:and\s+)?mDoR\b
+    - \bmDoR\b\s*(?:,|and|or|/)\s*(?:and\s+)?(?:PFS|OS|ORR|DCR|DOR|DoR|CBR|TTR)\b
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  mDOR:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_at:
+    - \b(?:confirmed|best|overall|objective|[Mm]edian)\s+mDOR\b
+    - \b(?:PFS|OS|ORR|DCR|DOR|DoR|CBR|pCR|TTR)\b\s*(?:,|and|or|/)\s*(?:and\s+)?mDOR\b
+    - \bmDOR\b\s*(?:,|and|or|/)\s*(?:and\s+)?(?:PFS|OS|ORR|DCR|DOR|DoR|CBR|TTR)\b
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  CBR:
+    level: none
+    reason: 没有常见的第二种意思
+    other_senses:
+    - en: cost-benefit ratio
+      names:
+      - (?i)cost[- ]benefit
+      at: []
+      words: []
+      zh:
+      - 成本
+    own_at:
+    - \b(?:confirmed|best|overall|objective|[Mm]edian)\s+CBR\b
+    - \b(?:PFS|OS|ORR|DCR|DOR|DoR|CBR|pCR|TTR)\b\s*(?:,|and|or|/)\s*(?:and\s+)?CBR\b
+    - \bCBR\b\s*(?:,|and|or|/)\s*(?:and\s+)?(?:PFS|OS|ORR|DCR|DOR|DoR|CBR|TTR)\b
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  MPR:
+    level: common
+    reason: 可指药物持有率、多平面重建
+    own_names:
+    - major pathologic responses
+    own_at:
+    - \bp?CR\b\s*(?:,|/|and|or)\s*MPR\b
+    - \bMPR\b\s*(?:,|/|and|or)\s*pCR\b
+    own_words:
+    - (?i)patholog|neoadjuvant|\bpCR\b|resect|tumou?r|surgery
+    other_senses:
+    - en: medication possession ratio
+      names:
+      - (?i)medication possession
+      at: []
+      words:
+      - (?i)adheren|refill|persistence|claims
+      zh:
+      - 持有率
+    - en: multiplanar reconstruction
+      names:
+      - (?i)multi-?planar
+      at: []
+      words:
+      - (?i)\bCT\b|reconstruct
+      zh:
+      - 多平面
+  IDFS:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_at:
+    - (?:[Mm]edian|improved|longer|prolonged|\d-(?:year|month|yr)|landmark)\s+(?:\w+\s+){0,2}?IDFS\b
+    - \bIDFS\s+(?:rates?|benefits?|events?|HRs?|at\s+\d)
+    - \bIDFS\b[^.;]{0,60}\b(?:months?|hazard ratio|HR)\b
+    - \b(?:PFS|OS|DFS|EFS|RFS|ORR|DCR|DOR|DoR)\b\s*(?:,|and|or|/)\s*(?:and\s+)?IDFS\b
+    - \bIDFS\b\s*(?:,|and|or|/)\s*(?:and\s+)?(?:PFS|OS|DFS|EFS|RFS|ORR|DCR|DOR|DoR)\b
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  iDFS:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_at:
+    - (?:[Mm]edian|improved|longer|prolonged|\d-(?:year|month|yr)|landmark)\s+(?:\w+\s+){0,2}?iDFS\b
+    - \biDFS\s+(?:rates?|benefits?|events?|HRs?|at\s+\d)
+    - \biDFS\b[^.;]{0,60}\b(?:months?|hazard ratio|HR)\b
+    - \b(?:PFS|OS|DFS|EFS|RFS|ORR|DCR|DOR|DoR)\b\s*(?:,|and|or|/)\s*(?:and\s+)?iDFS\b
+    - \biDFS\b\s*(?:,|and|or|/)\s*(?:and\s+)?(?:PFS|OS|DFS|EFS|RFS|ORR|DCR|DOR|DoR)\b
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  RFS:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_at:
+    - (?:[Mm]edian|improved|longer|prolonged|\d-(?:year|month|yr)|landmark)\s+(?:\w+\s+){0,2}?RFS\b
+    - \bRFS\s+(?:rates?|benefits?|events?|HRs?|at\s+\d)
+    - \bRFS\b[^.;]{0,60}\b(?:months?|hazard ratio|HR)\b
+    - \b(?:PFS|OS|DFS|EFS|RFS|ORR|DCR|DOR|DoR)\b\s*(?:,|and|or|/)\s*(?:and\s+)?RFS\b
+    - \bRFS\b\s*(?:,|and|or|/)\s*(?:and\s+)?(?:PFS|OS|DFS|EFS|RFS|ORR|DCR|DOR|DoR)\b
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  TTR:
+    level: common
+    reason: 可指转甲状腺素蛋白、治疗范围内时间、至复发时间
+    own_names:
+    - time to objective response
+    - time to first response
+    - time-to-response
+    - time to initial response
+    own_at:
+    - \b(?:DOR|DoR|ORR)\b\s*(?:,|and|or|/|&)\s*(?:and\s+)?TTR\b
+    - \bTTR\b\s*(?:,|and|or|/|&)\s*(?:and\s+)?(?:DOR|DoR|ORR)\b
+    own_words:
+    - (?i)\bresponders?\b|objective response|tumou?r response|best (?:overall )?response|RECIST|remission|\bORR\b
+    other_senses:
+    - en: transthyretin
+      names:
+      - (?i)trans-?thyretin
+      at:
+      - \bTTR[-\s](?:stabili[sz]\w*|amyloid\w*|tetramers?|proteins?|genes?|mutations?|variants?|levels?|concentrations?|silenc\w*|knockdown|reductions?|lowering|specific|FAP|CM|PN|production|synthesis|kinetic\w*)\b
+      - \b(?i:serum|plasma|hereditary|wild-type|variant|mutant|circulating|unbound)\s+TTR\b
+      words:
+      - (?i)transthyretin|amyloid|polyneuropathy|tafamidis|patisiran|inotersen|vutrisiran|acoramidis|eplontersen|diflunisal|\bATTR
+      zh:
+      - 转甲状腺素蛋白
+      - 转甲状腺素运载蛋白
+      - 甲状腺素转运蛋白
+    - en: time in therapeutic range
+      names:
+      - (?i)time (?:spent )?(?:with)?in (?:the )?therapeutic range
+      at:
+      - \bTTR\b\s*(?:was|of|=|:|[≥>≤<])?\s*\d+(?:\.\d+)?\s*%
+      words:
+      - (?i)warfarin|\bINR\b|international normali[sz]ed ratio|vitamin K antagonist
+      zh:
+      - 治疗范围内
+      - 治疗窗内
+      - 目标范围内
+    - en: time to recurrence
+      names:
+      - (?i)time to (?:tumou?r )?(?:recurrence|relapse|treatment)
+      at: []
+      words: []
+      zh:
+      - 至复发时间
+      - 至治疗时间
+  MRD:
+    level: rare
+    reason: 匹配的同胞供者
+    own_names:
+    - minimum residual disease
+    - measurable residual disease
+    - molecular residual disease
+    other_senses:
+    - en: matched related donor
+      names:
+      - (?i)matched related|matched-?related
+      at: []
+      words:
+      - (?i)unrelated donor|\bMUD\b|haploidentical
+      zh:
+      - 相合供者
+      - 同胞供者
+      - 亲缘供者
+    own_words:
+    - (?i)leuk|myeloma|lymphoma|remission|flow cytometry|sequencing|\bNGS\b|clonal|minimal residual|\bCR\b
+  MACE:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_names:
+    - major cardiovascular adverse events
+    - major adverse cardiac events
+    - major adverse cardiac and cerebrovascular events
+    own_words:
+    - (?i)cardio|infarction|stroke|\bdeath
+  MACE-3:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+  HbA1c:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_names:
+    - hemoglobin A1c
+    - glycated haemoglobin
+    - glycosylated haemoglobin
+  eGFR:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_words:
+    - (?i)albumin|kidney|renal|mL/min|mg/g|creatinine|\bCKD\b|proteinuri|nephropathy
+  UACR:
+    level: none
+    reason: 量表、标准或机构的专名
+    own_words:
+    - (?i)albumin|kidney|renal|mL/min|mg/g|creatinine|\bCKD\b|proteinuri|nephropathy
+  PASI:
+    level: none
+    reason: 量表、标准或机构的专名
+    own_words:
+    - (?i)psoria|\bIGA\b|\b(?:75|90|100)\b
+  FEV1:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+  ppFEV1:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_names:
+    - percentage of predicted FEV1
+    - percent predicted forced expiratory volume in 1 second
+    - percent predicted FEV1
+  SVR12:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+  HRQoL:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+  PRO:
+    level: none
+    reason: 没有常见的第二种意思；试验代号里也有 PRO
+    own_names:
+    - patient-reported outcome
+    - patient reported outcomes
+    other_senses:
+    - en: proline / prolactin
+      names:
+      - (?i)\bprolactin|\bproline
+      at: []
+      words: []
+      zh:
+      - 催乳素
+      - 脯氨酸
+    own_words:
+    - (?i)questionnaire|quality of life|patient-reported|symptom
+  ITT:
+    level: rare
+    reason: 胰岛素耐量试验
+    own_names:
+    - intention to treat
+    - intent to treat
+    other_senses:
+    - en: insulin tolerance test
+      names:
+      - (?i)insulin tolerance
+      at: []
+      words:
+      - (?i)insulin tolerance|hypoglyc(?:a)?emia-induced
+      zh:
+      - 胰岛素耐量
+    own_at:
+    - \bITT\s+(?i:populations?|analys[ie]s|sets?|cohorts?|principle|basis)\b
+    - \b(?:in|within|of|by)\s+(?:the\s+)?ITT\b(?=[^.;]{0,40}(?:population|analys))
+    own_words:
+    - (?i)randomi[sz]|analysis (?:set|population)|population|per-protocol|statistic
+  mITT:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_at:
+    - \bmITT\s+(?i:populations?|analys[ie]s|sets?|cohorts?|principle|basis)\b
+    - \b(?:in|within|of|by)\s+(?:the\s+)?mITT\b(?=[^.;]{0,40}(?:population|analys))
+    own_words:
+    - (?i)randomi[sz]|analysis (?:set|population)|population|per-protocol|statistic
+  FAS:
+    level: rare
+    reason: Fas 受体、脂肪酸合酶、胎儿酒精综合征
+    other_senses:
+    - en: Fas / fatty acid synthase
+      names:
+      - (?i)fatty acid synthase|f(?:o)?etal alcohol|Fas ligand
+      at:
+      - \bFAS[-\s]?(?:L\b|ligand|inhibitors?)
+      words:
+      - (?i)fatty acid|apoptosis
+      zh:
+      - 脂肪酸合
+    own_at:
+    - \bFAS\s+(?i:populations?|analys[ie]s|sets?|cohorts?|principle|basis)\b
+    - \b(?:in|within|of|by)\s+(?:the\s+)?FAS\b(?=[^.;]{0,40}(?:population|analys))
+    own_words:
+    - (?i)randomi[sz]|analysis (?:set|population)|population|per-protocol|statistic
+  PPS:
+    level: common
+    reason: 可指进展后生存期
+    own_names:
+    - per-protocol analysis set
+    - per protocol set
+    - per-protocol sets
+    own_words:
+    - (?i)per[- ]protocol|\bFAS\b|\bITT\b|\bSAS\b|analysis set|protocol deviation
+    other_senses:
+    - en: post-progression survival
+      names:
+      - (?i)post-?\s?progression survival
+      at: []
+      words:
+      - (?i)post-?\s?progression|\bOS\b
+      zh:
+      - 进展后生存
+    - en: palliative performance scale
+      names:
+      - (?i)palliative performance
+      at: []
+      words:
+      - (?i)palliative
+      zh:
+      - 姑息功能
+  SAS:
+    level: common
+    reason: 绝大多数是 SAS 统计软件
+    own_names:
+    - safety analysis population
+    own_words:
+    - (?i)safety (?:analysis|set|population)|\bFAS\b|\bPPS\b|at least one dose|full analysis set
+    other_senses:
+    - en: SAS software
+      names:
+      - (?i)statistical analysis (?:system|software)
+      at:
+      - \bSAS\b[^.;]{0,25}\b(?i:versions?|v\.?\s?\d|software|institute|release|studio|enterprise|proc)\b
+      - \bSAS\s*(?:\(|,)?\s*[vV]?\.?\d
+      - (?i:using|with|in)\s+SAS\b
+      words:
+      - (?i)\bCary\b|statistical software|\bR version|\bSPSS\b|\bStata\b
+      zh:
+      - SAS软件
+      - SAS 软件
+    - en: sleep apnea syndrome
+      names:
+      - (?i)sleep apn(?:o)?ea syndrome|subarachnoid|supravalvular
+      at: []
+      words: []
+      zh:
+      - 睡眠呼吸暂停
+  IQR:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_at:
+    - \bIQR\b\s*[\[(:=,]?\s*[-−–]?\d
+    - \(\s*IQR\b|\[\s*IQR\b
+    own_words:
+    - (?i)median|interquartile
+  NR:
+    level: common
+    reason: 可指未报告、无应答者
+    own_names:
+    - not yet reached
+    - not been reached
+    - did not reach
+    - not achieved
+    - not met
+    own_at:
+    - (?i:median|\bmOS\b|\bmPFS\b)[^.;]{0,60}\bNR\b
+    - \d\s*(?:-|–|to|,)\s*NR\b
+    - \bNR\b\s*(?:-|–|to|,)\s*(?:\d|NR|NE)
+    - \bNR\b\s*(?i:months?|mo\b|\(95)
+    own_words:
+    - (?i)95\s*%\s*CI|median|not (?:yet )?(?:been )?reached|not (?:estimable|evaluable)
+    other_senses:
+    - en: not reported
+      names:
+      - (?i)not (?:been )?reported
+      at: []
+      words:
+      - (?i)not reported
+      zh:
+      - 未报告
+      - 未报道
+      - 无数据
+      - 不适用
+    - en: non-responder
+      names:
+      - (?i)non-?\s?responders?|no response
+      at: []
+      words:
+      - (?i)non-?responders?
+      zh:
+      - 无应答
+      - 无缓解
+      - 未缓解
+    - en: nuclear receptor / not recorded
+      names:
+      - (?i)nuclear receptor|not recorded|not relevant|not recommended
+      at: []
+      words: []
+      zh: []
+  NE:
+    level: common
+    reason: 可指去甲肾上腺素、中性粒细胞弹性蛋白酶、未评估
+    own_names:
+    - not evaluable
+    - not estimated
+    - not evaluated
+    own_at:
+    - \d\s*(?:-|–|to|,)\s*NE\b
+    - \bNE\b\s*(?:-|–|to|,)\s*(?:\d|NE|NR)
+    - \b(?:SD|PD|PR|CR)\b[^.;]{0,20}\bNE\b
+    own_words:
+    - (?i)95\s*%\s*CI|median|not (?:yet )?(?:been )?reached|not (?:estimable|evaluable)
+    other_senses:
+    - en: norepinephrine
+      names:
+      - (?i)norepinephrine
+      at: []
+      words:
+      - (?i)norepinephrine|epinephrine|vasopressor|catecholamine
+      zh:
+      - 去甲肾上腺素
+    - en: not examined / not applicable
+      names:
+      - (?i)not (?:examined|applicable|done)
+      at: []
+      words: []
+      zh:
+      - 不适用
+    - en: neutrophil elastase
+      names:
+      - (?i)neutrophil elastase
+      at: []
+      words:
+      - (?i)elastase
+      zh:
+      - 中性粒细胞弹性蛋白酶
+  TEAE:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_names:
+    - treatment-emergent AE
+    - treatment emergent adverse event
+    own_at:
+    - (?i:grade)\s*(?:[≥>]\s*)?[1-5](?:\s*(?:or|to|-|–|/|and)\s*(?:[1-5]|higher|worse|greater))?\s+(?:\w+[- ]){0,2}TEAEs?\b
+    - \b(?i:serious|any|any-grade|common|frequent|fatal|related|emergent|drug-related|immune-related|most)\s+TEAEs?\b
+    - \bTEAEs?\s+(?i:leading|led|occurr\w+|were|was|resulting|of (?:any )?grade|that|in\s+≥?\s*\d|reported|requiring|profile)\b
+    own_words:
+    - (?i)adverse|tolerab|toxicit|treatment-(?:related|emergent)|discontinu\w+ (?:due|because|owing)|causality|pharmacovigilance
+  TRAE:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_at:
+    - (?i:grade)\s*(?:[≥>]\s*)?[1-5](?:\s*(?:or|to|-|–|/|and)\s*(?:[1-5]|higher|worse|greater))?\s+(?:\w+[- ]){0,2}TRAEs?\b
+    - \b(?i:serious|any|any-grade|common|frequent|fatal|related|emergent|drug-related|immune-related|most)\s+TRAEs?\b
+    - \bTRAEs?\s+(?i:leading|led|occurr\w+|were|was|resulting|of (?:any )?grade|that|in\s+≥?\s*\d|reported|requiring|profile)\b
+    own_words:
+    - (?i)adverse|tolerab|toxicit|treatment-(?:related|emergent)|discontinu\w+ (?:due|because|owing)|causality|pharmacovigilance
+  AE:
+    level: rare
+    reason: 急性加重（AE-IPF、AECOPD）、抗癫痫
+    own_names:
+    - adverse experiences
+    - adverse effects
+    - adverse effect
+    other_senses:
+    - en: acute exacerbation
+      names:
+      - (?i)acute exacerbations?|antiepileptic
+      at:
+      - \bAE[-\s](?:IPF|COPD|ILD)\b
+      words: []
+      zh:
+      - 急性加重
+    own_at:
+    - (?i:grade)\s*(?:[≥>]\s*)?[1-5](?:\s*(?:or|to|-|–|/|and)\s*(?:[1-5]|higher|worse|greater))?\s+(?:\w+[- ]){0,2}AEs?\b
+    - \b(?i:serious|any|any-grade|common|frequent|fatal|related|emergent|drug-related|immune-related|most)\s+AEs?\b
+    - \bAEs?\s+(?i:leading|led|occurr\w+|were|was|resulting|of (?:any )?grade|that|in\s+≥?\s*\d|reported|requiring|profile)\b
+    own_words:
+    - (?i)adverse|tolerab|toxicit|treatment-(?:related|emergent)|discontinu\w+ (?:due|because|owing)|causality|pharmacovigilance
+  ADR:
+    level: rare
+    reason: 阿霉素旧称
+    own_names:
+    - adverse reaction
+    - adverse reactions
+    other_senses:
+    - en: doxorubicin (Adriamycin)
+      names:
+      - (?i)adriamycin|doxorubicin
+      at: []
+      words:
+      - (?i)adriamycin
+      zh:
+      - 阿霉素
+      - 多柔比星
+    own_at:
+    - (?i:grade)\s*(?:[≥>]\s*)?[1-5](?:\s*(?:or|to|-|–|/|and)\s*(?:[1-5]|higher|worse|greater))?\s+(?:\w+[- ]){0,2}ADRs?\b
+    - \b(?i:serious|any|any-grade|common|frequent|fatal|related|emergent|drug-related|immune-related|most)\s+ADRs?\b
+    - \bADRs?\s+(?i:leading|led|occurr\w+|were|was|resulting|of (?:any )?grade|that|in\s+≥?\s*\d|reported|requiring|profile)\b
+    own_words:
+    - (?i)adverse|tolerab|toxicit|treatment-(?:related|emergent)|discontinu\w+ (?:due|because|owing)|causality|pharmacovigilance
+  SAE:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_at:
+    - (?i:grade)\s*(?:[≥>]\s*)?[1-5](?:\s*(?:or|to|-|–|/|and)\s*(?:[1-5]|higher|worse|greater))?\s+(?:\w+[- ]){0,2}SAEs?\b
+    - \b(?i:serious|any|any-grade|common|frequent|fatal|related|emergent|drug-related|immune-related|most)\s+SAEs?\b
+    - \bSAEs?\s+(?i:leading|led|occurr\w+|were|was|resulting|of (?:any )?grade|that|in\s+≥?\s*\d|reported|requiring|profile)\b
+    own_words:
+    - (?i)adverse|tolerab|toxicit|treatment-(?:related|emergent)|discontinu\w+ (?:due|because|owing)|causality|pharmacovigilance
+  irAE:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_at:
+    - (?i:grade)\s*(?:[≥>]\s*)?[1-5](?:\s*(?:or|to|-|–|/|and)\s*(?:[1-5]|higher|worse|greater))?\s+(?:\w+[- ]){0,2}irAEs?\b
+    - \b(?i:serious|any|any-grade|common|frequent|fatal|related|emergent|drug-related|immune-related|most)\s+irAEs?\b
+    - \birAEs?\s+(?i:leading|led|occurr\w+|were|was|resulting|of (?:any )?grade|that|in\s+≥?\s*\d|reported|requiring|profile)\b
+    own_words:
+    - (?i)adverse|tolerab|toxicit|treatment-(?:related|emergent)|discontinu\w+ (?:due|because|owing)|causality|pharmacovigilance
+  SUSAR:
+    level: none
+    reason: 法规文件或流程的专名
+  DLT:
+    level: none
+    reason: 没有常见的第二种意思
+    other_senses:
+    - en: double lung transplant
+      names:
+      - (?i)lung transplant
+      at: []
+      words: []
+      zh:
+      - 肺移植
+    own_words:
+    - (?i)dose[- ](?:escalat|limiting|level|finding|expansion)|escalat|\b3\s?\+\s?3\b|phase 1|phase I\b|recommended (?:phase|dose)|\bRP2D\b|tolerated
+  MTD:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_names:
+    - maximally tolerated dose
+    own_words:
+    - (?i)dose[- ](?:escalat|limiting|level|finding|expansion)|escalat|\b3\s?\+\s?3\b|phase 1|phase I\b|recommended (?:phase|dose)|\bRP2D\b|tolerated
+  RP2D:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+  PK:
+    level: rare
+    reason: 丙酮酸激酶
+    other_senses:
+    - en: pyruvate kinase
+      names:
+      - (?i)pyruvate kinase|protein kinase|prekallikrein
+      at:
+      - \bPK\s+(?:deficiency|activators?)\b
+      words:
+      - (?i)pyruvate|h(?:a)?emolytic an(?:a)?emia
+      zh:
+      - 丙酮酸激酶
+    own_words:
+    - (?i)pharmacokinetic|\bC\s?max\b|\bAUC|half-life|concentration|exposure|clearance|dose[- ]proportional|steady state|population PK|\bPD\b|sampling|bioavailab|serum|plasma|\bprofiles?\b|parameters?|characteristics|dose
+      range
+  AUC:
+    level: common
+    reason: 可指 ROC 曲线、血小板聚集曲线、血糖等效应曲线下面积
+    own_names:
+    - area under the concentration-time curve
+    - area under the plasma concentration-time curve
+    - area under the serum concentration-time curve
+    - area under the concentration curve
+    - area under the plasma concentration curve
+    - area under the drug concentration-time curve
+    - area under the concentration versus time curve
+    - area under the time-concentration curve
+    - area under the plasma concentration versus time curve
+    open_names:
+    - area under the curve
+    - area under curve
+    own_at:
+    - (?i:carboplatin)[^.;]{0,80}\bAUC\b
+    - \bAUC\b\s*(?:of\s+)?[1-7](?:\.\d)?\s*(?:mg|min|\))
+    - \bC\s?max\b[^.;]{0,30}\bAUC\b
+    - \bAUC\b[^.;]{0,30}\bC\s?max\b
+    own_words:
+    - (?i)accumulation|dose range|\bPKs?\b|\bC\s?tau\b|\bC\s?max\b|\bC\s?(?:min|trough)\b|pharmacokinetic|\bexposure\b|half-life|clearance|concentrations?\b|carboplatin|steady
+      state|bioavailab|bioequivalen
+    other_senses:
+    - en: area under the ROC curve
+      names:
+      - (?i)receiver[- ]operating|\bROC\b
+      at:
+      - \bAUC\b\)?\s*(?:of|was|=|:|,)?\s*0?[.·]\d{2}
+      - (?i:area under (?:the )?curve)\s*(?:\(AUC\)\s*)?(?:of|was|=|:|,)?\s*0?[.·]\d{2}
+      words:
+      - (?i)receiver[- ]operating|\bROC\b|\bC-statistic|discriminat\w+|sensitivity and specificity|predictive (?:performance|accuracy)
+      zh:
+      - 受试者工作特征
+      - ROC曲线
+      - ROC 曲线
+    - en: area under a platelet aggregation curve
+      names:
+      - (?i)platelet|aggregation
+      at:
+      - (?i:aggregation|aggregometry)\s+AUC\b
+      words:
+      - (?i)platelet aggregat\w*|aggregometr\w*|\bADP\b|platelet reactivity|platelet function
+      zh:
+      - 聚集曲线
+    - en: area under an effect-time curve
+      names:
+      - (?i)glucose|insulin|glucagon|\bpain\b|FEV|viral load|C-peptide|triglyceride|cortisol|score|inhibition
+      at:
+      - \b(?i:glucose|insulin|glucagon|pain|FEV1|triglycerides?|C-peptide|cortisol|viral load)\s+AUC\b
+      - \bAUC\b[^.;]{0,20}\b(?i:for|of)\s+(?i:glucose|insulin|glucagon|pain|FEV1|triglycerides?|C-peptide|cortisol|viral load)\b
+      words:
+      - (?i)glucose tolerance|postprandial|meal test|\bOGTT\b|pain intensity
+      zh:
+      - 效应曲线
+      - 血糖曲线
+      - 疼痛曲线
+  AESI:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_at:
+    - (?i:grade)\s*(?:[≥>]\s*)?[1-5](?:\s*(?:or|to|-|–|/|and)\s*(?:[1-5]|higher|worse|greater))?\s+(?:\w+[- ]){0,2}AESIs?\b
+    - \b(?i:serious|any|any-grade|common|frequent|fatal|related|emergent|drug-related|immune-related|most)\s+AESIs?\b
+    - \bAESIs?\s+(?i:leading|led|occurr\w+|were|was|resulting|of (?:any )?grade|that|in\s+≥?\s*\d|reported|requiring|profile)\b
+    own_words:
+    - (?i)adverse|tolerab|toxicit|treatment-(?:related|emergent)|discontinu\w+ (?:due|because|owing)|causality|pharmacovigilance
+  ILD:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+    own_at:
+    - (?i:grade)\s*(?:[≥>]\s*)?[1-5](?:\s*(?:or|to|-|–|/|and)\s*(?:[1-5]|higher|worse|greater))?\s+(?:\w+[- ]){0,2}ILDs?\b
+    - \b(?i:serious|any|any-grade|common|frequent|fatal|related|emergent|drug-related|immune-related|most)\s+ILDs?\b
+    - \bILDs?\s+(?i:leading|led|occurr\w+|were|was|resulting|of (?:any )?grade|that|in\s+≥?\s*\d|reported|requiring|profile)\b
+    own_words:
+    - (?i)pneumonitis|interstitial|deruxtecan|respiratory|pulmonary fibrosis|\blungs?\b
+  CRS:
+    level: common
+    reason: 可指慢性鼻窦炎、肿瘤细胞减灭术
+    own_words:
+    - (?i)cytokine|\bCAR\b|\bICANS\b|neurotoxic|tocilizumab|bispecific|T-cell|step-up|\bgrade\s*[1-5]
+    other_senses:
+    - en: chronic rhinosinusitis
+      names:
+      - (?i)chronic (?:rhino)?-?sinusitis
+      at:
+      - \bCRS(?:wNP|sNP)\b
+      - \bCRS\s+(?:with(?:out)?\s+)nasal\b
+      words:
+      - (?i)rhinosinusitis|nasal|sinus\b|polyp
+      zh:
+      - 鼻窦炎
+    - en: cytoreductive surgery
+      names:
+      - (?i)cytoreductive surgery
+      at:
+      - \bCRS\b\s*(?:\+|/|and|plus|with)\s*HIPEC\b
+      words:
+      - (?i)HIPEC|cytoreducti|peritoneal
+      zh:
+      - 减灭术
+      - 细胞减灭
+  CTCAE:
+    level: none
+    reason: 量表、标准或机构的专名
+  IND:
+    level: rare
+    reason: 茚地那韦旧缩写
+    other_senses:
+    - en: indinavir
+      names:
+      - (?i)indinavir
+      at: []
+      words: []
+      zh:
+      - 茚地那韦
+    own_words:
+    - (?i)\bFDA\b|\bEMA\b|\bNMPA\b|submission|sponsor|regulat|\bICH\b|approval|application|protocol|inspection|compliance|guideline|consent|ethic|monitoring|committee|data
+  NDA:
+    level: rare
+    reason: 保密协议
+    other_senses:
+    - en: non-disclosure agreement
+      names:
+      - (?i)non-?disclosure
+      at: []
+      words:
+      - (?i)confidential
+      zh:
+      - 保密协议
+    own_words:
+    - (?i)\bFDA\b|\bEMA\b|\bNMPA\b|submission|sponsor|regulat|\bICH\b|approval|application|protocol|inspection|compliance|guideline|consent|ethic|monitoring|committee|data
+  BLA:
+    level: none
+    reason: 法规文件或流程的专名
+    own_words:
+    - (?i)\bFDA\b|\bEMA\b|\bNMPA\b|submission|sponsor|regulat|\bICH\b|approval|application|protocol|inspection|compliance|guideline|consent|ethic|monitoring|committee|data
+  CSR:
+    level: common
+    reason: 可指陈-施呼吸、中心性浆液性视网膜病变、类别转换重组
+    own_words:
+    - (?i)study report|protocol|sponsor|submission|regulatory|\bICH\b|appendix|section|dossier|\bIB\b|\bSAP\b
+    other_senses:
+    - en: Cheyne-Stokes respiration
+      names:
+      - (?i)cheyne[- ]stokes
+      at: []
+      words:
+      - (?i)cheyne|apn(?:o)?ea|ventilation
+      zh:
+      - 陈-施呼吸
+      - 潮式呼吸
+    - en: central serous retinopathy
+      names:
+      - (?i)central serous
+      at: []
+      words:
+      - (?i)retin|macula|serous
+      zh:
+      - 浆液性
+    - en: class-switch recombination
+      names:
+      - (?i)class[- ]switch
+      at: []
+      words:
+      - (?i)immunoglobulin|class[- ]switch
+      zh:
+      - 类别转换
+  IB:
+    level: common
+    reason: 常见于分期和试验期别（stage IB、phase IB），也指免疫印迹
+    own_words:
+    - (?i)investigator['’]?s? brochure|sponsor|protocol|\bICF\b|regulatory|safety information|reference safety
+    other_senses:
+    - en: stage / phase IB
+      names:
+      - (?i)stage IB|phase IB
+      at:
+      - (?i:stages?|phase|type|class|grade)\s+(?:[IV]+[ABC]?\s*(?:-|–|to|or|and|,|/)\s*)*IB\b
+      - \bIB\b\s*(?:-|–|to|or|and|,|/)\s*(?:[IV]+[ABC]?)\b
+      - \b[IV]+[ABC]?\s*(?:-|–|to|or|and|,|/)\s*IB\b
+      words:
+      - (?i)\bstages?\b|\bTNM\b|resect
+      zh:
+      - IB期
+      - ⅠB期
+      - IB 期
+    - en: immunoblot
+      names:
+      - (?i)immuno-?blot
+      at: []
+      words:
+      - (?i)blot|antibod\w+ to
+      zh:
+      - 免疫印迹
+  ICF:
+    level: rare
+    reason: 国际功能分类、细胞内液
+    own_names:
+    - informed consent form
+    other_senses:
+    - en: International Classification of Functioning
+      names:
+      - (?i)classification of functioning|intracellular fluid
+      at: []
+      words:
+      - (?i)disability
+      zh:
+      - 功能分类
+      - 细胞内液
+    own_words:
+    - (?i)\bFDA\b|\bEMA\b|\bNMPA\b|submission|sponsor|regulat|\bICH\b|approval|application|protocol|inspection|compliance|guideline|consent|ethic|monitoring|committee|data
+  eTMF:
+    level: none
+    reason: 法规文件或流程的专名
+    own_words:
+    - (?i)\bFDA\b|\bEMA\b|\bNMPA\b|submission|sponsor|regulat|\bICH\b|approval|application|protocol|inspection|compliance|guideline|consent|ethic|monitoring|committee|data
+  CAPA:
+    level: none
+    reason: 法规文件或流程的专名
+    own_words:
+    - (?i)\bFDA\b|\bEMA\b|\bNMPA\b|submission|sponsor|regulat|\bICH\b|approval|application|protocol|inspection|compliance|guideline|consent|ethic|monitoring|committee|data
+  IDMC:
+    level: none
+    reason: 法规文件或流程的专名
+    own_words:
+    - (?i)\bFDA\b|\bEMA\b|\bNMPA\b|submission|sponsor|regulat|\bICH\b|approval|application|protocol|inspection|compliance|guideline|consent|ethic|monitoring|committee|data
+  DSMB:
+    level: none
+    reason: 法规文件或流程的专名
+    own_words:
+    - (?i)\bFDA\b|\bEMA\b|\bNMPA\b|submission|sponsor|regulat|\bICH\b|approval|application|protocol|inspection|compliance|guideline|consent|ethic|monitoring|committee|data
+  DMC:
+    level: none
+    reason: 法规文件或流程的专名
+    own_words:
+    - (?i)\bFDA\b|\bEMA\b|\bNMPA\b|submission|sponsor|regulat|\bICH\b|approval|application|protocol|inspection|compliance|guideline|consent|ethic|monitoring|committee|data
+  RECIST:
+    level: none
+    reason: 量表、标准或机构的专名
+  ECOG:
+    level: none
+    reason: 量表、标准或机构的专名
+    own_words:
+    - (?i)performance|\b0\b|\b[01]\s*(?:-|–|to|or)\s*[1-3]\b|status
+  USPI:
+    level: none
+    reason: 法规文件或流程的专名
+    own_words:
+    - (?i)\bFDA\b|\bEMA\b|\bNMPA\b|submission|sponsor|regulat|\bICH\b|approval|application|protocol|inspection|compliance|guideline|consent|ethic|monitoring|committee|data
+  IRC:
+    level: none
+    reason: 没有常见的第二种意思
+    own_names:
+    - independent review centre
+    - independent review center
+    - independent review facility
+    - independent radiology committee
+    own_words:
+    - (?i)assess|review|RECIST|blinded|investigator|central
+  IRRC:
+    level: none
+    reason: 没有常见的第二种意思
+    own_names:
+    - independent radiological review committee
+    - independent radiology review committee
+    own_words:
+    - (?i)assess|review|RECIST|blinded|investigator|central
+  ICR:
+    level: none
+    reason: 没有常见的第二种意思（本词条里是独立中心审查）
+    other_senses:
+    - en: intensity-controlled / internal control
+      names:
+      - (?i)immunocyt|internal control
+      at: []
+      words: []
+      zh: []
+    own_words:
+    - (?i)assess|review|RECIST|blinded|investigator|central
+  Lan-DeMets:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+  PgR:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_words:
+    - (?i)\bER\b|estrogen|hormone|HER2|breast
+  HER2-low:
+    level: none
+    reason: 基因或靶点名，写法固定
+  IHC:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_words:
+    - (?i)stain|expression|HER2|PD-L1|score|assay|tissue|tumou?r|antibod
+  ISH:
+    level: common
+    reason: 可指单纯收缩期高血压
+    own_at:
+    - \bIHC\b[^.;]{0,40}\bISH\b
+    - \bISH[-\s]?(?:positiv\w*|negativ\w*|amplifi\w*|non-?amplifi\w*)\b
+    own_words:
+    - (?i)in[- ]situ|\bIHC\b|\bHER2\b|amplif|probe
+    other_senses:
+    - en: isolated systolic hypertension
+      names:
+      - (?i)isolated systolic
+      at: []
+      words:
+      - (?i)hypertensi|systolic|blood pressure
+      zh:
+      - 单纯收缩期
+  CPS:
+    level: common
+    reason: 可指 Child-Pugh 评分、复杂部分性发作、每秒计数
+    own_at:
+    - \bCPS\b\s*(?:of\s+)?[≥>≤<=]
+    - \bCPS\b\s+of\s+\d+
+    own_words:
+    - (?i)combined positive|\bPD-?L1\b|tumou?r
+    other_senses:
+    - en: Child-Pugh score
+      names:
+      - (?i)child[- ]pugh
+      at: []
+      words:
+      - (?i)child[- ]pugh|cirrho|ascites
+      zh:
+      - Child-Pugh
+    - en: complex partial seizures
+      names:
+      - (?i)complex partial seizures?
+      at: []
+      words:
+      - (?i)seizure|epilep
+      zh:
+      - 复杂部分性
+    - en: counts per second
+      names:
+      - (?i)counts? per second
+      at: []
+      words:
+      - (?i)scintillat|gamma
+      zh:
+      - 每秒计数
+  HRD:
+    level: none
+    reason: 没有常见的第二种意思；罕见骨骼发育不良综合征同名
+    own_names:
+    - homologous recombination deficient
+    other_senses:
+    - en: hypoparathyroidism-retardation-dysmorphism
+      names:
+      - (?i)dysmorphism
+      at: []
+      words: []
+      zh: []
+    own_words:
+    - (?i)BRCA|ovarian|\bPARP\b|\w+parib\b|homologous
+  VGPR:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression|myeloma
+  ICANS:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+  sCR:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression|myeloma
+  CRNMB:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+  NYHA:
+    level: none
+    reason: 量表、标准或机构的专名
+    own_words:
+    - (?i)class|heart|cardi
+  EASI-75:
+    level: none
+    reason: 量表、标准或机构的专名
+  EASI75:
+    level: none
+    reason: 量表、标准或机构的专名
+  ACR20:
+    level: none
+    reason: 量表、标准或机构的专名
+  ACR50:
+    level: none
+    reason: 量表、标准或机构的专名
+  ACR70:
+    level: none
+    reason: 量表、标准或机构的专名
+  TPC:
+    level: none
+    reason: 没有常见的第二种意思
+    own_names:
+    - treatment of physician's choice
+    - therapy of physician's choice
+    other_senses:
+    - en: thromboxane / target product
+      names:
+      - (?i)target product
+      at: []
+      words: []
+      zh: []
+    own_words:
+    - (?i)chemotherapy|physician|versus|\bvs\b|randomi[sz]
+  BGB-3111:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  BGB-A317:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  IBI308:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  SHR-1210:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  JS001:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  AK104:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  AK112:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  CS1001:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  HLX10:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  KN035:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  SHR6390:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  AST2818:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  HS-10296:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  HQP1351:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  RC48:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  SKB264:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  MK-2870:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  RC18:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  IBI362:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  T-DXd:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  DS-8201:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  T-DM1:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  SHR-A1811:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  5-FU:
+    level: none
+    reason: 药物研发代号，只指一个药
+    code: true
+  NSCLC:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression|relaps|refractor|\bKRAS\b|\bMSI|colon|\w+(?:tinib|limab|lizumab|mab)\b|sorafenib|hepat|smok|advanced|untreated|newly diagnosed
+  SCLC:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression|relaps|refractor|\bKRAS\b|\bMSI|colon|\w+(?:tinib|limab|lizumab|mab)\b|sorafenib|hepat|smok|advanced|untreated|newly diagnosed
+  HCC:
+    level: rare
+    reason: 分级病情类别（医保编码）
+    other_senses:
+    - en: hierarchical condition category
+      names:
+      - (?i)hierarchical condition
+      at: []
+      words: []
+      zh: []
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression|relaps|refractor|\bKRAS\b|\bMSI|colon|\w+(?:tinib|limab|lizumab|mab)\b|sorafenib|hepat|smok|advanced|untreated|newly diagnosed
+  ESCC:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression|relaps|refractor|\bKRAS\b|\bMSI|colon|\w+(?:tinib|limab|lizumab|mab)\b|sorafenib|hepat|smok|advanced|untreated|newly diagnosed
+  GEJ:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression|relaps|refractor|\bKRAS\b|\bMSI|colon|\w+(?:tinib|limab|lizumab|mab)\b|sorafenib|hepat|smok|advanced|untreated|newly diagnosed
+  NPC:
+    level: common
+    reason: 可指尼曼-皮克病 C 型
+    own_words:
+    - (?i)nasopharyn|\bEBV\b|epstein|gemcitabine|carcinoma|cancer|radiotherapy|chemotherapy|tumou?r|\bPD-?L?1\b
+    other_senses:
+    - en: Niemann-Pick disease type C
+      names:
+      - (?i)niemann
+      at: []
+      words:
+      - (?i)niemann|lysosom|miglustat|ataxia|arimoclomol|levacetylleucine
+      zh:
+      - 尼曼
+    - en: neural progenitor cell / nuclear pore complex
+      names:
+      - (?i)neural progenitor|nuclear pore
+      at: []
+      words: []
+      zh: []
+  CRC:
+    level: rare
+    reason: 临床研究协调员、临床研究中心
+    own_words:
+    - (?i)colorect|colon|rectal|\bKRAS\b|\bMSI
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression|relaps|refractor|\bKRAS\b|\bMSI|colon|\w+(?:tinib|limab|lizumab|mab)\b|sorafenib|hepat|smok|advanced|untreated|newly diagnosed
+    other_senses:
+    - en: clinical research coordinator / center
+      names:
+      - (?i)clinical research (?:coordinator|cent)
+      at: []
+      words:
+      - (?i)coordinator|study staff
+      zh:
+      - 临床研究协调员
+      - 协调员
+  mCRC:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression|relaps|refractor|\bKRAS\b|\bMSI|colon|\w+(?:tinib|limab|lizumab|mab)\b|sorafenib|hepat|smok|advanced|untreated|newly diagnosed
+  TNBC:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression|relaps|refractor|\bKRAS\b|\bMSI|colon|\w+(?:tinib|limab|lizumab|mab)\b|sorafenib|hepat|smok|advanced|untreated|newly diagnosed
+  RCC:
+    level: rare
+    reason: 浓缩红细胞
+    other_senses:
+    - en: red cell concentrate
+      names:
+      - (?i)red[- ]cell concentrate
+      at: []
+      words:
+      - (?i)transfus
+      zh:
+      - 浓缩红细胞
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression|relaps|refractor|\bKRAS\b|\bMSI|colon|\w+(?:tinib|limab|lizumab|mab)\b|sorafenib|hepat|smok|advanced|untreated|newly diagnosed
+  mCRPC:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+  mHSPC:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+  CLL:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression|relaps|refractor|\bKRAS\b|\bMSI|colon|\w+(?:tinib|limab|lizumab|mab)\b|sorafenib|hepat|smok|advanced|untreated|newly diagnosed
+  SLL:
+    level: none
+    reason: 没有常见的第二种意思
+    own_names:
+    - small lymphocytic leukemia
+    - small lymphocytic leukaemia
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression|relaps|refractor|\bKRAS\b|\bMSI|colon|\w+(?:tinib|limab|lizumab|mab)\b|sorafenib|hepat|smok|advanced|untreated|newly diagnosed
+  MCL:
+    level: common
+    reason: 可指膝内侧副韧带
+    own_words:
+    - (?i)lymphoma|mantle|\bBTK\b|ibrutinib|rituximab|\bCLL\b|\bDLBCL\b|relapsed|refractory
+    other_senses:
+    - en: medial collateral ligament
+      names:
+      - (?i)medial collateral
+      at:
+      - \bMCL\s+(?:tears?|injur\w+|repairs?|reconstruction)\b
+      words:
+      - (?i)ligament|knee|\bACL\b|meniscus
+      zh:
+      - 副韧带
+  DLBCL:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+  cHL:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression|relaps|refractor|\bKRAS\b|\bMSI|colon|\w+(?:tinib|limab|lizumab|mab)\b|sorafenib|hepat|smok|advanced|untreated|newly diagnosed
+  AML:
+    level: rare
+    reason: 血管平滑肌脂肪瘤
+    own_words:
+    - (?i)leuk
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression|relaps|refractor|\bKRAS\b|\bMSI|colon|\w+(?:tinib|limab|lizumab|mab)\b|sorafenib|hepat|smok|advanced|untreated|newly diagnosed
+    other_senses:
+    - en: angiomyolipoma
+      names:
+      - (?i)angiomyolipomas?
+      at:
+      - \brenal\s+AML\b
+      words:
+      - (?i)tuberous sclerosis|\bTSC\b|angiomyo
+      zh:
+      - 血管平滑肌脂肪瘤
+      - 血管肌脂瘤
+  axSpA:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+  SLE:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+    own_words:
+    - (?i)lupus|SLEDAI|BILAG|belimumab|nephritis|anifrolumab
+  gMG:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+    own_words:
+    - (?i)acetylcholine|MG-ADL|AChR|myasthen|FcRn|efgartigimod
+  COPD:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+    own_words:
+    - (?i)exacerbat|\bFEV|bronch|inhal|smok|pulmonary|respirat
+  T2DM:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+  T2D:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+  CKD:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+    own_words:
+    - (?i)eGFR|kidney|renal|dialysis|albuminuria|UACR|SGLT2
+  HFrEF:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+  HFpEF:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+  VTE:
+    level: none
+    reason: 没有常见的第二种意思
+    own_words:
+    - (?i)thromb|anticoag|embol|bleed|surgery
+  DVT:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+    own_words:
+    - (?i)thromb|anticoag|embol|bleed|surgery
+  IRR:
+    level: common
+    reason: 多数论文里是发病率比（incidence rate ratio）
+    own_names:
+    - infusion reaction
+    - infusion reactions
+    - infusion related reaction
+    own_at:
+    - \bIRRs?\s+(?:occurred|were reported|events?|management|of grade)\b
+    own_words:
+    - (?i)infusion|premedicat|hypersensitiv
+    other_senses:
+    - en: incidence rate ratio
+      names:
+      - (?i)(?:incidence|event)?[- ]?rate ratios?|incidence risk ratio
+      at:
+      - \bIRRs?\b[^.;\d]{0,25}\d{1,2}[.·]\d
+      - \bIRRs?\s*[(\[,;]?\s*95\s*%
+      words:
+      - (?i)rate ratio|poisson|negative binomial|95\s*%\s*CI|incidence rate|annuali[sz]ed rate
+      zh:
+      - 率比
+      - 发病率比
+      - 发生率比
+    - en: inter-rater reliability
+      names:
+      - (?i)inter-?rater|internal rate of return
+      at: []
+      words:
+      - (?i)kappa|inter-?rater
+      zh:
+      - 评分者间
+  FIH:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_words:
+    - (?i)\bdose|healthy|phase (?:1|I)\b|first-in
+  R/R:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression|relaps|refractor
+  LVEF:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_words:
+    - (?i)heart|cardi|echo|\d\s*%|\bEF\b
+  TMB:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_words:
+    - (?i)mut(?:ations)?/Mb|mutation|biomarker|PD-L1
+  MSI-H:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+  dMMR:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_words:
+    - (?i)\bMSI|microsatell|mismatch|colorectal|endometri|\bMSS\b
+  eCTD:
+    level: none
+    reason: 法规文件或流程的专名
+    own_words:
+    - (?i)\bFDA\b|\bEMA\b|\bNMPA\b|submission|sponsor|regulat|\bICH\b|approval|application|protocol|inspection|compliance|guideline|consent|ethic|monitoring|committee|data
+  SmPC:
+    level: none
+    reason: 法规文件或流程的专名
+    own_words:
+    - (?i)\bFDA\b|\bEMA\b|\bNMPA\b|submission|sponsor|regulat|\bICH\b|approval|application|protocol|inspection|compliance|guideline|consent|ethic|monitoring|committee|data
+  RMP:
+    level: rare
+    reason: 利福平
+    other_senses:
+    - en: rifampicin
+      names:
+      - (?i)rifampi
+      at: []
+      words:
+      - (?i)tubercul|isoniazid
+      zh:
+      - 利福平
+    own_words:
+    - (?i)\bFDA\b|\bEMA\b|\bNMPA\b|submission|sponsor|regulat|\bICH\b|approval|application|protocol|inspection|compliance|guideline|consent|ethic|monitoring|committee|data
+  REMS:
+    level: none
+    reason: 法规文件或流程的专名
+    own_words:
+    - (?i)\bFDA\b|\bEMA\b|\bNMPA\b|submission|sponsor|regulat|\bICH\b|approval|application|protocol|inspection|compliance|guideline|consent|ethic|monitoring|committee|data
+  PBRER:
+    level: none
+    reason: 法规文件或流程的专名
+  DSUR:
+    level: none
+    reason: 法规文件或流程的专名
+    own_words:
+    - (?i)\bFDA\b|\bEMA\b|\bNMPA\b|submission|sponsor|regulat|\bICH\b|approval|application|protocol|inspection|compliance|guideline|consent|ethic|monitoring|committee|data
+  GCP:
+    level: none
+    reason: 法规文件或流程的专名
+    own_words:
+    - (?i)\bFDA\b|\bEMA\b|\bNMPA\b|submission|sponsor|regulat|\bICH\b|approval|application|protocol|inspection|compliance|guideline|consent|ethic|monitoring|committee|data
+  GMP:
+    level: rare
+    reason: 鸟苷酸、粒-巨噬祖细胞
+    other_senses:
+    - en: guanosine monophosphate
+      names:
+      - (?i)guanosine|granulocyte
+      at: []
+      words:
+      - (?i)guanyl|cyclic
+      zh:
+      - 鸟苷
+    own_words:
+    - (?i)\bFDA\b|\bEMA\b|\bNMPA\b|submission|sponsor|regulat|\bICH\b|approval|application|protocol|inspection|compliance|guideline|consent|ethic|monitoring|committee|data
+  cGMP:
+    level: common
+    reason: 可指环磷酸鸟苷
+    own_names:
+    - current good manufacturing practice
+    own_words:
+    - (?i)manufactur|facilit|inspection|quality|batch|\bFDA\b
+    other_senses:
+    - en: cyclic guanosine monophosphate
+      names:
+      - (?i)cyclic (?:GMP|guanosine)|guanosine
+      at:
+      - \bcGMP\s+(?:levels?|signal\w*|pathway|production|concentrations?|synthesis)\b
+      - (?i:plasma|urinary|soluble guanylate cyclase|sGC)[-\s/–]*cGMP\b
+      words:
+      - (?i)guanyl|natriuretic|nitric oxide|\bsGC\b|vericiguat|riociguat|phosphodiesterase|vasodilat
+      zh:
+      - 环磷酸鸟苷
+      - 环鸟苷
+  GLP:
+    level: common
+    reason: 可指胰高血糖素样肽
+    own_words:
+    - (?i)laborator|nonclinical|non-clinical|toxicolog|animal|compliant|\bGCP\b|\bGMP\b
+    other_senses:
+    - en: glucagon-like peptide
+      names:
+      - (?i)glucagon
+      at:
+      - \bGLP\)?\s*-\s*[12]\b
+      - \bGLP\s+(?:receptor|agonist|analogue?s?)\b
+      words:
+      - (?i)glucagon|incretin|insulin|semaglutide|liraglutide|dulaglutide|HbA1c
+      zh:
+      - 胰高血糖素样肽
+  CMC:
+    level: common
+    reason: 可指腕掌关节、羧甲基纤维素
+    own_words:
+    - (?i)manufactur|quality|module 3|\bBLA\b|\bNDA\b|\bIND\b|comparability|specification
+    other_senses:
+    - en: carpometacarpal
+      names:
+      - (?i)carpo-?metacarpal
+      at: []
+      words:
+      - (?i)thumb|joint|osteoarthritis|hand\b
+      zh:
+      - 腕掌
+    - en: carboxymethylcellulose
+      names:
+      - (?i)carboxy-?methyl
+      at: []
+      words:
+      - (?i)cellulose|dry eye|excipient|vehicle
+      zh:
+      - 羧甲
+    - en: chronic mucocutaneous candidiasis
+      names:
+      - (?i)mucocutaneous
+      at: []
+      words:
+      - (?i)candid
+      zh:
+      - 念珠菌
+  IRB:
+    level: none
+    reason: 法规文件或流程的专名
+    own_words:
+    - (?i)\bFDA\b|\bEMA\b|\bNMPA\b|submission|sponsor|regulat|\bICH\b|approval|application|protocol|inspection|compliance|guideline|consent|ethic|monitoring|committee|data
+  IEC:
+    level: common
+    reason: 可指免疫效应细胞
+    own_at:
+    - \bIRB\b\s*(?:/|or|and|,)\s*IEC\b
+    - \bIEC\b\s*(?:/|or|and|,)\s*IRB\b
+    own_words:
+    - (?i)ethics|\bIRB\b|institutional review|informed consent
+    other_senses:
+    - en: immune effector cell
+      names:
+      - (?i)immune effector
+      at: []
+      words:
+      - (?i)effector cell|\bCAR\b|\bICANS\b|neurotox|\bICE\b
+      zh:
+      - 免疫效应细胞
+  CRF:
+    level: common
+    reason: 可指慢性肾衰竭、促肾上腺皮质激素释放因子、癌因性疲乏
+    own_words:
+    - (?i)case report|electronic|data (?:entry|collection|management)|\bEDC\b|source (?:data|document)|monitor
+    other_senses:
+    - en: chronic renal failure
+      names:
+      - (?i)chronic (?:renal|kidney) (?:failure|disease)
+      at: []
+      words:
+      - (?i)\brenal\b|dialysis|kidney|erythropoie
+      zh:
+      - 肾衰
+      - 肾功能衰竭
+    - en: corticotropin-releasing factor
+      names:
+      - (?i)corticotropin
+      at:
+      - \bCRF1?\s+(?:receptor|antagonist)
+      words:
+      - (?i)corticotropin|\bACTH\b|cortisol|adrenal
+      zh:
+      - 促肾上腺皮质激素释放
+    - en: cancer-related fatigue
+      names:
+      - (?i)cancer[- ]related fatigue
+      at: []
+      words:
+      - (?i)fatigue
+      zh:
+      - 癌因性疲乏
+      - 疲乏
+  eCRF:
+    level: none
+    reason: 法规文件或流程的专名
+    own_words:
+    - (?i)\bFDA\b|\bEMA\b|\bNMPA\b|submission|sponsor|regulat|\bICH\b|approval|application|protocol|inspection|compliance|guideline|consent|ethic|monitoring|committee|data
+  SAP:
+    level: common
+    reason: 可指血清淀粉样 P 物质、重症急性胰腺炎
+    own_words:
+    - (?i)statistical|protocol|analysis plan|pre-?specified|database lock|estimand|multiplicity
+    other_senses:
+    - en: serum amyloid P
+      names:
+      - (?i)serum amyloid
+      at: []
+      words:
+      - (?i)amyloid
+      zh:
+      - 淀粉样
+    - en: severe acute pancreatitis
+      names:
+      - (?i)acute pancreatitis
+      at: []
+      words:
+      - (?i)pancreatit|lipase
+      zh:
+      - 胰腺炎
+    - en: systolic arterial pressure
+      names:
+      - (?i)systolic arterial
+      at: []
+      words:
+      - (?i)arterial pressure|mm\s?Hg
+      zh:
+      - 动脉压
+  CRL:
+    level: common
+    reason: 可指顶臀长
+    own_words:
+    - (?i)\bFDA\b|\bBLA\b|\bNDA\b|resubmi|approval|letter
+    other_senses:
+    - en: crown-rump length
+      names:
+      - (?i)crown
+      at: []
+      words:
+      - (?i)gestation|f(?:o)?etal|f(?:o)?etus|embryo|pregnan
+      zh:
+      - 顶臀长
+      - 头臀长
+  ODAC:
+    level: none
+    reason: 法规文件或流程的专名
+    own_words:
+    - (?i)\bFDA\b|\bEMA\b|\bNMPA\b|submission|sponsor|regulat|\bICH\b|approval|application|protocol|inspection|compliance|guideline|consent|ethic|monitoring|committee|data
+  PMR:
+    level: common
+    reason: 可指风湿性多肌痛
+    own_words:
+    - (?i)post-?marketing|\bPMC\b|\bFDA\b|\bREMS\b|requirement|commitment
+    other_senses:
+    - en: polymyalgia rheumatica
+      names:
+      - (?i)polymyalgia
+      at: []
+      words:
+      - (?i)polymyalgia|giant cell|glucocorticoid|prednis|sarilumab|\bESR\b
+      zh:
+      - 多肌痛
+  PMC:
+    level: common
+    reason: 可指 PubMed Central 编号、假性膜性结肠炎
+    own_words:
+    - (?i)post-?marketing|\bPMR\b|\bFDA\b|commitment|requirement
+    other_senses:
+    - en: PubMed Central
+      names:
+      - (?i)pubmed
+      at:
+      - \bPMC\s?\d{4,}
+      - \bPMCID\b
+      words:
+      - (?i)pubmed|doi
+      zh:
+      - PubMed
+    - en: pseudomembranous colitis
+      names:
+      - (?i)pseudomembranous
+      at: []
+      words:
+      - (?i)colitis|difficile
+      zh:
+      - 假膜性
+      - 伪膜性
+  MoA:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_words:
+    - (?i)mechanism|inhibit|binds?|action
+  ADA:
+    level: common
+    reason: 可指阿达木单抗、腺苷脱氨酶、美国糖尿病协会
+    own_names:
+    - anti-drug antibodies
+    - antidrug antibody
+    - antidrug antibodies
+    - anti-drug-antibody
+    own_at:
+    - \bADA[-\s]?(?:positiv\w*|negativ\w*|incidence|status|titers?|titres?)\b
+    own_words:
+    - (?i)immunogenic|anti-?drug|antibod(?:y|ies)|neutrali[sz]ing|\bNAb\b
+    other_senses:
+    - en: adalimumab
+      names:
+      - (?i)adalimumab
+      at:
+      - \bADA\b[^.;]{0,20}\b\d+\s*mg\b
+      - \bADA\s+(?:biosimilars?|every|treated)
+      words:
+      - (?i)adalimumab
+      zh:
+      - 阿达木单抗
+    - en: adenosine deaminase
+      names:
+      - (?i)adenosine deaminase
+      at:
+      - \bADA[- ](?:SCID|deficien\w+)
+      words:
+      - (?i)adenosine|\bSCID\b|pegloticase|elapegademase
+      zh:
+      - 腺苷脱氨酶
+    - en: American Diabetes Association
+      names:
+      - (?i)american diabetes
+      at:
+      - \bADA\s+(?:criteria|guidelines?|recommend\w*|standards?)
+      words:
+      - (?i)american diabetes|HbA1c
+      zh:
+      - 美国糖尿病协会
+      - 美国糖尿病学会
+  RWD:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_words:
+    - (?i)real[- ]world|registry|claims|evidence|\bFDA\b
+  RWE:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_words:
+    - (?i)real[- ]world|registry|claims|evidence|\bFDA\b
+  EQ-5D:
+    level: none
+    reason: 量表、标准或机构的专名
+  SDV:
+    level: none
+    reason: 法规文件或流程的专名
+    own_words:
+    - (?i)\bFDA\b|\bEMA\b|\bNMPA\b|submission|sponsor|regulat|\bICH\b|approval|application|protocol|inspection|compliance|guideline|consent|ethic|monitoring|committee|data
+  PD-1:
+    level: none
+    reason: 基因或靶点名，写法固定
+  PD-L1:
+    level: none
+    reason: 基因或靶点名，写法固定
+  CTLA-4:
+    level: none
+    reason: 基因或靶点名，写法固定
+  EGFR:
+    level: none
+    reason: 基因或靶点名，写法固定
+    own_words:
+    - (?i)inhibitor|mutat|mutant|expression|express|antibod|pathway|kinase|signal|target|receptor|positiv|wild-type|\banti-|\bstatus\b|blockade|\bHER2\b|\bPD-L?1\b|\bSTAT\b|monotherapy|RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  HER2:
+    level: none
+    reason: 基因或靶点名，写法固定
+  ERBB2:
+    level: none
+    reason: 基因或靶点名，写法固定
+  VEGF:
+    level: none
+    reason: 基因或靶点名，写法固定
+    own_words:
+    - (?i)inhibitor|mutat|mutant|expression|express|antibod|pathway|kinase|signal|target|receptor|positiv|wild-type|\banti-|\bstatus\b|blockade|\bHER2\b|\bPD-L?1\b|\bSTAT\b|monotherapy|RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  VEGFR:
+    level: none
+    reason: 基因或靶点名，写法固定
+  ALK:
+    level: common
+    reason: 可指碱性磷酸酶（ALK-P）
+    own_at:
+    - \bALK[-\s]?(?:positiv\w*|negativ\w*|rearrang\w*|fusions?|driven|aberrations?|amplif\w*|inhibitors?|mutations?|alterations?|translocations?|TKIs?)\b
+    - \bE?GFR\b[^.;]{0,20}\bALK\b
+    - \bALK\b[^.;]{0,20}\b(?:EGFR|ROS1)\b
+    - \bALK\s*\+
+    own_words:
+    - (?i)\bEGFR\b|\bROS1\b|NSCLC|lung|neuroblastoma|\w+tinib\b|rearrange|lymphoma|kinase|fusion
+    other_senses:
+    - en: alkaline phosphatase
+      names:
+      - (?i)alkaline phosphatase
+      at:
+      - \bALK[-\s]?(?:P|Phos)\b
+      - \b(?:AST|ALT|GGT)\b\s*(?:,|/|and|or)\s*(?:and\s+|or\s+)?ALK\b
+      - \bALK\b\s*(?:,|/|and|or)\s*(?:AST|ALT|GGT)\b
+      - \bALK\b[^.;]{0,20}\b(?:U/L|ULN|IU/L)\b
+      words:
+      - (?i)phosphatase|\bULN\b|bilirubin|\bAST\b
+      zh:
+      - 碱性磷酸酶
+  BTK:
+    level: none
+    reason: 基因或靶点名，写法固定
+    own_words:
+    - (?i)inhibitor|mutat|mutant|expression|express|antibod|pathway|kinase|signal|target|receptor|positiv|wild-type|\banti-|\bstatus\b|blockade|\bHER2\b|\bPD-L?1\b|\bSTAT\b|monotherapy|RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  PARP:
+    level: none
+    reason: 基因或靶点名，写法固定
+    own_words:
+    - (?i)inhibitor|mutat|mutant|expression|express|antibod|pathway|kinase|signal|target|receptor|positiv|wild-type|\banti-|\bstatus\b|blockade|\bHER2\b|\bPD-L?1\b|\bSTAT\b|monotherapy|RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  CDK4/6:
+    level: none
+    reason: 基因或靶点名，写法固定
+  TROP2:
+    level: none
+    reason: 基因或靶点名，写法固定
+  CLDN18.2:
+    level: none
+    reason: 基因或靶点名，写法固定
+  BCMA:
+    level: none
+    reason: 基因或靶点名，写法固定
+    own_words:
+    - (?i)inhibitor|mutat|mutant|expression|express|antibod|pathway|kinase|signal|target|receptor|positiv|wild-type|\banti-|\bstatus\b|blockade|\bHER2\b|\bPD-L?1\b|\bSTAT\b|monotherapy|RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  ADC:
+    level: common
+    reason: 影像里是表观扩散系数
+    own_names:
+    - antibody drug conjugate
+    - antibody-drug conjugates
+    own_words:
+    - (?i)conjugat|antibod|payload|\bHER2\b|\bTROP|deruxtecan|vedotin|linker|topoisomerase|chemotherapy|cancer|tumou?r
+    other_senses:
+    - en: apparent diffusion coefficient
+      names:
+      - (?i)apparent diffusion
+      at:
+      - \bADC\s+(?:maps?|values?|histogram)\b
+      words:
+      - (?i)diffusion|\bMRI\b|\bDWI\b|magnetic resonance
+      zh:
+      - 表观扩散
+  CAR-T:
+    level: none
+    reason: 基因或靶点名，写法固定
+  TKI:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_names:
+    - tyrosine-kinase inhibitor
+    own_words:
+    - (?i)inhibitor|mutat|mutant|expression|express|antibod|pathway|kinase|signal|target|receptor|positiv|wild-type|\banti-|\bstatus\b|blockade|\bHER2\b|\bPD-L?1\b|\bSTAT\b|monotherapy|RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  ICI:
+    level: rare
+    reason: 氟维司群旧代号、海绵体内注射
+    own_names:
+    - immune checkpoint inhibition
+    - immune checkpoint inhibitors
+    other_senses:
+    - en: intracavernosal injection
+      names:
+      - (?i)intracavernos
+      at:
+      - \bICI\s+18
+      words:
+      - (?i)erectile
+      zh:
+      - 海绵体
+    own_words:
+    - (?i)inhibitor|mutat|mutant|expression|express|antibod|pathway|kinase|signal|target|receptor|positiv|wild-type|\banti-|\bstatus\b|blockade|\bHER2\b|\bPD-L?1\b|\bSTAT\b|monotherapy|RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  GLP-1:
+    level: none
+    reason: 基因或靶点名，写法固定
+  SGLT2:
+    level: none
+    reason: 基因或靶点名，写法固定
+  PCSK9:
+    level: none
+    reason: 基因或靶点名，写法固定
+  JAK:
+    level: none
+    reason: 基因或靶点名，写法固定
+    own_words:
+    - (?i)inhibitor|mutat|mutant|expression|express|antibod|pathway|kinase|signal|target|receptor|positiv|wild-type|\banti-|\bstatus\b|blockade|\bHER2\b|\bPD-L?1\b|\bSTAT\b|monotherapy|RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  JAK1:
+    level: none
+    reason: 基因或靶点名，写法固定
+  IL-4:
+    level: none
+    reason: 基因或靶点名，写法固定
+  IL-6:
+    level: none
+    reason: 基因或靶点名，写法固定
+  IL-13:
+    level: none
+    reason: 基因或靶点名，写法固定
+  IL-17:
+    level: none
+    reason: 基因或靶点名，写法固定
+  IL-17A:
+    level: none
+    reason: 基因或靶点名，写法固定
+  IL-23:
+    level: none
+    reason: 基因或靶点名，写法固定
+  HNSCC:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  SCCHN:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  HHF:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_words:
+    - (?i)heart failure|hospitali|cardiovascular|SGLT2|gliflozin
+  SBP:
+    level: rare
+    reason: 自发性细菌性腹膜炎
+    own_words:
+    - (?i)mm\s?Hg|diastolic|\bDBP\b|blood pressure|hypertensi
+    - (?i)mm\s?Hg|diastolic|\bDBP\b|blood pressure|hypertensi
+    other_senses:
+    - en: spontaneous bacterial peritonitis
+      names:
+      - (?i)bacterial peritonitis
+      at: []
+      words:
+      - (?i)peritonitis|ascit|cirrho
+      zh:
+      - 细菌性腹膜炎
+      - 腹膜炎
+  LDL-C:
+    level: none
+    reason: 基因或靶点名，写法固定
+  HIV-1:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+  HIV:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+    own_words:
+    - (?i)antiretroviral|\bAIDS\b|\bCD4|viral|infect|\w+gravir\b|\bART\b
+  HBV:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+    own_words:
+    - (?i)hepatitis|HBsAg|HBeAg|antiviral|entecavir|tenofovir
+  SoC:
+    level: common
+    reason: 安全性表里 SOC 是系统器官分类
+    own_names:
+    - standard-of-care
+    - standard of care therapy
+    - standard-of-care treatment
+    - standard therapy
+    - standard treatment
+    - usual care
+    - conventional therapy
+    - standard chemotherapy
+    own_words:
+    - (?i)standard[- ]of[- ]care|versus|\bvs\b|\bplus\b|\balone\b|\barms?\b|\bgroups?\b|control|chemotherapy|placebo|background|comparator|randomi[sz]
+    other_senses:
+    - en: system organ class
+      names:
+      - (?i)system[- ]organ[- ]class(?:es)?
+      at:
+      - \bSO?C\b[^.;]{0,40}\b(?i:preferred terms?|MedDRA)\b|\bSOC\b[^.;]{0,40}\b(?i:preferred terms?|PT\b|MedDRA)
+      - (?i:by|per|each)\s+SOC\b
+      - (?i:MedDRA)[^.;]{0,30}\bSOC\b
+      words:
+      - (?i)MedDRA|preferred term|system organ
+      zh:
+      - 系统器官分类
+      - 系统器官
+    - en: sense of coherence / stroke outcome
+      names:
+      - (?i)sense of coherence
+      at: []
+      words: []
+      zh: []
+  SOC:
+    level: common
+    reason: 安全性表里 SOC 是系统器官分类
+    own_names:
+    - standard-of-care
+    - standard of care therapy
+    - standard-of-care treatment
+    - standard therapy
+    - standard treatment
+    - usual care
+    - conventional therapy
+    - standard chemotherapy
+    own_words:
+    - (?i)standard[- ]of[- ]care|versus|\bvs\b|\bplus\b|\balone\b|\barms?\b|\bgroups?\b|control|chemotherapy|placebo|background|comparator|randomi[sz]
+    other_senses:
+    - en: system organ class
+      names:
+      - (?i)system[- ]organ[- ]class(?:es)?
+      at:
+      - \bSO?C\b[^.;]{0,40}\b(?i:preferred terms?|MedDRA)\b|\bSOC\b[^.;]{0,40}\b(?i:preferred terms?|PT\b|MedDRA)
+      - (?i:by|per|each)\s+SOC\b
+      - (?i:MedDRA)[^.;]{0,30}\bSOC\b
+      words:
+      - (?i)MedDRA|preferred term|system organ
+      zh:
+      - 系统器官分类
+      - 系统器官
+    - en: sense of coherence / stroke outcome
+      names:
+      - (?i)sense of coherence
+      at: []
+      words: []
+      zh: []
+  BSC:
+    level: none
+    reason: 没有常见的第二种意思；个别文章指生物安全柜
+    other_senses:
+    - en: biological safety cabinet
+      names:
+      - (?i)safety cabinet
+      at: []
+      words: []
+      zh:
+      - 安全柜
+    own_words:
+    - (?i)supportive|placebo|versus|\bvs\b|\bplus\b|\balone\b
+  HoFH:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+    own_words:
+    - (?i)cholesterol|\bLDL|familial|evinacumab|lomitapide
+  pMMR:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_words:
+    - (?i)\bMSI|microsatell|mismatch|colorectal|endometri|\bMSS\b
+  AHI:
+    level: none
+    reason: 没有常见的第二种意思
+    other_senses:
+    - en: avian / hemagglutinin
+      names:
+      - (?i)h(?:a)?emagglutin
+      at: []
+      words: []
+      zh: []
+    own_words:
+    - (?i)apn(?:o)?ea|sleep|\bCPAP\b
+  CDLQI:
+    level: none
+    reason: 量表、标准或机构的专名
+    own_words:
+    - (?i)score|depress|baseline|scale
+  AUCss:
+    level: none
+    reason: 基因或靶点名，写法固定
+    own_words:
+    - (?i)steady|exposure|concentration|simulat|\bC\s?max|pharmacokinetic
+  BCVA:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_words:
+    - (?i)letters|ETDRS|visual|\beyes?\b|macula|intravitreal
+  SwCl:
+    level: none
+    reason: 基因或靶点名，写法固定
+    own_words:
+    - (?i)cystic fibrosis|\bCFTR\b|mmol|ivacaftor|chloride
+  AqTTR:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+  WTP:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_words:
+    - (?i)\bcosts?\b|\bQALY|threshold|econom
+  SMD:
+    level: rare
+    reason: 脊柱干骺端发育不良
+    other_senses:
+    - en: spondylometaphyseal dysplasia
+      names:
+      - (?i)spondylometa
+      at: []
+      words: []
+      zh: []
+    own_words:
+    - (?i)effect size|meta-analy|Hedges|standardi[sz]ed|\d[.·]\d
+  DKA:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+    own_words:
+    - (?i)ketoacid|insulin|SGLT2|diabet|glyc
+  SRI:
+    level: common
+    reason: 可指 5-羟色胺再摄取抑制剂
+    own_names:
+    - Systemic Lupus Erythematosus Responder Index-4
+    - SLE Responder Index 4
+    - SLE Responder Index-4
+    own_at:
+    - \bSRI[-\s(]*[4-8]\b
+    own_words:
+    - (?i)lupus|\bSLE\b|\bBILAG\b|SLEDAI|belimumab|anifrolumab
+    other_senses:
+    - en: serotonin reuptake inhibitor
+      names:
+      - (?i)serotonin
+      at: []
+      words:
+      - (?i)serotonin|depress|obsessive|antidepress|\bOCD\b|anxiety
+      zh:
+      - 5-羟色胺
+      - 血清素
+  SELENA-SLEDAI:
+    level: none
+    reason: 量表、标准或机构的专名
+    own_names:
+    - Safety of Estrogens in Lupus Erythematosus National Assessment Systemic Lupus Erythematosus Disease Activity Index
+  BAT:
+    level: common
+    reason: 可指棕色脂肪组织
+    own_words:
+    - (?i)available therapy|ruxolitinib|\bGVHD\b|myelofibrosis|polycyth|versus|\bvs\b|randomi[sz]|colistin|\barms?\b
+    other_senses:
+    - en: brown adipose tissue
+      names:
+      - (?i)brown adipose
+      at: []
+      words:
+      - (?i)adipose|thermogen|\bBMI\b|\bFDG\b
+      zh:
+      - 棕色脂肪
+  GEOMETRIC_MEAN:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+  PDAI:
+    level: common
+    reason: 可指肛周疾病活动指数、储袋炎疾病活动指数
+    own_words:
+    - (?i)pemphig|blister|rituximab|erosion
+    - (?i)score|depress|baseline|scale
+    other_senses:
+    - en: Perianal / Pouchitis Disease Activity Index
+      names:
+      - (?i)perianal|pouchitis
+      at: []
+      words:
+      - (?i)perianal|fistul|crohn|pouch
+      zh:
+      - 肛周
+      - 储袋炎
+  CCOD:
+    level: none
+    reason: 临床研究专用缩写，没有常见的第二种意思
+    own_words:
+    - (?i)cut-?\s?off|\bdata\b
+  ALSFRS-R:
+    level: none
+    reason: 量表、标准或机构的专名
+  BOR:
+    level: rare
+    reason: 硼替佐米缩写
+    other_senses:
+    - en: bortezomib
+      names:
+      - (?i)bortezomib
+      at: []
+      words: []
+      zh:
+      - 硼替佐米
+    own_at:
+    - \b(?:confirmed|best|overall|objective|[Mm]edian)\s+BOR\b
+    - \b(?:PFS|OS|ORR|DCR|DOR|DoR|CBR|pCR|TTR)\b\s*(?:,|and|or|/)\s*(?:and\s+)?BOR\b
+    - \bBOR\b\s*(?:,|and|or|/)\s*(?:and\s+)?(?:PFS|OS|ORR|DCR|DOR|DoR|CBR|TTR)\b
+    own_words:
+    - (?i)RECIST|\bN?SCLC\b|\btumou?rs?\b|\bcancers?\b|carcinoma|lymphoma|leuk(?:a)?emi|myeloma|melanoma|sarcoma|glioma|neuroblastoma|metasta|chemotherapy|progression-free|disease
+      progression
+  PSK:
+    level: common
+    reason: 可指云芝多糖 K、病原体
+    own_words:
+    - (?i)plasmacytoma|myeloma|paraskeletal|extramedullary
+    other_senses:
+    - en: polysaccharide K
+      names:
+      - (?i)polysaccharide|krestin
+      at: []
+      words:
+      - (?i)polysaccharide|krestin|coriolus
+      zh:
+      - 云芝
+      - 多糖
+  R2-ISS:
+    level: none
+    reason: 量表、标准或机构的专名
+  MADRS:
+    level: none
+    reason: 量表、标准或机构的专名
+    own_words:
+    - (?i)score|depress|baseline|scale
+  ONJ:
+    level: none
+    reason: 疾病缩写，临床试验文本里没有常见的第二种意思
+    own_words:
+    - (?i)denosumab|bisphosph|zoledron|jaw|bone

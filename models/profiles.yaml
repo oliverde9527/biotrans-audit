@@ -1,0 +1,141 @@
+schema_version: "0.3.1"
+default_profile: "index-translate-9b"
+# Study guides need an instruction-following general model that emits JSON, not the translation model (R15).
+default_study_guide_profile: "qwen3.6-35b-a3b"
+# R16: weights_sha256 should be the SHA-256 of the GGUF file actually loaded; it is part of model_runtime_sha256.
+# Empty means "not recorded yet" and must be filled before any reported run.
+
+profiles:
+  index-translate-9b:
+    backend: "openai_compatible"
+    model_card_url: "https://github.com/bilibili/Index-Translate"
+    # First-run weights (stage 3, item 4). weights_sha256 is filled ONLY after the local file is hashed and matches
+    # the published value: python scripts/freeze_run_config.py verify-weights --file <path to the .gguf>
+    weights_file: "Index-Translate-9B.Q4_K_M.gguf"
+    weights_source: "https://huggingface.co/IndexTeam/Index-Translate-9B-GGUF (main)"
+    weights_size_bytes: 5780090304
+    weights_sha256_published: "9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713"
+    weights_sha256: "9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713"
+    runtime_engine: "lm_studio"
+    runtime_requirements: {context_length: 4096, parallel: 1, gpu_offload: 1.0}
+    lms_load_tuning: {source: "outputs/dev_runs/s6_gpu_tune/summary.json", package: "s6-gpu-tune", tuned_at: "2026-12-21T16:30:05Z", selected_setting: "t1-parallel1-gpu", flags_verified: ["--parallel", "--gpu"], translations_identical_to_night: true, quality_numbers_transferable: false, long_context: {context_length: 12288, parallel: 1, gpu_offload: 1.0, basis: "estimate_only"}}
+    weight_artifacts:
+      "IndexTeam/Index-Translate-9B-GGUF/Index-Translate-9B.Q4_K_M.gguf": "9cc6758b0007f4cbf42ea3400768cbff91ae74ef8d640e467158348426d33713"
+    base_url: "http://localhost:1234/v1"
+    model: "IndexTeam/Index-Translate-9B-GGUF"
+    quant: "Q4_K_M"
+    prompt_style: "inst_trans"
+    disable_thinking_kwarg: true
+    seed: 42
+    temperature: 0.0
+    reasoning_effort: null
+    strip_think_tags: true
+    timeout_sec: 120
+    notes: "Primary 8GB-VRAM dedicated translation model (~5.8GB GGUF, Bilibili Qwen3.5 post-trained with instTrans hard glossary constraints)."
+
+  index-translate-2b:
+    backend: "openai_compatible"
+    model_card_url: "https://github.com/bilibili/Index-Translate"
+    weights_sha256: ""
+    base_url: "http://localhost:1234/v1"
+    model: "IndexTeam/Index-Translate-2B-GGUF"
+    quant: "Q8_0"
+    prompt_style: "inst_trans"
+    disable_thinking_kwarg: true
+    seed: 42
+    temperature: 0.0
+    reasoning_effort: null
+    strip_think_tags: true
+    timeout_sec: 90
+    notes: "Ultra-fast lightweight Index-Translate 2B variant for rapid batch drafts and speed baseline."
+
+  index-translate-35b-a3b:
+    backend: "openai_compatible"
+    model_card_url: "https://github.com/bilibili/Index-Translate"
+    weights_sha256: ""
+    base_url: "http://localhost:1234/v1"
+    model: "IndexTeam/Index-Translate-35B-A3B-preview-GGUF"
+    quant: "Q4_K_M"
+    prompt_style: "inst_trans"
+    disable_thinking_kwarg: true
+    seed: 42
+    temperature: 0.0
+    reasoning_effort: null
+    strip_think_tags: true
+    timeout_sec: 180
+    notes: "MoE 35B-A3B Bilibili Index-Translate preview (8GB VRAM + 32GB RAM hybrid offload)."
+
+  qwen4-35b-a3b:
+    backend: "openai_compatible"
+    base_url: "http://localhost:1235/v1"
+    model: "qwen/qwen4-35b-a3b"
+    quant: "UD-Q3_K_XL"
+    runtime_engine: "lm_studio"
+    runtime_requirements: {context_length: 4096, parallel: 1, gpu_offload: 0.22, speculative_draft_mtp: true}
+    lms_load_tuning: {source: "outputs/dev_runs/s6_gpu_tune/summary.json", package: "s6-gpu-tune", tuned_at: "2026-12-21T16:35:19Z", selected_setting: "t2-mtp", flags_verified: ["--parallel", "--gpu", "--speculative-draft-mtp"], translations_identical_to_night: false, quality_numbers_transferable: false, long_context: {context_length: 12288, parallel: 1, gpu_offload: 0.22, basis: "estimate_only"}}
+    weights_sha256: "9156ae836db5dc02da14706adae4b063678e1a37de75b5afcd6ee9cf7acfc560"
+    weight_artifacts:
+      "unsloth/Qwen4-35B-A3B-GGUF/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf": "8f74f0d5a9dda914c5dc2046249002d529cdbb84155559514921779d68b61810"
+      "unsloth/Qwen4-35B-A3B-GGUF/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00002-of-00002.gguf": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+    prompt_style: "standard"
+    disable_thinking_kwarg: false
+    seed: 42
+    temperature: 0.0
+    reasoning_effort: "none"
+    strip_think_tags: true
+    timeout_sec: 300
+    notes: "Qwen4 35B-A3B via LM Studio, two UD-Q3_K_XL GGUF shards."
+
+  qwen3.6-35b-a3b:
+    backend: "openai_compatible"
+    base_url: "http://localhost:1235/v1"
+    model: "qwen/qwen3.6-35b-a3b"
+    quant: "Q4_K_M"
+    runtime_engine: "lm_studio"
+    lm_studio_variant: "qwen/qwen3.6-35b-a3b@q4_k_m"
+    runtime_requirements: {context_length: 4096, parallel: 1, gpu_offload: 0.32}
+    lms_load_tuning: {source: "outputs/dev_runs/s6_gpu_tune/summary.json", package: "s6-gpu-tune", tuned_at: "2026-12-21T16:27:42Z", selected_setting: "t1-parallel1-gpu", flags_verified: ["--parallel", "--gpu"], translations_identical_to_night: false, quality_numbers_transferable: false, long_context: {context_length: 12288, parallel: 1, gpu_offload: 0.32, basis: "estimate_only"}}
+    weights_sha256: "286565659cd51db79d74787b0f3999946c6698d3c75da3f78282c832ad590f64"
+    weight_artifacts:
+      "lmstudio-community/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-Q4_K_M.gguf": "4ac6a06bce551257267f49ad2226f8671a22519ccc1a4dde9d5b433d1f2a410d"
+      "lmstudio-community/Qwen3.6-35B-A3B-GGUF/mmproj-Qwen3.6-35B-A3B-BF16.gguf": "e5c205cec2fd28f66c3895e4040021ab994b860323c3db8531640305ff49b322"
+    prompt_style: "standard"
+    disable_thinking_kwarg: false
+    seed: 42
+    temperature: 0.0
+    reasoning_effort: "none"
+    strip_think_tags: true
+    timeout_sec: 300
+    notes: "Already installed in <LOCAL_MODEL_DIR> (22.07GB GGUF Q4_K_M) via LM Studio."
+
+  bonsai-q1:
+    backend: "openai_compatible"
+    base_url: "http://localhost:8080/v1"
+    model: "bonsai-qwen3-8b-q1_0"
+    quant: "Q1_0"
+    runtime_engine: "llama.cpp"
+    weight_artifacts:
+      "prism-ml/Bonsai-8B-gguf/Bonsai-8B-Q1_0.gguf": "284a335aa3fb2ced3b1b01fcb40b08aa783e3b70832767f0dd2e3fdfa134bd54"
+    prompt_style: "standard"
+    disable_thinking_kwarg: false
+    seed: 42
+    temperature: 0.0
+    reasoning_effort: null
+    strip_think_tags: true
+    timeout_sec: 120
+    notes: "Ultra-low-bit 1-bit Bonsai (Qwen3 architecture) via llama.cpp / OpenAI-compatible server."
+
+  bonsai-cli:
+    backend: "bonsai_cli"
+    base_url: "subprocess://bonsai-pot"
+    model: "bonsai-qwen3-8b-q1_0"
+    quant: "Q1_0"
+    prompt_style: "standard"
+    disable_thinking_kwarg: false
+    seed: 42
+    temperature: 0.0
+    reasoning_effort: null
+    strip_think_tags: true
+    timeout_sec: 120
+    cli_command: ["bonsai-pot", "--prompt", "{prompt}"]
+    notes: "Direct subprocess adapter for ruihe774/bonsai-pot native CLI."

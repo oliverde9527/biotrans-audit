@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "biotrans-audit"
+version = "0.4.0"
+description = "Local, rule-based audit gate for English-to-Chinese translation of clinical and regulatory text."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "PyYAML>=6.0",
+]
+
+[project.scripts]
+biotrans-audit = "biotrans_audit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-m 'not protected_integrity'"
+markers = [
+    "protected_integrity: reads real protected hold-out bytes; disabled by default and requires explicit authorization via split_guard.",
+    "slow: 重型用例：真实语料大文件、端到端批量、长时间运行。默认仍随全量运行；迭代快轨用 -m \"not slow and not protected_integrity\" 排除。",
+]

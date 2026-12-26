@@ -1,0 +1,36 @@
+id,page_value,anchor,source_value
+A01,NCT04601857,protocolSection.identificationModule.nctId,NCT04601857
+A02,2 期,protocolSection.designModule.phases[0],PHASE2
+A03,非随机、开放标签,protocolSection.designModule.designInfo.allocation / maskingInfo.masking,NON_RANDOMIZED / NONE
+A04,实际入组 43 人,protocolSection.designModule.enrollmentInfo.count,43
+A05,提前终止,protocolSection.statusModule.overallStatus,TERMINATED
+A06,终止原因：申办方战略考虑，非安全原因,protocolSection.statusModule.whyStopped,Sponsor decided to discontinue the study due to strategic considerations and not due to any safety-related concerns.
+A07,futibatinib 20 mg 口服每日一次,protocolSection.armsInterventionsModule.armGroups[0].description,futibatinib 20 milligrams (mg)、orally、once daily (QD)
+A08,pembrolizumab 200 mg 静脉每 3 周一次,protocolSection.armsInterventionsModule.armGroups[0].description,pembrolizumab 200 mg、intravenously (IV)、every 3 weeks (Q3W)
+A09,队列 A 17 人,resultsSection.outcomeMeasuresModule.outcomeMeasures[0].denoms[0].counts[OG000],17
+A10,队列 B 26 人,resultsSection.outcomeMeasuresModule.outcomeMeasures[0].denoms[0].counts[OG001],26
+A11,主要终点 ORR（RECIST 1.1，研究者评估）,resultsSection.outcomeMeasuresModule.outcomeMeasures[0].title / description,Objective Response Rate (ORR) ... RECIST 1.1 ... investigator assessment
+A12,时间框架：最长 38 个月,resultsSection.outcomeMeasuresModule.outcomeMeasures[0].timeFrame,Up to 38 months
+A13,队列 A ORR 47.1%（95% CI 23.0–72.2）,resultsSection.outcomeMeasuresModule.outcomeMeasures[0].classes[0].categories[0].measurements[OG000],value 47.1 / lowerLimit 23.0 / upperLimit 72.2
+A14,队列 B ORR 26.9%（95% CI 11.6–47.8）,resultsSection.outcomeMeasuresModule.outcomeMeasures[0].classes[0].categories[0].measurements[OG001],value 26.9 / lowerLimit 11.6 / upperLimit 47.8
+A15,队列 A DCR 82.4%（95% CI 56.6–96.2）,resultsSection.outcomeMeasuresModule.outcomeMeasures[1].classes[0].categories[0].measurements[OG000],value 82.4 / lowerLimit 56.6 / upperLimit 96.2
+A16,队列 B DCR 53.8%（95% CI 33.4–73.4）,resultsSection.outcomeMeasuresModule.outcomeMeasures[1].classes[0].categories[0].measurements[OG001],value 53.8 / lowerLimit 33.4 / upperLimit 73.4
+A17,DOR 分母：A 8 人、B 7 人,resultsSection.outcomeMeasuresModule.outcomeMeasures[2].denoms[0].counts,OG000 8 / OG001 7
+A18,队列 A 中位 DOR 12.32 个月（全距 6.5–24.0）,resultsSection.outcomeMeasuresModule.outcomeMeasures[2].classes[0].categories[0].measurements[OG000],value 12.32 / lowerLimit 6.5 / upperLimit 24.0 (Full Range)
+A19,队列 B 中位 DOR 14.46 个月（全距 3.0–23.5）,resultsSection.outcomeMeasuresModule.outcomeMeasures[2].classes[0].categories[0].measurements[OG001],value 14.46 / lowerLimit 3.0 / upperLimit 23.5 (Full Range)
+A20,队列 A 中位 PFS 8.3 个月（95% CI 3.5–18.5）,resultsSection.outcomeMeasuresModule.outcomeMeasures[3].classes[0].categories[0].measurements[OG000],value 8.3 / lowerLimit 3.5 / upperLimit 18.5
+A21,队列 B 中位 PFS 4.1 个月（95% CI 2.1–8.3）,resultsSection.outcomeMeasuresModule.outcomeMeasures[3].classes[0].categories[0].measurements[OG001],value 4.1 / lowerLimit 2.1 / upperLimit 8.3
+A22,队列 A 中位 OS 16.2 个月（95% CI 6.6–上限无法估计）,resultsSection.outcomeMeasuresModule.outcomeMeasures[4].classes[0].categories[0].measurements[OG000],value 16.2 / lowerLimit 6.6 / upperLimit NA
+A23,队列 B 中位 OS 18.3 个月（95% CI 6.2–上限无法估计）,resultsSection.outcomeMeasuresModule.outcomeMeasures[4].classes[0].categories[0].measurements[OG001],value 18.3 / lowerLimit 6.2 / upperLimit NA
+A24,TEAE：A 17/17、B 26/26,resultsSection.outcomeMeasuresModule.outcomeMeasures[5].classes[0].categories[0].measurements,OG000 17 / OG001 26
+A25,严重不良事件：A 10/17、B 12/26,resultsSection.adverseEventsModule.eventGroups[EG000|EG001].seriousNumAffected / seriousNumAtRisk,EG000 10/17 / EG001 12/26
+A26,死亡：A 7/17、B 13/26,resultsSection.adverseEventsModule.eventGroups[EG000|EG001].deathsNumAffected / deathsNumAtRisk,EG000 7/17 / EG001 13/26
+A27,高磷血症：A 12/17、B 13/26,resultsSection.adverseEventsModule.otherEvents[term=Hyperphosphataemia].stats,EG000 12/17 / EG001 13/26
+A28,腹泻：A 9/17、B 14/26,resultsSection.adverseEventsModule.otherEvents[term=Diarrhoea].stats,EG000 9/17 / EG001 14/26
+A29,因不良事件退出：A 3、B 7,resultsSection.participantFlowModule.periods[0].dropWithdraws[type=Adverse Event/Serious Adverse Event],FG000 3 / FG001 7
+A30,全体平均年龄 72.6 岁（SD 9.86）,"resultsSection.baselineCharacteristicsModule.measures[title=Age, Continuous].classes[0].categories[0].measurements[BG002]",value 72.6 / spread 9.86
+A31,结果首次公布 2025-12-31,protocolSection.statusModule.resultsFirstPostDateStruct.date,2025-12-31
+A32,记录最后更新 2025-12-31,protocolSection.statusModule.lastUpdatePostDateStruct.date,2025-12-31
+A33,队列 A 入组定义：有 FGFR3 突变或 FGFR1–4 融合/重排,protocolSection.eligibilityModule.eligibilityCriteria,Cohort A: must have an FGFR3 mutation or FGFR1-4 fusion/rearrangement.
+A34,队列 B 入组定义：其他所有尿路上皮癌患者（含其他基因改变与野生型）,protocolSection.eligibilityModule.eligibilityCriteria,Cohort B: all other patients with UC (including patients with other FGFR or non-FGFR genetic aberrations and patients with wild-type \[non-mutated\] tumors)
+A35,不适合或不耐受标准含铂化疗；晚期或转移性尿路上皮癌,protocolSection.eligibilityModule.eligibilityCriteria,Unfit for or intolerant to standard platinum-based chemotherapy.、advanced or metastatic urothelial carcinoma

@@ -1,0 +1,96 @@
+# Pre-registered evaluation protocol v1 (machine-readable). Human-readable text: protocols/evaluation_protocol_v1.md
+# Executed by src/biotrans_audit/eval_protocol.py. Changing ANY value after the formal run starts requires a new
+# protocol version with a dated amendment; the protocol file hash is recorded in the run configuration lock.
+protocol_id: biotrans-eval-v1
+version: "1.0"
+registered_at: "2026-12-14"
+amended_at: "2026-12-15"                # pre-run: complete-input requirement and scoring for new gate rules
+analysis_sets:
+  primary:
+    - {set: HOLDOUT_SET_A, members: "corpus/splits/holdout_set_a_independence.yaml#primary_analysis", genre: clinical_abstract}
+    - {set: HOLDOUT_SET_B, members: all, genre: fda_label_section14}
+  sensitivity:
+    - {set: HOLDOUT_SET_A, members: "corpus/splits/holdout_set_a_independence.yaml#sensitivity_only", genre: clinical_abstract}
+  reported_separately_by_genre: true   # clinical abstracts and FDA labels are never pooled into one estimate
+  sampling_frames: separate            # amendment 2026-12-14 (before any formal run): clinical_primary (13), clinical_sensitivity (7)
+                                       # and regulatory (10) are each sampled, reconciled and scored on their own frame
+                                       # (seed = sampling.seed + group index); units outside every group are refused.
+                                       # Entry point: python -m biotrans_audit.eval_protocol (score_by_group)
+unit: segment                           # one source paragraph and its translation (seg_id)
+strata:                                 # assigned from the gate output of the arm being evaluated, BEFORE annotation
+  hard_fail:       "segment status HARD_FAIL (quarantined)"
+  review:          "segment carries a requires_review finding (pending_review)"
+  released_warn:   "released with minor warnings only"
+  released_clean:  "released with no finding"
+sampling:
+  seed: 20261214
+  census_strata: [hard_fail, review]    # every unit annotated (inclusion probability 1)
+  census_cap_per_stratum: 200           # above the cap, simple random sample of 200 (probability = 200 / N)
+  sampled_strata:
+    released_warn:  {n: 60, min_fraction: 0.2}    # n = max(n, ceil(min_fraction * N)), capped at N
+    released_clean: {n: 120, min_fraction: 0.2}
+severity:                               # judged on the translation against the source, ignoring gate alarms
+  critical: "could change a clinical, investment or regulatory decision: wrong or invented number, dose, unit, schedule, arm assignment, sample size; lost or inverted negation / statistical qualifier (significance, superiority, non-inferiority, formal testing, multiplicity, maturity); wrong safety finding; omitted sentence carrying any of these"
+  major: "changes meaning but not decision-critical: wrong controlled term, wrong analysis population or assessment body, omitted non-critical clause, mistranslated condition / biomarker label"
+  minor: "accuracy-neutral: style, fluency, register, punctuation, inconsistent but correct terminology"
+categories: [number, unit_dose_schedule, arm_binding, terminology, negation_qualifier, omission, addition, mistranslation, fluency]
+missing_translation: "an empty or absent target segment is ONE critical omission error in that unit"
+annotation:
+  reviewers_per_unit: 2                 # independent, qualified bilingual reviewers (clinical / RA background)
+  blind_to: [gate_alarms, stratum, model_identity, arm]
+  record_per_error: [error_id, category, severity, src_span, tgt_span, comment]
+adjudication:
+  error_identity: "same unit, same category, overlapping source span"
+  both_report: keep, severity = higher of the two unless the arbiter rules otherwise
+  one_reports: arbiter decides keep / drop and severity
+  arbiter: "third reviewer, sees both annotations, still blind to gate alarms"
+  agreement_reported: "Per-group Cohen's kappa on critical-error presence from reviewer A and B files before arbitration; null if undefined."
+alarm_error_matching:                   # applied after adjudication; an alarm and an error match when BOTH hold
+  same_unit: true
+  excluded_informational_rules: [NUMERIC_REPEAT_MERGED]  # remains in the released_warn sampling stratum
+  rule_category_map:
+    NUMERIC_CONSERVATION: [number, omission]
+    NUMERIC_ADDED: [addition, number]
+    NUMERIC_ADDED_MINOR: [addition, number]
+    DOSING_UNIT_CONSERVATION: [unit_dose_schedule]
+    DOSING_SCHEDULE_POLARITY: [unit_dose_schedule, negation_qualifier]
+    ARM_VALUE_SWAP: [arm_binding, number]
+    ARM_BINDING_UNVERIFIED: [arm_binding, number]
+    RESPECTIVELY_UNVERIFIED: [arm_binding]
+    GLOSSARY_FORBIDDEN_MAPPING: [terminology, mistranslation]
+    GLOSSARY_PREFERRED_MISSING: [terminology]
+    DRUG_INN_MISMATCH: [terminology, mistranslation]
+    DOC_TERM_CONSISTENCY: [terminology]
+    REGULATORY_MODAL_SHALL: [negation_qualifier, mistranslation]
+    CLINICAL_LOGIC_NEGATION: [negation_qualifier]
+    CLINICAL_LOGIC_SUPERIORITY_NOT_SHOWN: [negation_qualifier]
+    CLINICAL_LOGIC_NOT_FORMALLY_TESTED: [negation_qualifier]
+    CLINICAL_LOGIC_MULTIPLICITY_UNADJUSTED: [negation_qualifier]
+    CLINICAL_LOGIC_ENDPOINT_NOT_MET: [negation_qualifier]
+    CLINICAL_LOGIC_NOMINAL_P: [negation_qualifier]
+    CLINICAL_LOGIC_IMMATURE_DATA: [negation_qualifier]
+    CLINICAL_LOGIC_TREND_OVERCLAIM: [negation_qualifier]
+    CLINICAL_LOGIC_EXCEPTION: [negation_qualifier, omission]
+  counting: "per unit: errors_caught = adjudicated errors matched by >= 1 alarm; alarms_true = alarms (one per rule per unit) matched by >= 1 adjudicated error"
+endpoints:
+  primary:
+    - {id: recall_critical, definition: "weighted errors_caught / weighted errors, critical errors only", estimator: stratified Horvitz-Thompson}
+    - {id: precision_hard_fail, definition: "weighted true HARD_FAIL alarms / weighted HARD_FAIL alarms"}
+    - {id: residual_critical_released, definition: "weighted critical errors per released segment (released_warn + released_clean strata)"}
+  secondary: [recall_all_severities, precision_all_alarms, precision_review_alarms, residual_major_released, kappa]
+  precision_review_alarms: "Only scored WARN rules whose requires_review flag held a segment in the review stratum."
+interval: {method: stratified bootstrap (resample units within strata), replicates: 2000, level: 0.95,
+           note: "Sensitivity resamples whole documents within each group with paragraph inclusion weights fixed; report valid replicates and null intervals where unavailable."}
+denominators:                           # every run reports all of these, from the ledgers, before any metric
+  - documents_total
+  - documents_failed (processing / translation / alignment), excluded from accuracy, reported as failure rate
+  - segments_total, segments_failed
+  - segments_missing_translation (counted as critical omissions in their units)
+  - segments_quarantined, segments_pending_review, segments_released (warn / clean)
+  - units_sampled per stratum and inclusion probability
+  - units_with_incomplete_annotation (formal scoring refuses any incomplete sample)
+stopping_and_reporting:
+  - "No interim looks at hold-out metrics; the run is analysed once after adjudication is complete."
+  - "Formal scoring requires a reconciled ledger for every registered document, including explicitly recorded failures, complete adjudication of the sample, and a scoring policy for each emitted gate rule."
+  - "All endpoints reported with denominators and intervals, including null or unfavourable results."
+  - "Synthetic rehearsal results are labelled as such and never reported as performance."

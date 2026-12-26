@@ -1,0 +1,8180 @@
+version: 0.4.0
+license_note: 'Two-tier public clinical & regulatory glossary built from public FDA/ICH/WHO INN/CTCAE
+  conventions. No proprietary MedDRA content. This build script reads only corpus/splits/train_pre2026.yaml,
+  but two inputs predate the split lock and are NOT leakage-free: core_v0.2 (built 2026-12-11 on 230 docs,
+  23 of which are now in test_2026_h1 / val_2026_h2 / regulatory_labels_eval) and claude_additions_v0.3
+  (proposed while reading regulatory_labels_eval). See each term''s `provenance`. Treat results on regulatory_labels_eval
+  as development-set performance.'
+build_inputs:
+  train_split:
+    path: corpus/splits/train_pre2026.yaml
+    sha256: 318510c8d9dc6cce1e23fef930e6e288130f08235e5d0a146a785922fbb02c28
+  core_v02:
+    path: glossary/core_v0.2.yaml
+    sha256: 81c1db256b7f7ba73217f3a66ff147bb472c471583ceea1e307bd8b66a151cca
+  claude_additions:
+    path: glossary/claude_additions_v0.3.yaml
+    sha256: d034475daaf962410e7aa4ac50f9363500bcbf432ebf8166aa7374e1547e4f57
+  build_script:
+    path: scripts/mine_train_glossary.py
+    sha256: 84af6e2023dfb8c144ca898fdb9ea2081457b4fe7c0e03aa5698bb04ef63af02
+  v04_build:
+    base:
+      path: glossary/core_v0.3.yaml
+      sha256: 6e3c902dddf28985a21e0f9d184fe5e3017a8840a0e179445a058ad55580c126
+    decision_file:
+      path: plans/astra/stages/S4-term-decisions-20261220.md
+      sha256: b3066e615df099ca81856acc7400992bd607267751b68b84ae7bbb928bb8c595
+    pending:
+      glossary/pending/s4_batch1_terms.yaml: ac9256cc68f3e8a4b0564e8c695e3e2c30926f1e59a6bd161b521b6641568647
+      glossary/pending/s4_batch2_read1_terms.yaml: cd4a1f77a813d4be274ea844d755767a7f865942a5a31549045cd758b2aee802
+      glossary/pending/s4_batch2_read2_terms.yaml: a6d3d9da71776fbae344dae8c7ae8390167533f3f88a1c6412b2f76b6ece3945
+      glossary/pending/s4_batch2_read3_terms.yaml: 54985c1c2e46a18c1db71f0d48c693c21c7f60d9a0dfb85e644c99cca9393bd5
+      glossary/pending/s4_batch2_read4_terms.yaml: 635713b866d4863c5fdcf4bbdbfdf674b4bbf1c88f359d194b10aa9e7c121343
+      glossary/pending/s4_batch3_read1_terms.yaml: 3eb39a66daa6bc792d4004de32264b3c7362f77dfb9aa2f95eb05b09621590dd
+      glossary/pending/s4_batch3_read2_terms.yaml: bea8defa2caae5b24a2a39911a8b693cf6b08ea8614c7b5fe779c48d0ec80561
+      glossary/pending/s4_batch3_read3_terms.yaml: 299346d02018bcb6a2abd1e4504d84f109e8c4b7400cae44bf03a4d3ec4dcbbb
+      glossary/pending/s4_batch3_read4_terms.yaml: 67758f0005866866ab020ed79fa064a3a1243effcaa600f6f7ae97f7d48a05c6
+      glossary/pending/s4_term_decisions.yaml: ef6c1b2937d3aa6dce4f278053a745849c6aa3d244188212c82a4cbe633aa31e
+    build_script: scripts/build_glossary_v04.py
+summary:
+  total_terms: 536
+  tier_a_gate_terms: 127
+  tier_b_prompt_only_terms: 409
+  train_docs_scanned: 432
+terms:
+- id: END-001
+  en: PFS
+  en_aliases:
+  - Progression-Free Survival
+  - progression-free survival
+  zh_preferred: 无进展生存期
+  zh_forbidden:
+  - 总生存期
+  - 无病生存期
+  companion_en:
+  - OS
+  - DFS
+  domain:
+  - clinical_endpoints
+  - equity_research
+  source: FDA Oncology Endpoints Guidance / CDE
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  zh_accepted:
+  - 无进展生存
+  train_doc_hits: 130
+- id: END-002
+  en: mPFS
+  en_aliases:
+  - median PFS
+  - median progression-free survival
+  zh_preferred: 中位无进展生存期
+  zh_forbidden:
+  - 平均无进展生存期
+  - 中位总生存期
+  companion_en:
+  - mOS
+  - OS
+  domain:
+  - clinical_endpoints
+  - equity_research
+  source: FDA Oncology Endpoints Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 70
+- id: END-003
+  en: OS
+  en_aliases:
+  - Overall Survival
+  - overall survival
+  zh_preferred: 总生存期
+  zh_forbidden:
+  - 无进展生存期
+  companion_en:
+  - PFS
+  domain:
+  - clinical_endpoints
+  - equity_research
+  source: FDA Oncology Endpoints Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  zh_accepted:
+  - 总生存
+  train_doc_hits: 117
+- id: END-004
+  en: mOS
+  en_aliases:
+  - median OS
+  - median overall survival
+  zh_preferred: 中位总生存期
+  zh_forbidden:
+  - 平均总生存期
+  - 中位无进展生存期
+  companion_en:
+  - mPFS
+  - PFS
+  domain:
+  - clinical_endpoints
+  - equity_research
+  source: FDA Oncology Endpoints Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 43
+- id: END-005
+  en: ORR
+  en_aliases:
+  - Objective Response Rate
+  - objective response rate
+  - Overall Response Rate
+  - overall response rate
+  zh_preferred: 客观缓解率
+  zh_forbidden:
+  - 疾病控制率
+  - 完全缓解率
+  companion_en:
+  - DCR
+  - CR
+  - complete response rate
+  - complete response
+  - complete remission
+  - CR rate
+  domain:
+  - clinical_endpoints
+  - equity_research
+  source: RECIST v1.1
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 83
+- id: END-006
+  en: DoR
+  en_aliases:
+  - DOR
+  - Duration of Response
+  - duration of response
+  zh_preferred: 缓解持续时间
+  zh_forbidden:
+  - 无进展生存期
+  companion_en:
+  - PFS
+  domain:
+  - clinical_endpoints
+  - equity_research
+  source: RECIST v1.1
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 44
+- id: END-007
+  en: DCR
+  en_aliases:
+  - Disease Control Rate
+  - disease control rate
+  zh_preferred: 疾病控制率
+  zh_forbidden:
+  - 客观缓解率
+  companion_en:
+  - ORR
+  domain:
+  - clinical_endpoints
+  - equity_research
+  source: RECIST v1.1
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 16
+- id: END-008
+  en: CR
+  en_aliases:
+  - Complete Response
+  - complete response
+  zh_preferred: 完全缓解
+  zh_forbidden:
+  - 部分缓解
+  companion_en:
+  - PR
+  - partial response
+  domain:
+  - clinical_endpoints
+  source: RECIST v1.1
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 51
+- id: END-009
+  en: PR
+  en_aliases:
+  - Partial Response
+  - partial response
+  zh_preferred: 部分缓解
+  zh_forbidden:
+  - 完全缓解
+  companion_en:
+  - CR
+  - complete response
+  - progesterone receptor
+  - ER and PR
+  domain:
+  - clinical_endpoints
+  source: RECIST v1.1
+  exclude_context:
+  - \bprogesterone\s+receptor\b
+  - \bER\s+and(?:/or)?\s+PR\b
+  - \bPR\s+negative\b
+  - \bPR\s+positive\b
+  - \bPgR\b
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 27
+- id: END-010
+  en: SD
+  en_aliases:
+  - Stable Disease
+  - stable disease
+  zh_preferred: 疾病稳定
+  zh_forbidden:
+  - 疾病进展
+  companion_en:
+  - PD
+  - progressive disease
+  - standard deviation
+  domain:
+  - clinical_endpoints
+  source: RECIST v1.1
+  exclude_context:
+  - \bmean\s*\(\s*SD\s*\)
+  - \(\s*SD\s*\)
+  - ±\s*SD\b
+  - \bSD\s*[=:]
+  - \[\s*SD\s*\]
+  - \bstandard\s+deviations?\s*\(SD\)
+  - \b\d+(?:\.\d+)?\s+SD\b
+  - \bSD\s+(?:was|were|of)\s+\d
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 23
+- id: END-011
+  en: PD
+  en_aliases:
+  - Progressive Disease
+  - progressive disease
+  zh_preferred: 疾病进展
+  zh_forbidden:
+  - 疾病稳定
+  companion_en:
+  - SD
+  - stable disease
+  - pharmacodynamics
+  - pharmacodynamic
+  domain:
+  - clinical_endpoints
+  source: RECIST v1.1
+  exclude_context:
+  - \bPD-(?:L?1|L2|\(L\)1)\b
+  - \bPD-1/PD-L1\b
+  - \bPD-ligand\s*[12]?\b
+  - \bPK/PD\b
+  - \bpharmacodynamics?\b
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 17
+- id: END-012
+  en: DFS
+  en_aliases:
+  - Disease-Free Survival
+  - disease-free survival
+  zh_preferred: 无病生存期
+  zh_forbidden:
+  - 无进展生存期
+  - 无事件生存期
+  companion_en:
+  - PFS
+  - EFS
+  domain:
+  - clinical_endpoints
+  source: FDA Oncology Endpoints Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 6
+- id: END-013
+  en: EFS
+  en_aliases:
+  - Event-Free Survival
+  - event-free survival
+  zh_preferred: 无事件生存期
+  zh_forbidden:
+  - 无病生存期
+  - 无进展生存期
+  companion_en:
+  - DFS
+  - PFS
+  domain:
+  - clinical_endpoints
+  source: FDA Oncology Endpoints Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 16
+- id: END-014
+  en: pCR
+  en_aliases:
+  - pathological complete response
+  - pathologic complete response
+  zh_preferred: 病理完全缓解
+  zh_forbidden:
+  - 部分缓解
+  companion_en:
+  - PR
+  - MPR
+  domain:
+  - clinical_endpoints
+  source: FDA Neoadjuvant Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 15
+- id: END-015
+  en: BICR
+  en_aliases:
+  - Blinded Independent Central Review
+  - blinded independent central review
+  zh_preferred: 盲态独立中心审查
+  zh_forbidden:
+  - 研究者评估
+  companion_en:
+  - INV
+  - investigator-assessed
+  - investigator assessment
+  - BIRC
+  - blinded independent review committee
+  domain:
+  - clinical_endpoints
+  - ra
+  source: FDA Clinical Trial Imaging Endpoint Process Standards (R-12 ruling 2026-12-15)
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  zh_accepted:
+  - 盲态独立中心审评
+  - 盲态独立影像审评
+  - 盲态独立影像审查
+  train_doc_hits: 21
+- id: END-038
+  en: BIRC
+  en_aliases:
+  - blinded independent review committee
+  - BIRC-assessed
+  zh_preferred: 盲态独立审查委员会
+  zh_accepted:
+  - 盲态独立审评委员会
+  - 盲态独立评审委员会
+  zh_forbidden:
+  - 研究者评估
+  companion_en:
+  - INV
+  - investigator-assessed
+  - investigator assessment
+  - BICR
+  - blinded independent central review
+  domain:
+  - clinical_endpoints
+  - ra
+  source: CARES-310 primary report (PMID 37499670; R-12 ruling 2026-12-15)
+  tier_level: A_GATE
+  provenance: remediation_p2_birc_scope
+  train_doc_hits: 9
+- id: END-016
+  en: INV
+  en_aliases:
+  - investigator-assessed
+  - investigator assessment
+  zh_preferred: 研究者评估
+  zh_forbidden:
+  - 盲态独立中心审评
+  - 独立审评
+  companion_en:
+  - BICR
+  - BIRC
+  - IRC
+  - IRRC
+  domain:
+  - clinical_endpoints
+  - ra
+  source: FDA Clinical Trial Imaging Endpoint Process Standards
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 20
+- id: END-017
+  en: HR
+  en_aliases:
+  - hazard ratio
+  - Hazard Ratio
+  zh_preferred: 风险比
+  zh_forbidden:
+  - 比值比
+  - 相对危险度
+  companion_en:
+  - OR
+  - odds ratio
+  - RR
+  - relative risk
+  - hormone receptor
+  - HR+
+  - HR-
+  domain:
+  - stats
+  - equity_research
+  source: ICH E9
+  exclude_context:
+  - \bhormone\s+receptor(?:s)?(?:\s*\(HR\))?(?:[\s-]+(?:status|positive|negative))?
+  - \bHR\s*[+\-−]
+  - \bHR[- ](?:positive|negative)\b
+  - \(HR\)\s+status
+  - \bHR\s+status\b
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 106
+- id: END-018
+  en: CI
+  en_aliases:
+  - confidence interval
+  - Confidence Interval
+  zh_preferred: 置信区间
+  zh_forbidden:
+  - 预测区间
+  - 四分位距
+  companion_en:
+  - IQR
+  - interquartile range
+  - prediction interval
+  domain:
+  - stats
+  - equity_research
+  source: ICH E9
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 249
+- id: END-019
+  en: mDoR
+  en_aliases:
+  - mDOR
+  - median duration of response
+  - median DoR
+  zh_preferred: 中位缓解持续时间
+  zh_forbidden:
+  - 平均缓解持续时间
+  - 中位无进展生存期
+  companion_en:
+  - mPFS
+  - PFS
+  domain:
+  - clinical_endpoints
+  - equity_research
+  source: RECIST v1.1 / FDA Oncology Endpoints Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 25
+- id: END-020
+  en: CBR
+  en_aliases:
+  - clinical benefit rate
+  - Clinical Benefit Rate
+  zh_preferred: 临床获益率
+  zh_forbidden:
+  - 客观缓解率
+  - 疾病控制率
+  companion_en:
+  - ORR
+  - DCR
+  - response rate
+  - objective response
+  - overall response
+  domain:
+  - clinical_endpoints
+  - phase2
+  source: RECIST v1.1 / Oncology Clinical Conventions
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 4
+- id: END-021
+  en: MPR
+  en_aliases:
+  - major pathological response
+  - major pathologic response
+  zh_preferred: 主要病理缓解
+  zh_forbidden:
+  - 病理完全缓解
+  companion_en:
+  - pCR
+  - pathological complete response
+  domain:
+  - clinical_endpoints
+  - phase2
+  source: FDA Neoadjuvant Oncology Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 7
+- id: END-022
+  en: IDFS
+  en_aliases:
+  - iDFS
+  - invasive disease-free survival
+  zh_preferred: 无浸润性疾病生存期
+  zh_forbidden:
+  - 无进展生存期
+  - 总生存期
+  companion_en:
+  - PFS
+  - OS
+  - DFS
+  domain:
+  - clinical_endpoints
+  - equity_research
+  source: STEEP Criteria / FDA Breast Cancer Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 2
+- id: END-023
+  en: RFS
+  en_aliases:
+  - recurrence-free survival
+  - relapse-free survival
+  zh_preferred: 无复发生存期
+  zh_forbidden:
+  - 无进展生存期
+  - 总生存期
+  companion_en:
+  - PFS
+  - OS
+  - DFS
+  domain:
+  - clinical_endpoints
+  source: FDA Oncology Endpoints Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 8
+- id: END-024
+  en: TTR
+  en_aliases:
+  - time to response
+  - Time to Response
+  zh_preferred: 至缓解时间
+  zh_forbidden:
+  - 缓解持续时间
+  companion_en:
+  - DoR
+  - DOR
+  - duration of response
+  domain:
+  - clinical_endpoints
+  - phase2
+  source: RECIST v1.1 / ClinicalTrials.gov
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 8
+- id: END-025
+  en: MRD
+  en_aliases:
+  - minimal residual disease
+  - measurable residual disease
+  zh_preferred: 微小残留病
+  zh_forbidden:
+  - 完全缓解
+  companion_en:
+  - CR
+  - complete response
+  domain:
+  - clinical_endpoints
+  - hematology
+  source: FDA Hematologic Malignancies MRD Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 10
+- id: END-026
+  en: primary endpoint
+  en_aliases:
+  - primary outcome
+  - primary efficacy endpoint
+  zh_preferred: 主要终点
+  zh_forbidden:
+  - 次要终点
+  - 探索性终点
+  companion_en:
+  - secondary endpoint
+  - secondary outcome
+  - exploratory endpoint
+  domain:
+  - clinical_endpoints
+  - ra
+  - equity_research
+  source: ICH E9
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  zh_accepted:
+  - 主要结局
+  - 主要疗效终点
+  - 主要疗效指标
+  train_doc_hits: 332
+- id: END-027
+  en: secondary endpoint
+  en_aliases:
+  - secondary outcome
+  - key secondary endpoint
+  zh_preferred: 次要终点
+  zh_forbidden:
+  - 主要终点
+  - 探索性终点
+  companion_en:
+  - primary endpoint
+  - primary outcome
+  - exploratory endpoint
+  domain:
+  - clinical_endpoints
+  - ra
+  - equity_research
+  source: ICH E9
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 16
+- id: END-028
+  en: co-primary endpoint
+  en_aliases:
+  - co-primary endpoints
+  - dual primary endpoints
+  - dual primary endpoint
+  zh_preferred: 共同主要终点
+  zh_forbidden:
+  - 次要终点
+  companion_en:
+  - secondary endpoint
+  - secondary endpoints
+  domain:
+  - clinical_endpoints
+  - stats
+  - ra
+  source: FDA Multiple Endpoints Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 2
+- id: END-029
+  en: MACE
+  en_aliases:
+  - major adverse cardiovascular events
+  - major adverse cardiovascular event
+  - MACE-3
+  - 3-point MACE
+  zh_preferred: 主要不良心血管事件
+  zh_forbidden:
+  - 严重不良事件
+  - 全因死亡
+  companion_en:
+  - SAE
+  - all-cause mortality
+  - all-cause death
+  domain:
+  - clinical_endpoints
+  - cardiovascular
+  - metabolic
+  source: FDA Cardiovascular Outcomes Trials Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 4
+- id: END-030
+  en: HbA1c
+  en_aliases:
+  - glycated hemoglobin
+  - glycosylated hemoglobin
+  zh_preferred: 糖化血红蛋白
+  zh_forbidden:
+  - 空腹血糖
+  companion_en:
+  - FPG
+  - fasting plasma glucose
+  domain:
+  - clinical_endpoints
+  - metabolic
+  source: FDA Type 2 Diabetes Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 8
+- id: END-031
+  en: eGFR
+  en_aliases:
+  - estimated glomerular filtration rate
+  zh_preferred: 估算肾小球滤过率
+  zh_forbidden:
+  - 尿白蛋白肌酐比值
+  - 血肌酐
+  companion_en:
+  - UACR
+  - serum creatinine
+  domain:
+  - clinical_endpoints
+  - metabolic
+  - renal
+  source: KDIGO / FDA CKD Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 9
+- id: END-032
+  en: UACR
+  en_aliases:
+  - urine albumin-to-creatinine ratio
+  - urinary albumin-to-creatinine ratio
+  zh_preferred: 尿白蛋白/肌酐比值
+  zh_forbidden:
+  - 估算肾小球滤过率
+  companion_en:
+  - eGFR
+  domain:
+  - clinical_endpoints
+  - renal
+  source: KDIGO / FDA CKD Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 4
+- id: END-033
+  en: PASI
+  en_aliases:
+  - Psoriasis Area and Severity Index
+  zh_preferred: 银屑病面积和严重程度指数
+  zh_forbidden:
+  - 湿疹面积和严重程度指数
+  companion_en:
+  - EASI
+  - IGA
+  domain:
+  - clinical_endpoints
+  - autoimmune
+  source: FDA Psoriasis Clinical Trial Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 6
+- id: END-034
+  en: FEV1
+  en_aliases:
+  - ppFEV1
+  - forced expiratory volume in 1 second
+  zh_preferred: 第一秒用力呼气容积
+  zh_forbidden:
+  - 用力肺活量
+  companion_en:
+  - FVC
+  domain:
+  - clinical_endpoints
+  - respiratory
+  source: FDA COPD / Asthma / CF Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 7
+- id: END-035
+  en: SVR12
+  en_aliases:
+  - sustained virologic response at 12 weeks
+  - sustained virological response
+  zh_preferred: 治疗后12周持续病毒学应答
+  zh_forbidden:
+  - 病毒学突破
+  companion_en:
+  - virologic failure
+  - virologic breakthrough
+  domain:
+  - clinical_endpoints
+  - anti_infective
+  source: FDA Chronic HCV Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 1
+- id: END-036
+  en: HRQoL
+  en_aliases:
+  - health-related quality of life
+  - patient-reported outcomes
+  - PRO
+  zh_preferred: 健康相关生活质量
+  zh_forbidden:
+  - 总生存期
+  companion_en:
+  - OS
+  - overall survival
+  domain:
+  - clinical_endpoints
+  - ra
+  source: FDA Patient-Reported Outcome Measures Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 10
+- id: STAT-001
+  en: ITT
+  en_aliases:
+  - Intention-to-Treat
+  - intent-to-treat
+  zh_preferred: 意向治疗
+  zh_forbidden:
+  - 符合方案集
+  - 安全性分析集
+  companion_en:
+  - PPS
+  - PP
+  - SAS
+  domain:
+  - stats
+  - ra
+  source: ICH E9
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 54
+- id: STAT-002
+  en: mITT
+  en_aliases:
+  - modified intention-to-treat
+  - modified intent-to-treat
+  zh_preferred: 改良意向治疗
+  zh_forbidden:
+  - 符合方案集
+  companion_en:
+  - PPS
+  domain:
+  - stats
+  - ra
+  source: ICH E9
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 10
+- id: STAT-003
+  en: FAS
+  en_aliases:
+  - Full Analysis Set
+  - full analysis set
+  zh_preferred: 全分析集
+  zh_forbidden:
+  - 符合方案集
+  - 安全性分析集
+  companion_en:
+  - PPS
+  - SAS
+  domain:
+  - stats
+  - ra
+  source: ICH E9
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 14
+- id: STAT-004
+  en: PPS
+  en_aliases:
+  - Per-Protocol Set
+  - per-protocol set
+  - per-protocol population
+  zh_preferred: 符合方案集
+  zh_forbidden:
+  - 全分析集
+  - 意向治疗
+  companion_en:
+  - FAS
+  - ITT
+  domain:
+  - stats
+  - ra
+  source: ICH E9
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 1
+- id: STAT-005
+  en: SAS
+  en_aliases:
+  - Safety Analysis Set
+  - safety analysis set
+  - safety population
+  zh_preferred: 安全性分析集
+  zh_forbidden:
+  - 全分析集
+  - 符合方案集
+  companion_en:
+  - FAS
+  - PPS
+  domain:
+  - stats
+  - ra
+  source: ICH E9
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 10
+- id: STAT-006
+  en: non-inferiority
+  en_aliases:
+  - noninferiority
+  - noninferior
+  - non-inferior
+  zh_preferred: 非劣效
+  zh_forbidden:
+  - 优效
+  - 等效
+  companion_en:
+  - superiority
+  - superior
+  - equivalence
+  domain:
+  - stats
+  - ra
+  - equity_research
+  source: ICH E9 / E10
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 26
+- id: STAT-007
+  en: superiority
+  en_aliases: []
+  zh_preferred: 优效
+  zh_forbidden:
+  - 非劣效
+  companion_en:
+  - non-inferiority
+  - noninferiority
+  - noninferior
+  domain:
+  - stats
+  - ra
+  - equity_research
+  source: ICH E9 / E10
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  zh_accepted:
+  - 优于
+  - 优效性
+  train_doc_hits: 15
+- id: STAT-008
+  en: two-sided
+  en_aliases:
+  - 2-sided
+  zh_preferred: 双侧
+  zh_forbidden:
+  - 单侧
+  companion_en:
+  - one-sided
+  - 1-sided
+  domain:
+  - stats
+  source: ICH E9
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 10
+- id: STAT-009
+  en: one-sided
+  en_aliases:
+  - 1-sided
+  zh_preferred: 单侧
+  zh_forbidden:
+  - 双侧
+  companion_en:
+  - two-sided
+  - 2-sided
+  domain:
+  - stats
+  source: ICH E9
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 16
+- id: STAT-010
+  en: post-hoc
+  en_aliases:
+  - post hoc
+  zh_preferred: 事后
+  zh_forbidden:
+  - 预先设定
+  - 预设
+  companion_en:
+  - pre-specified
+  - prespecified
+  domain:
+  - stats
+  - equity_research
+  source: ICH E9
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 7
+- id: STAT-011
+  en: exploratory
+  en_aliases: []
+  zh_preferred: 探索性
+  zh_forbidden:
+  - 确证性
+  companion_en:
+  - confirmatory
+  domain:
+  - stats
+  - equity_research
+  source: ICH E9
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 19
+- id: STAT-012
+  en: interim analysis
+  en_aliases: []
+  zh_preferred: 期中分析
+  zh_forbidden:
+  - 最终分析
+  companion_en:
+  - final analysis
+  domain:
+  - stats
+  - equity_research
+  source: ICH E9
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 26
+- id: STAT-013
+  en: final analysis
+  en_aliases: []
+  zh_preferred: 最终分析
+  zh_forbidden:
+  - 期中分析
+  companion_en:
+  - interim analysis
+  domain:
+  - stats
+  - equity_research
+  source: ICH E9
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 8
+- id: STAT-014
+  en: odds ratio
+  en_aliases:
+  - Odds Ratio
+  zh_preferred: 比值比
+  zh_forbidden:
+  - 风险比
+  - 相对危险度
+  companion_en:
+  - HR
+  - hazard ratio
+  - RR
+  - relative risk
+  domain:
+  - stats
+  - equity_research
+  source: ICH E9
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 14
+- id: STAT-015
+  en: relative risk
+  en_aliases:
+  - risk ratio
+  - rate ratio
+  zh_preferred: 相对危险度
+  zh_forbidden:
+  - 风险比
+  - 比值比
+  companion_en:
+  - HR
+  - hazard ratio
+  - OR
+  - odds ratio
+  domain:
+  - stats
+  - equity_research
+  source: ICH E9
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 13
+- id: STAT-016
+  en: IQR
+  en_aliases:
+  - interquartile range
+  zh_preferred: 四分位距
+  zh_forbidden:
+  - 置信区间
+  - 标准差
+  companion_en:
+  - CI
+  - confidence interval
+  - standard deviation
+  domain:
+  - stats
+  source: ICH E9
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 37
+- id: STAT-017
+  en: not reached
+  en_aliases:
+  - NR
+  zh_preferred: 未达到
+  zh_forbidden:
+  - 不适用
+  - 无数据
+  companion_en:
+  - not applicable
+  - not estimable
+  domain:
+  - stats
+  - clinical_endpoints
+  source: FDA Oncology Time-to-Event Reporting Conventions
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 39
+- id: STAT-018
+  en: not estimable
+  en_aliases:
+  - NE
+  - not evaluable
+  zh_preferred: 无法估计
+  zh_forbidden:
+  - 不适用
+  - 未达到
+  companion_en:
+  - not reached
+  - NR
+  - not applicable
+  domain:
+  - stats
+  - clinical_endpoints
+  source: FDA Oncology Time-to-Event Reporting Conventions
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 19
+- id: STAT-019
+  en: data cutoff
+  en_aliases:
+  - data cut-off
+  - cutoff date
+  zh_preferred: 数据截止
+  zh_forbidden:
+  - 研究结束
+  - 入组截止
+  companion_en:
+  - study completion
+  - enrollment completion
+  domain:
+  - stats
+  - ra
+  - equity_research
+  source: ICH E3 / ClinicalTrials.gov
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 25
+- id: STAT-020
+  en: double-blind
+  en_aliases:
+  - double blind
+  - quadruple-masked
+  zh_preferred: 双盲
+  zh_forbidden:
+  - 开放标签
+  - 单盲
+  companion_en:
+  - open-label
+  - single-blind
+  domain:
+  - trial_design
+  - ra
+  source: ICH E9 / E10
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 110
+- id: STAT-021
+  en: open-label
+  en_aliases:
+  - open label
+  zh_preferred: 开放标签
+  zh_forbidden:
+  - 双盲
+  - 单盲
+  companion_en:
+  - double-blind
+  - single-blind
+  domain:
+  - trial_design
+  - ra
+  source: ICH E9 / E10
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 116
+- id: STAT-022
+  en: single-arm
+  en_aliases:
+  - single arm
+  zh_preferred: 单臂
+  zh_forbidden:
+  - 随机对照
+  - 双臂
+  companion_en:
+  - randomized
+  - placebo-controlled
+  - active-controlled
+  domain:
+  - trial_design
+  - phase2
+  - ra
+  source: ICH E10 / CDE Single-Arm Trial Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 33
+- id: STAT-023
+  en: stratified
+  en_aliases: []
+  zh_preferred: 分层
+  zh_forbidden:
+  - 非分层
+  companion_en:
+  - unstratified
+  domain:
+  - stats
+  source: ICH E9
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 31
+- id: STAT-024
+  en: first-line
+  en_aliases:
+  - 1L
+  - first line
+  zh_preferred: 一线
+  zh_forbidden:
+  - 二线
+  - 后线
+  companion_en:
+  - second-line
+  - 2L
+  - previously treated
+  domain:
+  - trial_design
+  - equity_research
+  source: Oncology Clinical Conventions
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 47
+- id: STAT-025
+  en: neoadjuvant
+  en_aliases: []
+  zh_preferred: 新辅助
+  zh_forbidden:
+  - 辅助治疗
+  companion_en:
+  - adjuvant
+  domain:
+  - trial_design
+  - equity_research
+  source: FDA Neoadjuvant Oncology Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 21
+- id: STAT-026
+  en: adjuvant
+  en_aliases: []
+  zh_preferred: 辅助
+  zh_forbidden:
+  - 新辅助
+  companion_en:
+  - neoadjuvant
+  domain:
+  - trial_design
+  - equity_research
+  source: FDA Oncology Endpoints Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 24
+- id: STAT-027
+  en: maintenance therapy
+  en_aliases:
+  - maintenance treatment
+  zh_preferred: 维持治疗
+  zh_forbidden:
+  - 诱导治疗
+  - 挽救治疗
+  companion_en:
+  - induction therapy
+  - salvage therapy
+  domain:
+  - trial_design
+  - equity_research
+  source: Oncology Clinical Conventions
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 22
+- id: STAT-028
+  en: crossover
+  en_aliases:
+  - cross-over
+  zh_preferred: 交叉
+  zh_forbidden:
+  - 随机分组
+  companion_en:
+  - randomization
+  - randomized
+  domain:
+  - trial_design
+  - stats
+  source: ICH E9
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 11
+- id: STAT-029
+  en: log-rank test
+  en_aliases:
+  - log-rank
+  zh_preferred: 对数秩检验
+  zh_forbidden:
+  - 卡方检验
+  - t检验
+  companion_en:
+  - chi-square
+  - t-test
+  - Cox
+  domain:
+  - stats
+  source: ICH E9
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 7
+- id: STAT-030
+  en: Kaplan-Meier
+  en_aliases: []
+  zh_preferred: Kaplan-Meier
+  zh_forbidden:
+  - Cox回归
+  companion_en:
+  - Cox proportional hazards
+  - Cox regression
+  domain:
+  - stats
+  source: ICH E9
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 10
+- id: SAFE-001
+  en: TEAE
+  en_aliases:
+  - treatment-emergent adverse event
+  - treatment-emergent adverse events
+  zh_preferred: 治疗期间出现的不良事件
+  zh_forbidden:
+  - 治疗相关不良事件
+  - 药物不良反应
+  - 药品不良反应
+  companion_en:
+  - TRAE
+  - treatment-related adverse event
+  - treatment-related
+  - ADR
+  - adverse drug reaction
+  domain:
+  - safety
+  - ra
+  - equity_research
+  source: ICH E3 / CDE
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 44
+- id: SAFE-002
+  en: TRAE
+  en_aliases:
+  - treatment-related adverse event
+  - treatment-related adverse events
+  - drug-related adverse event
+  - drug-related adverse events
+  zh_preferred: 治疗相关不良事件
+  zh_forbidden:
+  - 治疗期间出现的不良事件
+  companion_en:
+  - TEAE
+  - treatment-emergent adverse event
+  - treatment-emergent
+  domain:
+  - safety
+  - ra
+  - equity_research
+  source: ICH E3 / CDE
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 67
+- id: SAFE-003
+  en: AE
+  en_aliases:
+  - adverse event
+  - adverse events
+  zh_preferred: 不良事件
+  zh_forbidden:
+  - 药物不良反应
+  - 药品不良反应
+  companion_en:
+  - ADR
+  - adverse drug reaction
+  domain:
+  - safety
+  - ra
+  source: ICH E2A / E6
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 296
+- id: SAFE-004
+  en: ADR
+  en_aliases:
+  - adverse drug reaction
+  - adverse drug reactions
+  zh_preferred: 药品不良反应
+  zh_forbidden:
+  - 不良事件
+  companion_en:
+  - AE
+  - adverse event
+  - TEAE
+  - TRAE
+  - SAE
+  domain:
+  - safety
+  - ra
+  source: ICH E2A / lead decision 2026-12-21 (plans/astra/stages/S4-term-decisions-20261220.md)
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 1
+  zh_accepted:
+  - 药物不良反应
+- id: SAFE-005
+  en: SAE
+  en_aliases:
+  - serious adverse event
+  - serious adverse events
+  zh_preferred: 严重不良事件
+  zh_forbidden:
+  - 重度不良事件
+  companion_en:
+  - severe adverse event
+  - severe
+  domain:
+  - safety
+  - ra
+  source: ICH E2A (serious vs severe distinction)
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 72
+- id: SAFE-006
+  en: irAE
+  en_aliases:
+  - immune-related adverse event
+  - immune-related adverse events
+  - immune-mediated adverse event
+  - immune-mediated adverse events
+  zh_preferred: 免疫相关不良事件
+  zh_forbidden:
+  - 治疗期间出现的不良事件
+  companion_en:
+  - TEAE
+  - treatment-emergent
+  domain:
+  - safety
+  - equity_research
+  source: Oncology IO Clinical Conventions
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 9
+- id: SAFE-007
+  en: SUSAR
+  en_aliases:
+  - Suspected Unexpected Serious Adverse Reaction
+  zh_preferred: 可疑且非预期严重不良反应
+  zh_forbidden:
+  - 普通不良事件
+  companion_en: []
+  domain:
+  - safety
+  - ra
+  source: ICH E2A / NMPA GCP
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 0
+  gate_evidence: none_in_train_pre2026
+- id: SAFE-008
+  en: DLT
+  en_aliases:
+  - dose-limiting toxicity
+  - dose-limiting toxicities
+  zh_preferred: 剂量限制性毒性
+  zh_forbidden:
+  - 最大耐受剂量
+  companion_en:
+  - MTD
+  domain:
+  - safety
+  - phase1
+  source: Phase 1 Oncology Conventions
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 27
+- id: SAFE-009
+  en: MTD
+  en_aliases:
+  - maximum tolerated dose
+  zh_preferred: 最大耐受剂量
+  zh_forbidden:
+  - 推荐二期剂量
+  - 剂量限制性毒性
+  companion_en:
+  - RP2D
+  - DLT
+  domain:
+  - safety
+  - phase1
+  source: Phase 1 Oncology Conventions
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 21
+- id: SAFE-010
+  en: RP2D
+  en_aliases:
+  - recommended phase 2 dose
+  - recommended Phase II dose
+  zh_preferred: 推荐二期剂量
+  zh_forbidden:
+  - 最大耐受剂量
+  companion_en:
+  - MTD
+  domain:
+  - phase1
+  - phase2
+  - equity_research
+  source: FDA Project Optimus / Phase 1-2 Conventions
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 15
+- id: SAFE-011
+  en: dose escalation
+  en_aliases:
+  - dose-escalation
+  zh_preferred: 剂量递增
+  zh_forbidden:
+  - 剂量扩展
+  - 剂量下调
+  companion_en:
+  - dose expansion
+  - dose-expansion
+  - dose reduction
+  domain:
+  - phase1
+  - safety
+  source: FDA Project Optimus / Phase 1 Conventions
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 45
+- id: SAFE-012
+  en: dose expansion
+  en_aliases:
+  - dose-expansion
+  zh_preferred: 剂量扩展
+  zh_forbidden:
+  - 剂量递增
+  companion_en:
+  - dose escalation
+  - dose-escalation
+  domain:
+  - phase1
+  - phase2
+  source: FDA Project Optimus / Phase 1 Conventions
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 12
+- id: SAFE-013
+  en: PK
+  en_aliases:
+  - pharmacokinetics
+  - pharmacokinetic
+  zh_preferred: 药代动力学
+  zh_forbidden:
+  - 药效动力学
+  companion_en:
+  - PD
+  - pharmacodynamics
+  - pharmacodynamic
+  domain:
+  - phase1
+  - clinical_pharmacology
+  source: ICH E4 / FDA Clinical Pharmacology
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 64
+- id: SAFE-014
+  en: AUC
+  en_aliases:
+  - area under the curve
+  - area under the concentration-time curve
+  zh_preferred: 药时曲线下面积
+  zh_forbidden:
+  - 峰浓度
+  companion_en:
+  - Cmax
+  domain:
+  - phase1
+  - clinical_pharmacology
+  source: FDA Clinical Pharmacology Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 21
+- id: SAFE-015
+  en: Cmax
+  en_aliases:
+  - maximum concentration
+  - peak plasma concentration
+  zh_preferred: 峰浓度
+  zh_forbidden:
+  - 药时曲线下面积
+  - 谷浓度
+  companion_en:
+  - AUC
+  - Ctrough
+  domain:
+  - phase1
+  - clinical_pharmacology
+  source: FDA Clinical Pharmacology Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 16
+- id: SAFE-016
+  en: AESI
+  en_aliases:
+  - adverse event of special interest
+  - adverse events of special interest
+  zh_preferred: 特别关注的不良事件
+  zh_forbidden:
+  - 严重不良事件
+  companion_en:
+  - SAE
+  - serious adverse event
+  domain:
+  - safety
+  - ra
+  source: ICH E2F / CDE
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 3
+- id: SAFE-017
+  en: ILD
+  en_aliases:
+  - interstitial lung disease
+  zh_preferred: 间质性肺病
+  zh_forbidden:
+  - 感染性肺炎
+  companion_en:
+  - pneumonia
+  - pneumonitis
+  domain:
+  - safety
+  - adc
+  - equity_research
+  source: FDA ADC Safety Labeling Conventions
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 9
+- id: SAFE-018
+  en: CRS
+  en_aliases:
+  - cytokine release syndrome
+  zh_preferred: 细胞因子释放综合征
+  zh_forbidden:
+  - 输液相关反应
+  companion_en:
+  - infusion-related reaction
+  - IRR
+  domain:
+  - safety
+  - cell_therapy
+  - bispecific
+  source: ASTCT Consensus / FDA CAR-T Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 6
+- id: SAFE-019
+  en: dose reduction
+  en_aliases:
+  - dose reductions
+  zh_preferred: 剂量下调
+  zh_forbidden:
+  - 永久停药
+  - 剂量中断
+  companion_en:
+  - dose interruption
+  - treatment discontinuation
+  - permanent discontinuation
+  domain:
+  - safety
+  - dosing
+  source: ICH E3 / FDA Labeling Conventions
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 6
+- id: SAFE-020
+  en: dose interruption
+  en_aliases:
+  - dose interruptions
+  - dose delay
+  zh_preferred: 剂量中断
+  zh_forbidden:
+  - 永久停药
+  - 剂量下调
+  companion_en:
+  - dose reduction
+  - treatment discontinuation
+  - permanent discontinuation
+  domain:
+  - safety
+  - dosing
+  source: ICH E3 / FDA Labeling Conventions
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 0
+  gate_evidence: none_in_train_pre2026
+- id: SAFE-021
+  en: treatment discontinuation
+  en_aliases:
+  - permanent discontinuation
+  - discontinued treatment
+  zh_preferred: 治疗中止
+  zh_forbidden:
+  - 剂量中断
+  - 剂量下调
+  companion_en:
+  - dose interruption
+  - dose reduction
+  domain:
+  - safety
+  - dosing
+  source: ICH E3 / FDA Labeling Conventions
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 16
+- id: SAFE-022
+  en: CTCAE
+  en_aliases:
+  - Common Terminology Criteria for Adverse Events
+  zh_preferred: 不良事件通用术语标准
+  zh_forbidden:
+  - 实体瘤疗效评价标准
+  companion_en:
+  - RECIST
+  domain:
+  - safety
+  - ra
+  source: NCI CTCAE v5.0
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 10
+- id: RA-001
+  en: IND
+  en_aliases:
+  - Investigational New Drug
+  zh_preferred: 临床试验申请
+  zh_forbidden:
+  - 新药上市申请
+  companion_en:
+  - NDA
+  - BLA
+  domain:
+  - ra
+  - veeva
+  source: FDA / NMPA
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 0
+  gate_evidence: none_in_train_pre2026
+- id: RA-002
+  en: NDA
+  en_aliases:
+  - New Drug Application
+  zh_preferred: 新药上市申请
+  zh_forbidden:
+  - 临床试验申请
+  companion_en:
+  - IND
+  domain:
+  - ra
+  - veeva
+  source: FDA / NMPA
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 0
+  gate_evidence: none_in_train_pre2026
+- id: RA-003
+  en: BLA
+  en_aliases:
+  - Biologics License Application
+  zh_preferred: 生物制品许可申请
+  zh_forbidden:
+  - 临床试验申请
+  companion_en:
+  - IND
+  domain:
+  - ra
+  - veeva
+  source: FDA
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 0
+  gate_evidence: none_in_train_pre2026
+- id: RA-004
+  en: CSR
+  en_aliases:
+  - Clinical Study Report
+  zh_preferred: 临床研究报告
+  zh_forbidden:
+  - 研究者手册
+  companion_en:
+  - IB
+  domain:
+  - ra
+  - veeva
+  source: ICH E3
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 0
+  gate_evidence: none_in_train_pre2026
+- id: RA-005
+  en: IB
+  en_aliases:
+  - Investigator's Brochure
+  - Investigator Brochure
+  zh_preferred: 研究者手册
+  zh_forbidden:
+  - 临床研究报告
+  companion_en:
+  - CSR
+  domain:
+  - ra
+  - veeva
+  source: ICH E6
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 1
+- id: RA-006
+  en: ICF
+  en_aliases:
+  - Informed Consent Form
+  zh_preferred: 知情同意书
+  zh_forbidden:
+  - 病例报告表
+  companion_en:
+  - CRF
+  domain:
+  - ra
+  - veeva
+  source: ICH E6
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 0
+  gate_evidence: none_in_train_pre2026
+- id: RA-007
+  en: protocol deviation
+  en_aliases:
+  - Protocol Deviation
+  zh_preferred: 方案偏离
+  zh_forbidden:
+  - 方案违背
+  companion_en:
+  - protocol violation
+  - Protocol Violation
+  domain:
+  - ra
+  - veeva
+  source: ICH E6 / GCP
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 1
+- id: RA-008
+  en: protocol violation
+  en_aliases:
+  - Protocol Violation
+  zh_preferred: 方案违背
+  zh_forbidden:
+  - 方案偏离
+  companion_en:
+  - protocol deviation
+  - Protocol Deviation
+  domain:
+  - ra
+  - veeva
+  source: ICH E6 / GCP
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 0
+  gate_evidence: none_in_train_pre2026
+- id: RA-009
+  en: eTMF
+  en_aliases:
+  - electronic Trial Master File
+  zh_preferred: 电子临床试验主文件
+  zh_forbidden:
+  - 电子病例报告表
+  companion_en:
+  - eCRF
+  domain:
+  - veeva
+  - ra
+  source: DIA TMF Reference Model / Veeva Vault
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 0
+  gate_evidence: none_in_train_pre2026
+- id: RA-010
+  en: CAPA
+  en_aliases:
+  - Corrective and Preventive Action
+  zh_preferred: 纠正和预防措施
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - veeva
+  - ra
+  source: ICH Q10 / Veeva Vault QMS
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 0
+  gate_evidence: none_in_train_pre2026
+- id: RA-011
+  en: IDMC
+  en_aliases:
+  - DSMB
+  - DMC
+  - independent data monitoring committee
+  - data and safety monitoring board
+  - data monitoring committee
+  zh_preferred: 独立数据监查委员会
+  zh_forbidden:
+  - 独立审评委员会
+  - 伦理委员会
+  companion_en:
+  - BICR
+  - IRC
+  - IRB
+  - ethics committee
+  domain:
+  - ra
+  - governance
+  source: FDA Establishment and Operation of Clinical Trial DMCs
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 4
+- id: RA-012
+  en: RECIST
+  en_aliases:
+  - Response Evaluation Criteria in Solid Tumors
+  - Response Evaluation Criteria in Solid Tumours
+  zh_preferred: 实体瘤疗效评价标准
+  zh_forbidden:
+  - 不良事件通用术语标准
+  companion_en:
+  - CTCAE
+  domain:
+  - clinical_endpoints
+  - ra
+  source: RECIST v1.1
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 40
+- id: RA-013
+  en: ECOG
+  en_aliases:
+  - Eastern Cooperative Oncology Group
+  zh_preferred: 美国东部肿瘤协作组
+  zh_forbidden:
+  - 卡氏评分
+  companion_en:
+  - Karnofsky
+  - KPS
+  domain:
+  - trial_design
+  - ra
+  source: ECOG Performance Status Scale
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 22
+- id: RA-014
+  en: USPI
+  en_aliases:
+  - US Prescribing Information
+  - Prescribing Information
+  zh_preferred: 美国处方信息
+  zh_forbidden:
+  - 研究者手册
+  companion_en:
+  - IB
+  - Investigator Brochure
+  domain:
+  - ra
+  - labeling
+  source: FDA DailyMed / 21 CFR 201.57
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 0
+  gate_evidence: none_in_train_pre2026
+- id: RA-015
+  en: accelerated approval
+  en_aliases: []
+  zh_preferred: 加速批准
+  zh_forbidden:
+  - 完全批准
+  - 常规批准
+  companion_en:
+  - regular approval
+  - full approval
+  - traditional approval
+  domain:
+  - ra
+  - equity_research
+  source: FDA Expedited Programs Guidance
+  tier_level: A_GATE
+  provenance: legacy_v02 (built 2026-12-11 on 230 docs, 23 now in locked splits)
+  train_doc_hits: 0
+  gate_evidence: none_in_train_pre2026
+- id: END-037
+  en: IRC
+  en_aliases:
+  - independent review committee
+  - IRRC
+  - independent radiographic review committee
+  - independent central review
+  - ICR
+  zh_preferred: 独立审评委员会
+  zh_accepted:
+  - 独立影像审评委员会
+  - 独立中心审评
+  - 独立评审委员会
+  - 独立审查委员会
+  zh_forbidden:
+  - 研究者评估
+  companion_en:
+  - INV
+  - investigator-assessed
+  - investigator assessment
+  - investigator
+  domain:
+  - clinical_endpoints
+  - ra
+  source: FDA Clinical Trial Imaging Endpoint Process Standards (2018)
+  tier_level: A_GATE
+  provenance: remediation_R05
+  train_doc_hits: 58
+- id: CLD-STAT-001
+  en: not formally tested
+  en_aliases:
+  - was not formally tested
+  - not tested for statistical significance
+  zh_preferred: 未进行正式检验
+  zh_forbidden:
+  - 无统计学意义
+  - 无显著性
+  companion_en:
+  - not statistically significant
+  - did not reach statistical significance
+  domain:
+  - stats
+  - ra
+  - equity_research
+  source: ICH E9 (multiplicity); FDA USPI Section 14 wording
+  tier_level: B_PROMPT_ONLY
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 1/1)'
+  train_doc_hits: 0
+- id: CLD-STAT-002
+  en: multiplicity
+  en_aliases:
+  - not adjusted for multiplicity
+  - multiple testing procedure
+  - multiple testing
+  zh_preferred: 多重性
+  zh_forbidden:
+  - 多样性
+  - 多重耐药
+  companion_en: []
+  domain:
+  - stats
+  - ra
+  source: ICH E9 Section 2.2.5; FDA Multiple Endpoints in Clinical Trials Guidance (2022)
+  tier_level: A_GATE
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 2/2)'
+  train_doc_hits: 4
+- id: CLD-STAT-003
+  en: testing hierarchy
+  en_aliases:
+  - hierarchical testing
+  - prespecified testing hierarchy
+  - fixed-sequence testing
+  zh_preferred: 检验层级
+  zh_forbidden:
+  - 分层随机
+  - 分层因素
+  companion_en:
+  - stratified
+  - stratification
+  - stratification factors
+  domain:
+  - stats
+  - ra
+  - equity_research
+  source: FDA Multiple Endpoints in Clinical Trials Guidance (2022)
+  tier_level: A_GATE
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 1/1)'
+  train_doc_hits: 2
+- id: CLD-STAT-004
+  en: nominal p-value
+  en_aliases:
+  - nominal P
+  - nominal p
+  - nominal P-value
+  zh_preferred: 名义P值
+  zh_forbidden:
+  - 校正P值
+  - 调整后P值
+  companion_en:
+  - adjusted p-value
+  - adjusted P
+  domain:
+  - stats
+  - equity_research
+  source: ICH E9; FDA Multiple Endpoints Guidance (nominal vs adjusted)
+  tier_level: A_GATE
+  zh_accepted:
+  - 名义p
+  - 名义P
+  - 名义 p
+  - 名义 P
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 0/1)'
+  train_doc_hits: 6
+- id: CLD-STAT-005
+  en: alpha spending
+  en_aliases:
+  - alpha boundary
+  - alpha allocated
+  - alpha spending function
+  - Lan-DeMets
+  zh_preferred: α消耗
+  zh_forbidden:
+  - α水平降低
+  companion_en: []
+  domain:
+  - stats
+  - ra
+  source: ICH E9 Section 4.5 (interim analysis); Lan & DeMets 1983
+  tier_level: B_PROMPT_ONLY
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 2/2)'
+  train_doc_hits: 0
+- id: CLD-STAT-006
+  en: non-inferiority margin
+  en_aliases:
+  - noninferiority margin
+  - risk margin
+  - NI margin
+  zh_preferred: 非劣效界值
+  zh_forbidden:
+  - 优效界值
+  - 等效界值
+  companion_en:
+  - superiority margin
+  - equivalence margin
+  domain:
+  - stats
+  - ra
+  - equity_research
+  source: FDA Non-Inferiority Clinical Trials Guidance (2016); ICH E10
+  tier_level: A_GATE
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 1/3)'
+  train_doc_hits: 9
+- id: CLD-STAT-007
+  en: estimand
+  en_aliases:
+  - treatment-regimen estimand
+  - treatment policy estimand
+  - efficacy estimand
+  zh_preferred: 估计目标
+  zh_forbidden:
+  - 估计值
+  - 估计量
+  companion_en:
+  - estimate
+  - estimator
+  domain:
+  - stats
+  - ra
+  source: ICH E9(R1) Addendum on Estimands
+  tier_level: A_GATE
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 1/1)'
+  train_doc_hits: 3
+- id: CLD-STAT-008
+  en: subdistribution hazard ratio
+  en_aliases:
+  - subhazard ratio
+  - sub-hazard ratio
+  zh_preferred: 亚分布风险比
+  zh_forbidden:
+  - 风险比
+  companion_en:
+  - hazard ratio
+  - HR
+  domain:
+  - stats
+  - equity_research
+  source: Fine & Gray competing-risks model (public methodology)
+  tier_level: A_GATE
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 0/1)'
+  train_doc_hits: 1
+- id: CLD-STAT-009
+  en: event-driven
+  en_aliases:
+  - event driven
+  zh_preferred: 事件驱动
+  zh_forbidden:
+  - 时间驱动
+  companion_en:
+  - time-driven
+  domain:
+  - stats
+  source: ICH E9 (sample size based on events)
+  tier_level: A_GATE
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 1/1)'
+  train_doc_hits: 1
+- id: CLD-MAT-001
+  en: immature
+  en_aliases:
+  - not mature
+  - were immature
+  - data were immature
+  - remain immature
+  zh_preferred: 尚不成熟
+  zh_forbidden:
+  - 阴性
+  - 无获益
+  - 无效
+  companion_en:
+  - negative
+  - no benefit
+  - futility
+  domain:
+  - stats
+  - equity_research
+  source: FDA Oncology Endpoints Guidance (OS maturity); USPI Section 14 wording
+  tier_level: A_GATE
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 2/3)'
+  train_doc_hits: 9
+- id: CLD-BIO-001
+  en: hormone receptor
+  en_aliases:
+  - hormone receptor-positive
+  - hormone receptor positive
+  - HR-positive
+  zh_preferred: 激素受体
+  zh_forbidden:
+  - 风险比
+  companion_en:
+  - hazard ratio
+  domain:
+  - biomarker
+  - oncology
+  source: ASCO/CAP ER/PgR testing guideline (public)
+  tier_level: A_GATE
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 1/2)'
+  train_doc_hits: 7
+- id: CLD-BIO-002
+  en: progesterone receptor
+  en_aliases:
+  - PgR
+  zh_preferred: 孕激素受体
+  zh_forbidden:
+  - 部分缓解
+  companion_en:
+  - partial response
+  domain:
+  - biomarker
+  - oncology
+  source: ASCO/CAP ER/PgR testing guideline (public)
+  tier_level: B_PROMPT_ONLY
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 1/1)'
+  train_doc_hits: 0
+- id: CLD-BIO-003
+  en: HER2-low
+  en_aliases:
+  - HER2 low
+  - HER2-ultralow
+  zh_preferred: HER2低表达
+  zh_forbidden:
+  - HER2阴性
+  companion_en:
+  - HER2-negative
+  - HER2 negative
+  domain:
+  - biomarker
+  - oncology
+  - equity_research
+  source: FDA ENHERTU USPI (DESTINY-Breast04/06); ASCO/CAP HER2 guideline
+  tier_level: A_GATE
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 1/1)'
+  train_doc_hits: 1
+- id: CLD-BIO-004
+  en: IHC
+  en_aliases:
+  - immunohistochemistry
+  zh_preferred: 免疫组织化学
+  zh_forbidden:
+  - 原位杂交
+  companion_en:
+  - ISH
+  - in situ hybridization
+  domain:
+  - biomarker
+  source: ASCO/CAP HER2 guideline
+  tier_level: A_GATE
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 1/1)'
+  train_doc_hits: 7
+- id: CLD-BIO-005
+  en: ISH
+  en_aliases:
+  - in situ hybridization
+  zh_preferred: 原位杂交
+  zh_forbidden:
+  - 免疫组织化学
+  companion_en:
+  - IHC
+  - immunohistochemistry
+  domain:
+  - biomarker
+  source: ASCO/CAP HER2 guideline
+  tier_level: A_GATE
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 1/1)'
+  train_doc_hits: 1
+- id: CLD-BIO-006
+  en: CPS
+  en_aliases:
+  - combined positive score
+  zh_preferred: 综合阳性评分
+  zh_forbidden:
+  - 肿瘤比例评分
+  companion_en:
+  - TPS
+  - tumor proportion score
+  - TAP
+  domain:
+  - biomarker
+  - oncology
+  source: FDA PD-L1 22C3 companion diagnostic labeling
+  tier_level: B_PROMPT_ONLY
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 1/1)'
+  train_doc_hits: 8
+- id: CLD-BIO-007
+  en: HRD
+  en_aliases:
+  - homologous recombination deficiency
+  - homologous recombination deficient
+  zh_preferred: 同源重组缺陷
+  zh_forbidden:
+  - 风险比
+  companion_en:
+  - hazard ratio
+  domain:
+  - biomarker
+  - oncology
+  source: FDA LYNPARZA USPI (PAOLA-1)
+  tier_level: B_PROMPT_ONLY
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 1/1)'
+  train_doc_hits: 0
+- id: CLD-HEM-001
+  en: VGPR
+  en_aliases:
+  - very good partial response
+  zh_preferred: 非常好的部分缓解
+  zh_forbidden:
+  - 完全缓解
+  companion_en:
+  - CR
+  - complete response
+  - CR+VGPR
+  domain:
+  - clinical_endpoints
+  - hematology
+  source: IMWG / IWWM response criteria (public)
+  tier_level: B_PROMPT_ONLY
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 1/1)'
+  train_doc_hits: 0
+- id: CLD-HEM-002
+  en: ICANS
+  en_aliases:
+  - immune effector cell-associated neurotoxicity syndrome
+  zh_preferred: 免疫效应细胞相关神经毒性综合征
+  zh_forbidden:
+  - 细胞因子释放综合征
+  companion_en:
+  - CRS
+  - cytokine release syndrome
+  domain:
+  - safety
+  - cell_therapy
+  source: ASTCT consensus grading (Lee et al., 2019; public)
+  tier_level: A_GATE
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 0/1)'
+  train_doc_hits: 1
+- id: CLD-HEM-003
+  en: sCR
+  en_aliases:
+  - stringent complete response
+  zh_preferred: 严格意义的完全缓解
+  zh_forbidden:
+  - 部分缓解
+  companion_en:
+  - PR
+  - partial response
+  domain:
+  - clinical_endpoints
+  - hematology
+  source: IMWG response criteria (public)
+  tier_level: A_GATE
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 1/1)'
+  train_doc_hits: 2
+- id: CLD-CV-001
+  en: systemic embolism
+  en_aliases:
+  - non-CNS systemic embolism
+  zh_preferred: 体循环栓塞
+  zh_forbidden:
+  - 肺栓塞
+  companion_en:
+  - PE
+  - pulmonary embolism
+  domain:
+  - cardiovascular
+  source: FDA ELIQUIS / XARELTO USPI Section 14
+  tier_level: A_GATE
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 2/2)'
+  train_doc_hits: 1
+- id: CLD-CV-002
+  en: major bleeding
+  en_aliases:
+  - major bleeding events
+  zh_preferred: 大出血
+  zh_forbidden:
+  - 严重出血
+  - 重度出血
+  companion_en:
+  - severe bleeding
+  - serious bleeding
+  domain:
+  - cardiovascular
+  - safety
+  source: ISTH major bleeding definition (Schulman 2005; public)
+  tier_level: A_GATE
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 2/2)'
+  train_doc_hits: 5
+- id: CLD-CV-003
+  en: clinically relevant non-major bleeding
+  en_aliases:
+  - clinically relevant nonmajor bleeding
+  - CRNM bleeding
+  - CRNMB
+  zh_preferred: 临床相关非大出血
+  zh_forbidden:
+  - 轻微出血
+  companion_en:
+  - minor bleeding
+  domain:
+  - cardiovascular
+  - safety
+  source: ISTH definition (Kaatz 2015; public)
+  tier_level: A_GATE
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 0/2)'
+  train_doc_hits: 3
+- id: CLD-CV-004
+  en: NYHA class
+  en_aliases:
+  - New York Heart Association class
+  - NYHA
+  zh_preferred: 纽约心脏病协会（NYHA）心功能分级
+  zh_forbidden:
+  - 加拿大心血管学会分级
+  companion_en:
+  - CCS class
+  domain:
+  - cardiovascular
+  source: NYHA functional classification (public)
+  tier_level: B_PROMPT_ONLY
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 1/1)'
+  train_doc_hits: 3
+- id: CLD-CV-005
+  en: patient-years
+  en_aliases:
+  - '%/year'
+  - per 100 patient-years
+  - events per 100 patient-years
+  zh_preferred: 患者-年
+  zh_forbidden:
+  - 累计发生率
+  companion_en:
+  - cumulative incidence
+  domain:
+  - cardiovascular
+  - stats
+  source: FDA ELIQUIS USPI Table 13 conventions
+  tier_level: B_PROMPT_ONLY
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 1/1)'
+  train_doc_hits: 2
+- id: CLD-IMM-001
+  en: clinical remission
+  en_aliases: []
+  zh_preferred: 临床缓解
+  zh_forbidden:
+  - 临床应答
+  companion_en:
+  - clinical response
+  domain:
+  - clinical_endpoints
+  - immunology
+  source: FDA UC/CD Developing Drugs Guidance (public)
+  tier_level: A_GATE
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 2/2)'
+  train_doc_hits: 11
+- id: CLD-IMM-002
+  en: clinical response
+  en_aliases: []
+  zh_preferred: 临床应答
+  zh_forbidden:
+  - 临床缓解
+  companion_en:
+  - clinical remission
+  domain:
+  - clinical_endpoints
+  - immunology
+  source: FDA UC/CD Developing Drugs Guidance (public)
+  tier_level: A_GATE
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 1/1)'
+  train_doc_hits: 20
+- id: CLD-IMM-003
+  en: EASI-75
+  en_aliases:
+  - EASI 75
+  - EASI75
+  zh_preferred: EASI-75（湿疹面积和严重程度指数较基线改善≥75%）
+  zh_forbidden:
+  - EASI-50
+  - EASI-90
+  companion_en:
+  - EASI-50
+  - EASI-90
+  domain:
+  - clinical_endpoints
+  - immunology
+  source: FDA DUPIXENT / RINVOQ USPI Section 14
+  tier_level: B_PROMPT_ONLY
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 2/2)'
+  train_doc_hits: 0
+- id: CLD-IMM-004
+  en: IGA 0/1
+  en_aliases:
+  - IGA 0 or 1
+  - vIGA-AD 0/1
+  zh_preferred: 研究者整体评估（IGA）0/1分
+  zh_forbidden:
+  - 患者整体评估
+  companion_en:
+  - PGA
+  - patient global assessment
+  domain:
+  - clinical_endpoints
+  - immunology
+  source: FDA DUPIXENT USPI Section 14
+  tier_level: B_PROMPT_ONLY
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 1/1)'
+  train_doc_hits: 1
+- id: CLD-IMM-005
+  en: ACR20
+  en_aliases:
+  - ACR 20
+  - ACR50
+  - ACR70
+  zh_preferred: ACR20应答
+  zh_forbidden:
+  - 改善20%以上的患者比例为20%
+  companion_en: []
+  domain:
+  - clinical_endpoints
+  - immunology
+  source: ACR response criteria (public); FDA RINVOQ USPI
+  tier_level: A_GATE
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 1/1)'
+  train_doc_hits: 1
+- id: CLD-ONC-001
+  en: investigator's choice
+  en_aliases:
+  - investigator's choice of chemotherapy
+  - treatment of physician's choice
+  - TPC
+  zh_preferred: 研究者选择的治疗
+  zh_forbidden:
+  - 患者选择的治疗
+  companion_en:
+  - patient's choice
+  domain:
+  - oncology
+  - trial_design
+  source: FDA TRODELVY / TEVIMBRA USPI Section 14
+  tier_level: A_GATE
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 2/2)'
+  train_doc_hits: 6
+- id: CLD-ONC-002
+  en: bridging therapy
+  en_aliases:
+  - bridging
+  zh_preferred: 桥接治疗
+  zh_forbidden:
+  - 维持治疗
+  companion_en:
+  - maintenance therapy
+  - maintenance
+  domain:
+  - cell_therapy
+  - oncology
+  source: FDA CARVYKTI USPI Section 14
+  tier_level: A_GATE
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 1/1)'
+  train_doc_hits: 2
+- id: CLD-ONC-003
+  en: Pike estimator
+  en_aliases: []
+  zh_preferred: Pike估计量
+  zh_forbidden:
+  - Pike估计目标
+  companion_en:
+  - estimand
+  domain:
+  - stats
+  - oncology
+  source: FDA TAGRISSO / IMFINZI USPI table footnotes
+  tier_level: B_PROMPT_ONLY
+  zh_accepted: []
+  provenance: 'claude_additions (evidence docs outside train_pre2026: 2/2)'
+  train_doc_hits: 0
+- id: LEX-001
+  en: zanubrutinib
+  en_aliases:
+  - BGB-3111
+  - Brukinsa
+  zh_preferred: 泽布替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 8
+  provenance: train_mined
+- id: LEX-002
+  en: tislelizumab
+  en_aliases:
+  - BGB-A317
+  - Tevimbra
+  zh_preferred: 替雷利珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 9
+  provenance: train_mined
+- id: LEX-003
+  en: sintilimab
+  en_aliases:
+  - IBI308
+  zh_preferred: 信迪利单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 10
+  provenance: train_mined
+- id: LEX-004
+  en: camrelizumab
+  en_aliases:
+  - SHR-1210
+  zh_preferred: 卡瑞利珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 10
+  provenance: train_mined
+- id: LEX-005
+  en: toripalimab
+  en_aliases:
+  - JS001
+  - Loqtorzi
+  zh_preferred: 特瑞普利单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 6
+  provenance: train_mined
+- id: LEX-006
+  en: cadonilimab
+  en_aliases:
+  - AK104
+  zh_preferred: 卡度尼利单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-007
+  en: ivonescimab
+  en_aliases:
+  - AK112
+  zh_preferred: 依沃西单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-008
+  en: sugemalimab
+  en_aliases:
+  - CS1001
+  zh_preferred: 舒格利单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-009
+  en: serplulimab
+  en_aliases:
+  - HLX10
+  zh_preferred: 斯鲁利单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-010
+  en: envafolimab
+  en_aliases:
+  - KN035
+  zh_preferred: 恩沃利单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-011
+  en: anlotinib
+  en_aliases: []
+  zh_preferred: 安罗替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-012
+  en: apatinib
+  en_aliases:
+  - rivoceranib
+  zh_preferred: 阿帕替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 8
+  provenance: train_mined
+- id: LEX-013
+  en: pyrotinib
+  en_aliases: []
+  zh_preferred: 吡咯替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-014
+  en: dalpiciclib
+  en_aliases:
+  - SHR6390
+  zh_preferred: 达尔西利
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-015
+  en: furmonertinib
+  en_aliases:
+  - AST2818
+  zh_preferred: 伏美替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-016
+  en: aumolertinib
+  en_aliases:
+  - almonertinib
+  - HS-10296
+  zh_preferred: 阿美替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-017
+  en: befotertinib
+  en_aliases: []
+  zh_preferred: 贝福替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-018
+  en: savolitinib
+  en_aliases: []
+  zh_preferred: 赛沃替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-019
+  en: fruquintinib
+  en_aliases:
+  - Fruzaqla
+  zh_preferred: 呋喹替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-020
+  en: surufatinib
+  en_aliases: []
+  zh_preferred: 索凡替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-021
+  en: fluzoparib
+  en_aliases:
+  - fuzuloparib
+  zh_preferred: 氟唑帕利
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-022
+  en: pamiparib
+  en_aliases: []
+  zh_preferred: 帕米帕利
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-023
+  en: olverembatinib
+  en_aliases:
+  - HQP1351
+  zh_preferred: 奥雷巴替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-024
+  en: disitamab vedotin
+  en_aliases:
+  - RC48
+  zh_preferred: 维迪西妥单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-025
+  en: sacituzumab tirumotecan
+  en_aliases:
+  - SKB264
+  - MK-2870
+  zh_preferred: 芦康沙妥珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-026
+  en: telitacicept
+  en_aliases:
+  - RC18
+  zh_preferred: 泰它西普
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-027
+  en: mazdutide
+  en_aliases:
+  - IBI362
+  zh_preferred: 玛仕度肽
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-028
+  en: henagliflozin
+  en_aliases: []
+  zh_preferred: 恒格列净
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-029
+  en: ensartinib
+  en_aliases: []
+  zh_preferred: 恩沙替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-030
+  en: pembrolizumab
+  en_aliases:
+  - Keytruda
+  zh_preferred: 帕博利珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 12
+  provenance: train_mined
+- id: LEX-031
+  en: nivolumab
+  en_aliases:
+  - Opdivo
+  zh_preferred: 纳武利尤单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 13
+  provenance: train_mined
+- id: LEX-032
+  en: atezolizumab
+  en_aliases:
+  - Tecentriq
+  zh_preferred: 阿替利珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-033
+  en: durvalumab
+  en_aliases:
+  - Imfinzi
+  zh_preferred: 度伐利尤单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-034
+  en: cemiplimab
+  en_aliases:
+  - Libtayo
+  zh_preferred: 西米普利单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-035
+  en: ipilimumab
+  en_aliases:
+  - Yervoy
+  zh_preferred: 伊匹木单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-036
+  en: tremelimumab
+  en_aliases: []
+  zh_preferred: 替西木单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-037
+  en: trastuzumab deruxtecan
+  en_aliases:
+  - T-DXd
+  - DS-8201
+  - Enhertu
+  zh_preferred: 德曲妥珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 10
+  provenance: train_mined
+- id: LEX-038
+  en: trastuzumab emtansine
+  en_aliases:
+  - T-DM1
+  - Kadcyla
+  zh_preferred: 恩美曲妥珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-039
+  en: trastuzumab rezetecan
+  en_aliases:
+  - SHR-A1811
+  zh_preferred: 瑞康曲妥珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-040
+  en: trastuzumab
+  en_aliases:
+  - Herceptin
+  zh_preferred: 曲妥珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 17
+  provenance: train_mined
+  exclude_context:
+  - \btrastuzumab\s+(?:duocarmazine|botidotin|pamirtecan|rezetecan|deruxtecan|emtansine)\b
+- id: LEX-041
+  en: pertuzumab
+  en_aliases:
+  - Perjeta
+  zh_preferred: 帕妥珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-042
+  en: sacituzumab govitecan
+  en_aliases:
+  - Trodelvy
+  zh_preferred: 戈沙妥珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-043
+  en: enfortumab vedotin
+  en_aliases:
+  - Padcev
+  zh_preferred: 维恩妥尤单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-044
+  en: brentuximab vedotin
+  en_aliases:
+  - Adcetris
+  zh_preferred: 维布妥昔单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-045
+  en: polatuzumab vedotin
+  en_aliases:
+  - Polivy
+  zh_preferred: 维泊妥珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-046
+  en: osimertinib
+  en_aliases:
+  - Tagrisso
+  zh_preferred: 奥希替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-047
+  en: gefitinib
+  en_aliases: []
+  zh_preferred: 吉非替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-048
+  en: alectinib
+  en_aliases:
+  - Alecensa
+  zh_preferred: 阿来替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-049
+  en: lorlatinib
+  en_aliases: []
+  zh_preferred: 洛拉替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-050
+  en: crizotinib
+  en_aliases: []
+  zh_preferred: 克唑替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-051
+  en: sotorasib
+  en_aliases: []
+  zh_preferred: 索托拉西布
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-052
+  en: lenvatinib
+  en_aliases:
+  - Lenvima
+  zh_preferred: 仑伐替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 7
+  provenance: train_mined
+- id: LEX-053
+  en: sorafenib
+  en_aliases: []
+  zh_preferred: 索拉非尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 8
+  provenance: train_mined
+- id: LEX-054
+  en: cabozantinib
+  en_aliases: []
+  zh_preferred: 卡博替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-055
+  en: regorafenib
+  en_aliases: []
+  zh_preferred: 瑞戈非尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-056
+  en: sunitinib
+  en_aliases: []
+  zh_preferred: 舒尼替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-057
+  en: bevacizumab
+  en_aliases:
+  - Avastin
+  zh_preferred: 贝伐珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 8
+  provenance: train_mined
+- id: LEX-058
+  en: cetuximab
+  en_aliases: []
+  zh_preferred: 西妥昔单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-059
+  en: amivantamab
+  en_aliases:
+  - Rybrevant
+  zh_preferred: 埃万妥单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-060
+  en: lazertinib
+  en_aliases: []
+  zh_preferred: 拉泽替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-061
+  en: olaparib
+  en_aliases:
+  - Lynparza
+  zh_preferred: 奥拉帕利
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-062
+  en: ribociclib
+  en_aliases:
+  - Kisqali
+  zh_preferred: 瑞波西利
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-063
+  en: abemaciclib
+  en_aliases:
+  - Verzenio
+  zh_preferred: 阿贝西利
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-064
+  en: palbociclib
+  en_aliases:
+  - Ibrance
+  zh_preferred: 哌柏西利
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-065
+  en: ibrutinib
+  en_aliases:
+  - Imbruvica
+  zh_preferred: 伊布替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-066
+  en: acalabrutinib
+  en_aliases:
+  - Calquence
+  zh_preferred: 阿可替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-067
+  en: venetoclax
+  en_aliases:
+  - Venclexta
+  zh_preferred: 维奈克拉
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 10
+  provenance: train_mined
+- id: LEX-068
+  en: rituximab
+  en_aliases:
+  - Rituxan
+  zh_preferred: 利妥昔单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 14
+  provenance: train_mined
+- id: LEX-069
+  en: obinutuzumab
+  en_aliases: []
+  zh_preferred: 奥妥珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-070
+  en: daratumumab
+  en_aliases:
+  - Darzalex
+  zh_preferred: 达雷妥尤单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-071
+  en: lenalidomide
+  en_aliases:
+  - Revlimid
+  zh_preferred: 来那度胺
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 9
+  provenance: train_mined
+- id: LEX-072
+  en: pomalidomide
+  en_aliases: []
+  zh_preferred: 泊马度胺
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-073
+  en: bortezomib
+  en_aliases: []
+  zh_preferred: 硼替佐米
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-074
+  en: ciltacabtagene autoleucel
+  en_aliases:
+  - cilta-cel
+  - Carvykti
+  zh_preferred: 西达基奥仑赛
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-075
+  en: idecabtagene vicleucel
+  en_aliases:
+  - ide-cel
+  zh_preferred: 艾基维仑赛
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-076
+  en: tisagenlecleucel
+  en_aliases: []
+  zh_preferred: 替沙仑赛
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-077
+  en: blinatumomab
+  en_aliases: []
+  zh_preferred: 贝林妥欧单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-078
+  en: ruxolitinib
+  en_aliases: []
+  zh_preferred: 芦可替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-079
+  en: enzalutamide
+  en_aliases:
+  - Xtandi
+  zh_preferred: 恩扎卢胺
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-080
+  en: apalutamide
+  en_aliases: []
+  zh_preferred: 阿帕他胺
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-081
+  en: darolutamide
+  en_aliases: []
+  zh_preferred: 达罗他胺
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-082
+  en: abiraterone
+  en_aliases: []
+  zh_preferred: 阿比特龙
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-083
+  en: semaglutide
+  en_aliases:
+  - Ozempic
+  - Wegovy
+  - Rybelsus
+  zh_preferred: 司美格鲁肽
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 6
+  provenance: train_mined
+- id: LEX-084
+  en: tirzepatide
+  en_aliases:
+  - Mounjaro
+  - Zepbound
+  zh_preferred: 替尔泊肽
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 6
+  provenance: train_mined
+- id: LEX-085
+  en: dulaglutide
+  en_aliases:
+  - Trulicity
+  zh_preferred: 度拉糖肽
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-086
+  en: liraglutide
+  en_aliases:
+  - Victoza
+  zh_preferred: 利拉鲁肽
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-087
+  en: dapagliflozin
+  en_aliases:
+  - Farxiga
+  zh_preferred: 达格列净
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-088
+  en: empagliflozin
+  en_aliases:
+  - Jardiance
+  zh_preferred: 恩格列净
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-089
+  en: finerenone
+  en_aliases:
+  - Kerendia
+  zh_preferred: 非奈利酮
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-090
+  en: dupilumab
+  en_aliases:
+  - Dupixent
+  zh_preferred: 度普利尤单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-091
+  en: risankizumab
+  en_aliases:
+  - Skyrizi
+  zh_preferred: 利生奇珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-092
+  en: guselkumab
+  en_aliases:
+  - Tremfya
+  zh_preferred: 古塞奇尤单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-093
+  en: secukinumab
+  en_aliases:
+  - Cosentyx
+  zh_preferred: 司库奇尤单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-094
+  en: ixekizumab
+  en_aliases:
+  - Taltz
+  zh_preferred: 依奇珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-095
+  en: ustekinumab
+  en_aliases:
+  - Stelara
+  zh_preferred: 乌司奴单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-096
+  en: adalimumab
+  en_aliases:
+  - Humira
+  zh_preferred: 阿达木单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-097
+  en: upadacitinib
+  en_aliases:
+  - Rinvoq
+  zh_preferred: 乌帕替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-098
+  en: baricitinib
+  en_aliases: []
+  zh_preferred: 巴瑞替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-099
+  en: tofacitinib
+  en_aliases: []
+  zh_preferred: 托法替布
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-100
+  en: deucravacitinib
+  en_aliases: []
+  zh_preferred: 氘可来昔替尼
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-101
+  en: vedolizumab
+  en_aliases:
+  - Entyvio
+  zh_preferred: 维得利珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-102
+  en: omalizumab
+  en_aliases:
+  - Xolair
+  zh_preferred: 奥马珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-103
+  en: mepolizumab
+  en_aliases: []
+  zh_preferred: 美泊利珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-104
+  en: benralizumab
+  en_aliases: []
+  zh_preferred: 本瑞利珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-105
+  en: tezepelumab
+  en_aliases: []
+  zh_preferred: 特泽利尤单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / AstraZeneca China launch notice 2026-03-27 (NMPA approval document pending)
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-106
+  en: belimumab
+  en_aliases: []
+  zh_preferred: 贝利尤单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-107
+  en: efgartigimod
+  en_aliases:
+  - Vyvgart
+  zh_preferred: 艾加莫德
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-108
+  en: eculizumab
+  en_aliases: []
+  zh_preferred: 依库珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-109
+  en: ravulizumab
+  en_aliases: []
+  zh_preferred: 瑞利珠单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-110
+  en: apixaban
+  en_aliases:
+  - Eliquis
+  zh_preferred: 阿哌沙班
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-111
+  en: rivaroxaban
+  en_aliases:
+  - Xarelto
+  zh_preferred: 利伐沙班
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-112
+  en: dabigatran
+  en_aliases: []
+  zh_preferred: 达比加群
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-113
+  en: warfarin
+  en_aliases: []
+  zh_preferred: 华法林
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-114
+  en: ticagrelor
+  en_aliases: []
+  zh_preferred: 替格瑞洛
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-115
+  en: clopidogrel
+  en_aliases: []
+  zh_preferred: 氯吡格雷
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-116
+  en: sacubitril/valsartan
+  en_aliases:
+  - sacubitril-valsartan
+  - Entresto
+  zh_preferred: 沙库巴曲缬沙坦
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-117
+  en: vericiguat
+  en_aliases: []
+  zh_preferred: 维立西呱
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-118
+  en: evolocumab
+  en_aliases:
+  - Repatha
+  zh_preferred: 依洛尤单抗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-119
+  en: inclisiran
+  en_aliases:
+  - Leqvio
+  zh_preferred: 英克司兰
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-120
+  en: tafamidis
+  en_aliases:
+  - Vyndaqel
+  zh_preferred: 氯苯唑酸
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-121
+  en: mavacamten
+  en_aliases:
+  - Camzyos
+  zh_preferred: 玛伐凯泰
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN / FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-122
+  en: docetaxel
+  en_aliases: []
+  zh_preferred: 多西他赛
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 7
+  provenance: train_mined
+- id: LEX-123
+  en: paclitaxel
+  en_aliases: []
+  zh_preferred: 紫杉醇
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 15
+  provenance: train_mined
+- id: LEX-124
+  en: nab-paclitaxel
+  en_aliases:
+  - nanoparticle albumin-bound paclitaxel
+  zh_preferred: 白蛋白结合型紫杉醇
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-125
+  en: carboplatin
+  en_aliases: []
+  zh_preferred: 卡铂
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 14
+  provenance: train_mined
+- id: LEX-126
+  en: cisplatin
+  en_aliases: []
+  zh_preferred: 顺铂
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 10
+  provenance: train_mined
+- id: LEX-127
+  en: oxaliplatin
+  en_aliases: []
+  zh_preferred: 奥沙利铂
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 12
+  provenance: train_mined
+- id: LEX-128
+  en: pemetrexed
+  en_aliases: []
+  zh_preferred: 培美曲塞
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 8
+  provenance: train_mined
+- id: LEX-129
+  en: gemcitabine
+  en_aliases: []
+  zh_preferred: 吉西他滨
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 6
+  provenance: train_mined
+- id: LEX-130
+  en: capecitabine
+  en_aliases: []
+  zh_preferred: 卡培他滨
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 8
+  provenance: train_mined
+- id: LEX-131
+  en: fluorouracil
+  en_aliases:
+  - 5-FU
+  - 5-fluorouracil
+  zh_preferred: 氟尿嘧啶
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 6
+  provenance: train_mined
+- id: LEX-132
+  en: irinotecan
+  en_aliases: []
+  zh_preferred: 伊立替康
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-133
+  en: etoposide
+  en_aliases: []
+  zh_preferred: 依托泊苷
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-134
+  en: doxorubicin
+  en_aliases: []
+  zh_preferred: 多柔比星
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 6
+  provenance: train_mined
+- id: LEX-135
+  en: cyclophosphamide
+  en_aliases: []
+  zh_preferred: 环磷酰胺
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 7
+  provenance: train_mined
+- id: LEX-136
+  en: bendamustine
+  en_aliases: []
+  zh_preferred: 苯达莫司汀
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 6
+  provenance: train_mined
+- id: LEX-137
+  en: fludarabine
+  en_aliases: []
+  zh_preferred: 氟达拉滨
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-138
+  en: methotrexate
+  en_aliases: []
+  zh_preferred: 甲氨蝶呤
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-139
+  en: dexamethasone
+  en_aliases: []
+  zh_preferred: 地塞米松
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 9
+  provenance: train_mined
+- id: LEX-140
+  en: prednisone
+  en_aliases: []
+  zh_preferred: 泼尼松
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-141
+  en: metformin
+  en_aliases: []
+  zh_preferred: 二甲双胍
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - drug_inn
+  source: WHO INN
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-142
+  en: non-small-cell lung cancer
+  en_aliases:
+  - non-small cell lung cancer
+  - NSCLC
+  zh_preferred: 非小细胞肺癌
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 44
+  provenance: train_mined
+- id: LEX-143
+  en: small-cell lung cancer
+  en_aliases:
+  - small cell lung cancer
+  - SCLC
+  zh_preferred: 小细胞肺癌
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 42
+  provenance: train_mined
+- id: LEX-144
+  en: hepatocellular carcinoma
+  en_aliases:
+  - HCC
+  zh_preferred: 肝细胞癌
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 16
+  provenance: train_mined
+- id: LEX-145
+  en: esophageal squamous-cell carcinoma
+  en_aliases:
+  - esophageal squamous cell carcinoma
+  - ESCC
+  zh_preferred: 食管鳞状细胞癌
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-146
+  en: gastric or gastroesophageal junction
+  en_aliases: []
+  zh_preferred: 胃或胃食管结合部
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-147
+  en: gastroesophageal junction
+  en_aliases:
+  - GEJ
+  zh_preferred: 胃食管结合部
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 13
+  provenance: train_mined
+- id: LEX-148
+  en: nasopharyngeal carcinoma
+  en_aliases:
+  - NPC
+  zh_preferred: 鼻咽癌
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-149
+  en: colorectal cancer
+  en_aliases:
+  - CRC
+  - mCRC
+  zh_preferred: 结直肠癌
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 8
+  provenance: train_mined
+- id: LEX-150
+  en: triple-negative breast cancer
+  en_aliases:
+  - TNBC
+  zh_preferred: 三阴性乳腺癌
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-151
+  en: urothelial carcinoma
+  en_aliases: []
+  zh_preferred: 尿路上皮癌
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-152
+  en: renal-cell carcinoma
+  en_aliases:
+  - renal cell carcinoma
+  - RCC
+  zh_preferred: 肾细胞癌
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-153
+  en: ovarian cancer
+  en_aliases: []
+  zh_preferred: 卵巢癌
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 6
+  provenance: train_mined
+- id: LEX-154
+  en: endometrial cancer
+  en_aliases: []
+  zh_preferred: 子宫内膜癌
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-155
+  en: cervical cancer
+  en_aliases: []
+  zh_preferred: 宫颈癌
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-156
+  en: prostate cancer
+  en_aliases:
+  - mCRPC
+  - mHSPC
+  zh_preferred: 前列腺癌
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 9
+  provenance: train_mined
+- id: LEX-157
+  en: melanoma
+  en_aliases: []
+  zh_preferred: 黑色素瘤
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 12
+  provenance: train_mined
+- id: LEX-158
+  en: multiple myeloma
+  en_aliases: []
+  zh_preferred: 多发性骨髓瘤
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 9
+  provenance: train_mined
+- id: LEX-159
+  en: chronic lymphocytic leukemia
+  en_aliases:
+  - chronic lymphocytic leukaemia
+  - CLL
+  zh_preferred: 慢性淋巴细胞白血病
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 10
+  provenance: train_mined
+- id: LEX-160
+  en: small lymphocytic lymphoma
+  en_aliases:
+  - SLL
+  zh_preferred: 小淋巴细胞淋巴瘤
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 6
+  provenance: train_mined
+- id: LEX-161
+  en: mantle-cell lymphoma
+  en_aliases:
+  - mantle cell lymphoma
+  - MCL
+  zh_preferred: 套细胞淋巴瘤
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 6
+  provenance: train_mined
+- id: LEX-162
+  en: diffuse large B-cell lymphoma
+  en_aliases:
+  - DLBCL
+  zh_preferred: 弥漫性大B细胞淋巴瘤
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 9
+  provenance: train_mined
+- id: LEX-163
+  en: follicular lymphoma
+  en_aliases: []
+  zh_preferred: 滤泡性淋巴瘤
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-164
+  en: classical Hodgkin lymphoma
+  en_aliases:
+  - Hodgkin lymphoma
+  - cHL
+  zh_preferred: 经典型霍奇金淋巴瘤
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 7
+  provenance: train_mined
+- id: LEX-165
+  en: acute myeloid leukemia
+  en_aliases:
+  - AML
+  zh_preferred: 急性髓系白血病
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-166
+  en: atopic dermatitis
+  en_aliases: []
+  zh_preferred: 特应性皮炎
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-167
+  en: plaque psoriasis
+  en_aliases: []
+  zh_preferred: 斑块状银屑病
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-168
+  en: psoriatic arthritis
+  en_aliases: []
+  zh_preferred: 银屑病关节炎
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-169
+  en: rheumatoid arthritis
+  en_aliases: []
+  zh_preferred: 类风湿关节炎
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-170
+  en: ankylosing spondylitis
+  en_aliases: []
+  zh_preferred: 强直性脊柱炎
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-171
+  en: axial spondyloarthritis
+  en_aliases:
+  - axSpA
+  zh_preferred: 中轴型脊柱关节炎
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: ASAS classification (public)
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-172
+  en: ulcerative colitis
+  en_aliases: []
+  zh_preferred: 溃疡性结肠炎
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 8
+  provenance: train_mined
+- id: LEX-173
+  en: Crohn's disease
+  en_aliases:
+  - Crohn disease
+  zh_preferred: 克罗恩病
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 8
+  provenance: train_mined
+- id: LEX-174
+  en: systemic lupus erythematosus
+  en_aliases:
+  - SLE
+  zh_preferred: 系统性红斑狼疮
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-175
+  en: myasthenia gravis
+  en_aliases:
+  - gMG
+  zh_preferred: 重症肌无力
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-176
+  en: chronic obstructive pulmonary disease
+  en_aliases:
+  - COPD
+  zh_preferred: 慢性阻塞性肺疾病
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 6
+  provenance: train_mined
+- id: LEX-177
+  en: asthma
+  en_aliases: []
+  zh_preferred: 哮喘
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 10
+  provenance: train_mined
+- id: LEX-178
+  en: cystic fibrosis
+  en_aliases: []
+  zh_preferred: 囊性纤维化
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-179
+  en: type 2 diabetes
+  en_aliases:
+  - type 2 diabetes mellitus
+  - T2DM
+  - T2D
+  zh_preferred: 2型糖尿病
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 17
+  provenance: train_mined
+- id: LEX-180
+  en: chronic kidney disease
+  en_aliases:
+  - CKD
+  zh_preferred: 慢性肾脏病
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 8
+  provenance: train_mined
+- id: LEX-181
+  en: heart failure
+  en_aliases: []
+  zh_preferred: 心力衰竭
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 13
+  provenance: train_mined
+- id: LEX-182
+  en: heart failure with reduced ejection fraction
+  en_aliases:
+  - HFrEF
+  zh_preferred: 射血分数降低的心力衰竭
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: ESC/AHA HF guidelines
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-183
+  en: heart failure with preserved ejection fraction
+  en_aliases:
+  - HFpEF
+  zh_preferred: 射血分数保留的心力衰竭
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: ESC/AHA HF guidelines
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-184
+  en: atrial fibrillation
+  en_aliases: []
+  zh_preferred: 心房颤动
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 8
+  provenance: train_mined
+- id: LEX-185
+  en: venous thromboembolism
+  en_aliases:
+  - VTE
+  zh_preferred: 静脉血栓栓塞症
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-186
+  en: deep-vein thrombosis
+  en_aliases:
+  - deep vein thrombosis
+  - DVT
+  zh_preferred: 深静脉血栓形成
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-187
+  en: pulmonary embolism
+  en_aliases: []
+  zh_preferred: 肺栓塞
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-188
+  en: pneumonitis
+  en_aliases: []
+  zh_preferred: 非感染性肺炎
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 8
+  provenance: train_mined
+- id: LEX-189
+  en: neutropenia
+  en_aliases:
+  - neutrophil count decreased
+  zh_preferred: 中性粒细胞减少症
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 37
+  provenance: train_mined
+- id: LEX-190
+  en: febrile neutropenia
+  en_aliases: []
+  zh_preferred: 发热性中性粒细胞减少症
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 8
+  provenance: train_mined
+- id: LEX-191
+  en: thrombocytopenia
+  en_aliases:
+  - platelet count decreased
+  zh_preferred: 血小板减少症
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 21
+  provenance: train_mined
+- id: LEX-192
+  en: anemia
+  en_aliases:
+  - anaemia
+  zh_preferred: 贫血
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 29
+  provenance: train_mined
+- id: LEX-193
+  en: leukopenia
+  en_aliases:
+  - white blood cell decreased
+  zh_preferred: 白细胞减少症
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 8
+  provenance: train_mined
+- id: LEX-194
+  en: lymphopenia
+  en_aliases: []
+  zh_preferred: 淋巴细胞减少症
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-195
+  en: infusion-related reaction
+  en_aliases:
+  - infusion-related reactions
+  - IRR
+  zh_preferred: 输注相关反应
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 8
+  provenance: train_mined
+- id: LEX-196
+  en: peripheral neuropathy
+  en_aliases:
+  - peripheral sensory neuropathy
+  zh_preferred: 周围神经病变
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-197
+  en: palmar-plantar erythrodysesthesia
+  en_aliases:
+  - hand-foot syndrome
+  zh_preferred: 掌跖红肿疼痛综合征
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-198
+  en: diarrhea
+  en_aliases:
+  - diarrhoea
+  zh_preferred: 腹泻
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 38
+  provenance: train_mined
+- id: LEX-199
+  en: nausea
+  en_aliases: []
+  zh_preferred: 恶心
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 22
+  provenance: train_mined
+- id: LEX-200
+  en: vomiting
+  en_aliases: []
+  zh_preferred: 呕吐
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 9
+  provenance: train_mined
+- id: LEX-201
+  en: constipation
+  en_aliases: []
+  zh_preferred: 便秘
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-202
+  en: stomatitis
+  en_aliases: []
+  zh_preferred: 口腔黏膜炎
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-203
+  en: decreased appetite
+  en_aliases: []
+  zh_preferred: 食欲下降
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 6
+  provenance: train_mined
+- id: LEX-204
+  en: fatigue
+  en_aliases: []
+  zh_preferred: 疲乏
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 18
+  provenance: train_mined
+- id: LEX-205
+  en: asthenia
+  en_aliases: []
+  zh_preferred: 乏力
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-206
+  en: pyrexia
+  en_aliases: []
+  zh_preferred: 发热
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 8
+  provenance: train_mined
+- id: LEX-207
+  en: rash
+  en_aliases: []
+  zh_preferred: 皮疹
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 11
+  provenance: train_mined
+- id: LEX-208
+  en: pruritus
+  en_aliases: []
+  zh_preferred: 瘙痒
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-209
+  en: alopecia
+  en_aliases: []
+  zh_preferred: 脱发
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-210
+  en: arthralgia
+  en_aliases: []
+  zh_preferred: 关节痛
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-211
+  en: myalgia
+  en_aliases: []
+  zh_preferred: 肌痛
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-212
+  en: hypertension
+  en_aliases: []
+  zh_preferred: 高血压
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 19
+  provenance: train_mined
+- id: LEX-213
+  en: hypotension
+  en_aliases: []
+  zh_preferred: 低血压
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-214
+  en: proteinuria
+  en_aliases: []
+  zh_preferred: 蛋白尿
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 7
+  provenance: train_mined
+- id: LEX-215
+  en: hypothyroidism
+  en_aliases: []
+  zh_preferred: 甲状腺功能减退症
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-216
+  en: hyperglycemia
+  en_aliases:
+  - hyperglycaemia
+  zh_preferred: 高血糖症
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-217
+  en: hypoglycemia
+  en_aliases:
+  - hypoglycaemia
+  zh_preferred: 低血糖症
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-218
+  en: hyperkalemia
+  en_aliases:
+  - hyperkalaemia
+  zh_preferred: 高钾血症
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-219
+  en: pancreatitis
+  en_aliases: []
+  zh_preferred: 胰腺炎
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-220
+  en: nasopharyngitis
+  en_aliases: []
+  zh_preferred: 鼻咽炎
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 8
+  provenance: train_mined
+- id: LEX-221
+  en: upper respiratory tract infection
+  en_aliases: []
+  zh_preferred: 上呼吸道感染
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 10
+  provenance: train_mined
+- id: LEX-222
+  en: alanin aminotransferase increased
+  en_aliases:
+  - alanine aminotransferase increased
+  - ALT increased
+  zh_preferred: 丙氨酸氨基转移酶升高
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-223
+  en: aspartate aminotransferase increased
+  en_aliases:
+  - AST increased
+  zh_preferred: 天冬氨酸氨基转移酶升高
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - safety_ae
+  source: CTCAE v5.0
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-224
+  en: randomized
+  en_aliases:
+  - randomised
+  zh_preferred: 随机
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - trial_design
+  source: ICH E9
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 195
+  provenance: train_mined
+- id: LEX-225
+  en: placebo-controlled
+  en_aliases: []
+  zh_preferred: 安慰剂对照
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - trial_design
+  source: ICH E9
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 80
+  provenance: train_mined
+- id: LEX-226
+  en: active-controlled
+  en_aliases: []
+  zh_preferred: 阳性对照
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - trial_design
+  source: ICH E10
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 11
+  provenance: train_mined
+- id: LEX-227
+  en: multicenter
+  en_aliases:
+  - multicentre
+  zh_preferred: 多中心
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - trial_design
+  source: ICH E6
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 99
+  provenance: train_mined
+- id: LEX-228
+  en: first-in-human
+  en_aliases:
+  - FIH
+  zh_preferred: 首次人体
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - trial_design
+  source: ICH E8
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 10
+  provenance: train_mined
+- id: LEX-229
+  en: second-line
+  en_aliases:
+  - 2L
+  zh_preferred: 二线
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - trial_design
+  source: Oncology Conventions
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 11
+  provenance: train_mined
+- id: LEX-230
+  en: relapsed or refractory
+  en_aliases:
+  - relapsed/refractory
+  - R/R
+  zh_preferred: 复发或难治性
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - trial_design
+  source: Hematology Conventions
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 25
+  provenance: train_mined
+- id: LEX-231
+  en: locally advanced
+  en_aliases: []
+  zh_preferred: 局部晚期
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - trial_design
+  source: Oncology Conventions
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 29
+  provenance: train_mined
+- id: LEX-232
+  en: metastatic
+  en_aliases: []
+  zh_preferred: 转移性
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - trial_design
+  source: Oncology Conventions
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 75
+  provenance: train_mined
+- id: LEX-233
+  en: unresectable
+  en_aliases: []
+  zh_preferred: 不可切除
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - trial_design
+  source: Oncology Conventions
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 25
+  provenance: train_mined
+- id: LEX-234
+  en: treatment-naive
+  en_aliases:
+  - treatment-naïve
+  - previously untreated
+  zh_preferred: 初治
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - trial_design
+  source: Oncology Conventions
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 35
+  provenance: train_mined
+- id: LEX-235
+  en: heavily pretreated
+  en_aliases: []
+  zh_preferred: 经多线治疗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - trial_design
+  source: Oncology Conventions
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 8
+  provenance: train_mined
+- id: LEX-236
+  en: stratification factor
+  en_aliases:
+  - stratification factors
+  zh_preferred: 分层因素
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - stats
+  source: ICH E9
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 7
+  provenance: train_mined
+- id: LEX-237
+  en: Mantel-Haenszel
+  en_aliases: []
+  zh_preferred: Mantel-Haenszel法
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - stats
+  source: ICH E9
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-238
+  en: median follow-up
+  en_aliases: []
+  zh_preferred: 中位随访时间
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - stats
+  source: ICH E9
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 83
+  provenance: train_mined
+- id: LEX-239
+  en: standard deviation
+  en_aliases: []
+  zh_preferred: 标准差
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - stats
+  source: ICH E9
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-240
+  en: least-squares mean
+  en_aliases:
+  - LS mean
+  - least squares mean
+  zh_preferred: 最小二乘均值
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - stats
+  source: ICH E9
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 15
+  provenance: train_mined
+- id: LEX-241
+  en: left ventricular ejection fraction
+  en_aliases:
+  - LVEF
+  zh_preferred: 左心室射血分数
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: ESC/AHA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 6
+  provenance: train_mined
+- id: LEX-242
+  en: tumor mutational burden
+  en_aliases:
+  - TMB
+  zh_preferred: 肿瘤突变负荷
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: FDA Oncology
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-243
+  en: microsatellite instability-high
+  en_aliases:
+  - MSI-H
+  zh_preferred: 微卫星高度不稳定
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: FDA Oncology
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-244
+  en: mismatch repair-deficient
+  en_aliases:
+  - dMMR
+  - deficient mismatch repair
+  zh_preferred: 错配修复缺陷
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: FDA Oncology
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-245
+  en: ECOG performance status
+  en_aliases:
+  - Eastern Cooperative Oncology Group performance status
+  zh_preferred: ECOG体能状态评分
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - clinical_endpoints
+  source: Oncology Conventions
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 19
+  provenance: train_mined
+- id: LEX-246
+  en: Common Technical Document
+  en_aliases:
+  - eCTD
+  zh_preferred: 通用技术文档
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: ICH M4
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-247
+  en: Summary of Product Characteristics
+  en_aliases:
+  - SmPC
+  zh_preferred: 产品特征概要
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: EMA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-248
+  en: United States Prescribing Information
+  en_aliases:
+  - USPI
+  - prescribing information
+  zh_preferred: 美国处方信息（说明书）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-249
+  en: Risk Management Plan
+  en_aliases:
+  - RMP
+  zh_preferred: 风险管理计划
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: ICH E2E
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-250
+  en: Risk Evaluation and Mitigation Strategy
+  en_aliases:
+  - REMS
+  zh_preferred: 风险评估与减轻策略
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-251
+  en: Periodic Benefit-Risk Evaluation Report
+  en_aliases:
+  - PBRER
+  zh_preferred: 定期获益-风险评估报告
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: ICH E2C(R2)
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-252
+  en: Development Safety Update Report
+  en_aliases:
+  - DSUR
+  zh_preferred: 研发期间安全性更新报告
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: ICH E2F
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-253
+  en: Pharmacovigilance
+  en_aliases: []
+  zh_preferred: 药物警戒
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: ICH E2E
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-254
+  en: Good Clinical Practice
+  en_aliases:
+  - GCP
+  zh_preferred: 药物临床试验质量管理规范
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: ICH E6
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-255
+  en: Good Manufacturing Practice
+  en_aliases:
+  - GMP
+  - cGMP
+  zh_preferred: 药品生产质量管理规范
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: ICH Q7
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-256
+  en: Good Laboratory Practice
+  en_aliases:
+  - GLP
+  zh_preferred: 药物非临床研究质量管理规范
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: OECD/NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 6
+  provenance: train_mined
+- id: LEX-257
+  en: Chemistry, Manufacturing, and Controls
+  en_aliases:
+  - CMC
+  zh_preferred: 化学、生产和控制
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: ICH M4Q
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-258
+  en: Institutional Review Board
+  en_aliases:
+  - IRB
+  zh_preferred: 机构审查委员会
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: ICH E6
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-259
+  en: Independent Ethics Committee
+  en_aliases:
+  - IEC
+  zh_preferred: 独立伦理委员会
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: ICH E6
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-260
+  en: Case Report Form
+  en_aliases:
+  - CRF
+  - eCRF
+  zh_preferred: 病例报告表
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: ICH E6
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-261
+  en: Statistical Analysis Plan
+  en_aliases:
+  - SAP
+  zh_preferred: 统计分析计划
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: ICH E9
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-262
+  en: Regulatory Information Management
+  en_aliases:
+  - Vault RIM
+  zh_preferred: 注册信息管理系统
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: Veeva Vault RIM
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-263
+  en: Audit Trail
+  en_aliases: []
+  zh_preferred: 稽查轨迹
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: 21 CFR Part 11 / ICH E6 / lead decision plans/astra/stages/S4-term-decisions-20261220.md
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+  zh_accepted:
+  - 审计追踪
+- id: LEX-264
+  en: Breakthrough Therapy
+  en_aliases:
+  - Breakthrough Therapy Designation
+  zh_preferred: 突破性治疗药物
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: FDA / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-265
+  en: Priority Review
+  en_aliases: []
+  zh_preferred: 优先审评
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: FDA / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-266
+  en: Orphan Drug
+  en_aliases:
+  - Orphan Drug Designation
+  zh_preferred: 孤儿药（罕见病用药）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-267
+  en: Fast Track
+  en_aliases:
+  - Fast Track Designation
+  zh_preferred: 快速通道
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-268
+  en: Complete Response Letter
+  en_aliases:
+  - CRL
+  zh_preferred: 完全回复函
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-269
+  en: Advisory Committee
+  en_aliases:
+  - ODAC
+  zh_preferred: 咨询委员会（肿瘤药物咨询委员会）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-270
+  en: Post-Marketing Requirement
+  en_aliases:
+  - PMR
+  zh_preferred: 上市后要求
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-271
+  en: Post-Marketing Commitment
+  en_aliases:
+  - PMC
+  zh_preferred: 上市后承诺
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: FDA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-272
+  en: Boxed Warning
+  en_aliases:
+  - Black Box Warning
+  zh_preferred: 黑框警告
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: FDA USPI
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-273
+  en: Warnings and Precautions
+  en_aliases: []
+  zh_preferred: 警告和注意事项
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: FDA USPI
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-274
+  en: Contraindications
+  en_aliases: []
+  zh_preferred: 禁忌证
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: FDA USPI / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-275
+  en: Dosage and Administration
+  en_aliases: []
+  zh_preferred: 用法用量
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: FDA USPI / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-276
+  en: Drug Interactions
+  en_aliases: []
+  zh_preferred: 药物相互作用
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: FDA USPI / NMPA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-277
+  en: Clinical Pharmacology
+  en_aliases: []
+  zh_preferred: 临床药理学
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: FDA USPI
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 9
+  provenance: train_mined
+- id: LEX-278
+  en: Mechanism of Action
+  en_aliases:
+  - MoA
+  zh_preferred: 作用机制
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: FDA USPI
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-279
+  en: immunogenicity
+  en_aliases:
+  - anti-drug antibody
+  - ADA
+  - neutralizing antibody
+  zh_preferred: 免疫原性
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: FDA Immunogenicity Guidance
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 18
+  provenance: train_mined
+- id: LEX-280
+  en: Master Protocol
+  en_aliases:
+  - basket trial
+  - umbrella trial
+  - platform trial
+  zh_preferred: 主方案
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: FDA Master Protocols Guidance
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-281
+  en: External Control
+  en_aliases:
+  - real-world data
+  - RWD
+  - real-world evidence
+  - RWE
+  zh_preferred: 外部对照
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: FDA RWE Guidance
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-281H
+  en: Historical Control
+  en_aliases:
+  - historical control
+  - historical controls
+  zh_preferred: 历史对照
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: lead decision plans/astra/stages/S4-term-decisions-20261220.md (split from LEX-281 External
+    Control)
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: s4_lead_decision
+- id: LEX-282
+  en: Patient-Reported Outcome
+  en_aliases:
+  - PRO
+  - EORTC QLQ-C30
+  - EQ-5D
+  zh_preferred: 患者报告结局
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: FDA PRO Guidance
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-283
+  en: Quality Management System
+  en_aliases:
+  - Vault QMS
+  zh_preferred: 质量管理系统
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: ICH Q10 / Veeva
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-284
+  en: Electronic Submission
+  en_aliases:
+  - eSubmission
+  zh_preferred: 电子递交
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: ICH M8 / CDE
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-285
+  en: Protocol Amendment
+  en_aliases: []
+  zh_preferred: 方案修正案
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: ICH E6
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-286
+  en: Monitoring Visit
+  en_aliases:
+  - source data verification
+  - SDV
+  zh_preferred: 监查访视（源数据核查）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - ra_veeva
+  source: ICH E6
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 0
+  provenance: regulatory_core_unobserved
+- id: LEX-287
+  en: programmed death-1
+  en_aliases:
+  - PD-1
+  zh_preferred: 程序性死亡受体-1（PD-1）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 41
+  provenance: train_mined
+- id: LEX-288
+  en: programmed death-ligand 1
+  en_aliases:
+  - PD-L1
+  zh_preferred: 程序性死亡配体-1（PD-L1）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 31
+  provenance: train_mined
+- id: LEX-289
+  en: cytotoxic T-lymphocyte-associated protein 4
+  en_aliases:
+  - CTLA-4
+  zh_preferred: 细胞毒性T淋巴细胞相关蛋白4（CTLA-4）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-290
+  en: epidermal growth factor receptor
+  en_aliases:
+  - EGFR
+  zh_preferred: 表皮生长因子受体（EGFR）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 40
+  provenance: train_mined
+- id: LEX-291
+  en: human epidermal growth factor receptor 2
+  en_aliases:
+  - HER2
+  - ERBB2
+  zh_preferred: 人表皮生长因子受体2（HER2）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 33
+  provenance: train_mined
+- id: LEX-292
+  en: vascular endothelial growth factor
+  en_aliases:
+  - VEGF
+  zh_preferred: 血管内皮生长因子（VEGF）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 15
+  provenance: train_mined
+- id: LEX-293
+  en: vascular endothelial growth factor receptor
+  en_aliases:
+  - VEGFR
+  zh_preferred: 血管内皮生长因子受体（VEGFR）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-294
+  en: anaplastic lymphoma kinase
+  en_aliases:
+  - ALK
+  zh_preferred: 间变性淋巴瘤激酶（ALK）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 11
+  provenance: train_mined
+- id: LEX-295
+  en: Bruton tyrosine kinase
+  en_aliases:
+  - Bruton's tyrosine kinase
+  - BTK
+  zh_preferred: 布鲁顿酪氨酸激酶（BTK）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 10
+  provenance: train_mined
+- id: LEX-296
+  en: poly(ADP-ribose) polymerase
+  en_aliases:
+  - PARP
+  zh_preferred: 聚腺苷二磷酸核糖聚合酶（PARP）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-297
+  en: cyclin-dependent kinase 4 and 6
+  en_aliases:
+  - CDK4/6
+  zh_preferred: 细胞周期蛋白依赖性激酶4/6（CDK4/6）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 6
+  provenance: train_mined
+- id: LEX-298
+  en: trophoblast cell-surface antigen 2
+  en_aliases:
+  - TROP2
+  - Trop-2
+  zh_preferred: 滋养层细胞表面抗原2（TROP2）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-299
+  en: claudin 18.2
+  en_aliases:
+  - CLDN18.2
+  zh_preferred: 紧密连接蛋白18.2（CLDN18.2）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-300
+  en: B-cell maturation antigen
+  en_aliases:
+  - BCMA
+  zh_preferred: B细胞成熟抗原（BCMA）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-301
+  en: bispecific antibody
+  en_aliases:
+  - bispecific
+  zh_preferred: 双特异性抗体
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 14
+  provenance: train_mined
+- id: LEX-302
+  en: antibody-drug conjugate
+  en_aliases:
+  - ADC
+  zh_preferred: 抗体偶联药物（ADC）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 23
+  provenance: train_mined
+- id: LEX-303
+  en: chimeric antigen receptor T-cell
+  en_aliases:
+  - CAR-T
+  - CAR T-cell
+  zh_preferred: 嵌合抗原受体T细胞（CAR-T）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-304
+  en: tyrosine kinase inhibitor
+  en_aliases:
+  - TKI
+  zh_preferred: 酪氨酸激酶抑制剂（TKI）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 21
+  provenance: train_mined
+- id: LEX-305
+  en: immune checkpoint inhibitor
+  en_aliases:
+  - ICI
+  zh_preferred: 免疫检查点抑制剂
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-306
+  en: glucagon-like peptide-1
+  en_aliases:
+  - GLP-1
+  zh_preferred: 胰高血糖素样肽-1（GLP-1）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 12
+  provenance: train_mined
+- id: LEX-307
+  en: sodium-glucose cotransporter 2
+  en_aliases:
+  - SGLT2
+  zh_preferred: 钠-葡萄糖协同转运蛋白2（SGLT2）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-308
+  en: proprotein convertase subtilisin/kexin type 9
+  en_aliases:
+  - PCSK9
+  zh_preferred: 前蛋白转化酶枯草溶菌素9（PCSK9）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-309
+  en: Janus kinase
+  en_aliases:
+  - JAK
+  - JAK1
+  zh_preferred: Janus激酶（JAK）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 11
+  provenance: train_mined
+- id: LEX-310
+  en: interleukin
+  en_aliases: []
+  zh_preferred: 白细胞介素
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 28
+  provenance: train_mined
+- id: LEX-311
+  en: interleukin-4
+  en_aliases:
+  - IL-4
+  zh_preferred: 白细胞介素-4（IL-4）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 6
+  provenance: train_mined
+- id: LEX-312
+  en: interleukin-6
+  en_aliases:
+  - IL-6
+  zh_preferred: 白细胞介素-6（IL-6）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-313
+  en: interleukin-13
+  en_aliases:
+  - IL-13
+  zh_preferred: 白细胞介素-13（IL-13）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-314
+  en: interleukin-17
+  en_aliases:
+  - IL-17
+  zh_preferred: 白细胞介素-17（IL-17）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-315
+  en: interleukin-17A
+  en_aliases:
+  - IL-17A
+  zh_preferred: 白细胞介素-17A（IL-17A）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 6
+  provenance: train_mined
+- id: LEX-316
+  en: interleukin-23
+  en_aliases:
+  - IL-23
+  zh_preferred: 白细胞介素-23（IL-23）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 8
+  provenance: train_mined
+- id: LEX-317
+  en: exon 19 deletion
+  en_aliases:
+  - ex19del
+  zh_preferred: 19号外显子缺失
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: Oncology Conventions
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 3
+  provenance: train_mined
+- id: LEX-318
+  en: exon 20 insertion
+  en_aliases:
+  - ex20ins
+  zh_preferred: 20号外显子插入突变
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: Oncology Conventions
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-319
+  en: brain metastases
+  en_aliases:
+  - CNS metastases
+  zh_preferred: 脑转移（中枢神经系统转移）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 9
+  provenance: train_mined
+- id: LEX-320
+  en: intracranial
+  en_aliases: []
+  zh_preferred: 颅内
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: Oncology Conventions
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 9
+  provenance: train_mined
+- id: LEX-321
+  en: liver metastases
+  en_aliases: []
+  zh_preferred: 肝转移
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-322
+  en: gastric cancer
+  en_aliases:
+  - stomach cancer
+  zh_preferred: 胃癌
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 9
+  provenance: train_mined
+- id: LEX-323
+  en: pancreatic cancer
+  en_aliases:
+  - pancreatic adenocarcinoma
+  zh_preferred: 胰腺癌
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 6
+  provenance: train_mined
+- id: LEX-324
+  en: cholangiocarcinoma
+  en_aliases: []
+  zh_preferred: 胆管癌
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-325
+  en: head and neck squamous-cell carcinoma
+  en_aliases:
+  - HNSCC
+  - SCCHN
+  zh_preferred: 头颈部鳞状细胞癌
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-326
+  en: glioblastoma
+  en_aliases: []
+  zh_preferred: 胶质母细胞瘤
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-327
+  en: obesity
+  en_aliases:
+  - overweight
+  zh_preferred: 肥胖症（或超重）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 10
+  provenance: train_mined
+- id: LEX-328
+  en: hospitalization for heart failure
+  en_aliases:
+  - HHF
+  zh_preferred: 心力衰竭住院
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - clinical_endpoints
+  source: ESC/AHA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 2
+  provenance: train_mined
+- id: LEX-329
+  en: systolic blood pressure
+  en_aliases:
+  - SBP
+  zh_preferred: 收缩压
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - clinical_endpoints
+  source: ESC/AHA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 4
+  provenance: train_mined
+- id: LEX-330
+  en: low-density lipoprotein cholesterol
+  en_aliases:
+  - LDL-C
+  zh_preferred: 低密度脂蛋白胆固醇（LDL-C）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - biomarker
+  source: ESC/AHA
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 5
+  provenance: train_mined
+- id: LEX-331
+  en: human immunodeficiency virus
+  en_aliases:
+  - HIV-1
+  - HIV
+  zh_preferred: 人类免疫缺陷病毒（HIV）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 9
+  provenance: train_mined
+- id: LEX-332
+  en: hepatitis B virus
+  en_aliases:
+  - HBV
+  - chronic hepatitis B
+  zh_preferred: 乙型肝炎病毒（慢性乙型肝炎）
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - indication
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 7
+  provenance: train_mined
+- id: LEX-333
+  en: standard of care
+  en_aliases:
+  - SoC
+  - SOC
+  zh_preferred: 标准治疗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - trial_design
+  source: ICH E10
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 14
+  provenance: train_mined
+- id: LEX-334
+  en: best supportive care
+  en_aliases:
+  - BSC
+  zh_preferred: 最佳支持治疗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - trial_design
+  source: Oncology Conventions
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 1
+  provenance: train_mined
+- id: LEX-335
+  en: chemotherapy
+  en_aliases: []
+  zh_preferred: 化疗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - trial_design
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 80
+  provenance: train_mined
+- id: LEX-336
+  en: monotherapy
+  en_aliases: []
+  zh_preferred: 单药治疗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - trial_design
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 37
+  provenance: train_mined
+- id: LEX-337
+  en: combination therapy
+  en_aliases:
+  - in combination with
+  zh_preferred: 联合治疗
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - trial_design
+  source: NCI Thesaurus
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 55
+  provenance: train_mined
+- id: LEX-338
+  en: subcutaneous
+  en_aliases:
+  - s.c.
+  zh_preferred: 皮下注射
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - trial_design
+  source: FDA Route of Administration
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 53
+  provenance: train_mined
+- id: LEX-339
+  en: intravenous
+  en_aliases:
+  - i.v.
+  zh_preferred: 静脉给药
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - trial_design
+  source: FDA Route of Administration
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 40
+  provenance: train_mined
+- id: LEX-340
+  en: oral
+  en_aliases:
+  - orally
+  zh_preferred: 口服
+  zh_forbidden: []
+  companion_en: []
+  domain:
+  - trial_design
+  source: FDA Route of Administration
+  tier_level: B_PROMPT_ONLY
+  train_doc_hits: 98
+  provenance: train_mined
+- id: S4B1-TERM-001
+  en: breakthrough hemolysis
+  en_aliases:
+  - Breakthrough Hemolysis
+  zh_preferred: 突破性溶血
+  zh_forbidden:
+  - 突破性治疗
+  companion_en:
+  - breakthrough therapy
+  - breakthrough pain
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 首批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch1
+  source_file: glossary/pending/s4_batch1_terms.yaml
+  candidate_id: T-B1-01
+  observed_in:
+  - SRC-014472
+- id: S4B1-TERM-002
+  en: transfusion avoidance
+  en_aliases: []
+  zh_preferred: 免输血
+  zh_forbidden:
+  - 输血独立
+  companion_en:
+  - transfusion independence
+  - transfusion-free survival
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 首批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch1
+  source_file: glossary/pending/s4_batch1_terms.yaml
+  candidate_id: T-B1-02
+  observed_in:
+  - SRC-014472
+  - SRC-014473
+- id: S4B1-TERM-003
+  en: TMA event-free status
+  en_aliases: []
+  zh_preferred: 无血栓性微血管病（TMA）事件状态
+  zh_forbidden:
+  - TMA 无事件生存
+  companion_en:
+  - event-free survival
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 首批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch1
+  source_file: glossary/pending/s4_batch1_terms.yaml
+  candidate_id: T-B1-03
+  observed_in:
+  - SRC-013936
+- id: S4B1-TERM-005
+  en: combined mortality analysis set
+  en_aliases:
+  - combined mortality analysis (CMA) set
+  zh_preferred: 合并死亡率分析集
+  zh_forbidden:
+  - 延长研究分析集
+  companion_en:
+  - intent-to-treat
+  - safety set
+  domain:
+  - clinical_endpoints
+  - stats
+  source: ClinicalTrials.gov 登记结果（S4 首批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch1
+  source_file: glossary/pending/s4_batch1_terms.yaml
+  candidate_id: T-B1-06
+  observed_in:
+  - SRC-005996
+- id: S4B1-TERM-006
+  en: roll-over cohort
+  en_aliases:
+  - rollover cohort
+  zh_preferred: 滚入队列
+  zh_forbidden:
+  - 随机队列
+  companion_en:
+  - extension cohort
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 首批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch1
+  source_file: glossary/pending/s4_batch1_terms.yaml
+  candidate_id: T-B1-07
+  observed_in:
+  - SRC-014473
+- id: S4B1-TERM-007
+  en: homozygous familial hypercholesterolaemia
+  en_aliases:
+  - homozygous familial hypercholesterolemia
+  - HoFH
+  zh_preferred: 纯合子家族性高胆固醇血症
+  zh_forbidden:
+  - 杂合子家族性高胆固醇血症
+  companion_en:
+  - heterozygous familial hypercholesterolaemia
+  - heterozygous familial hypercholesterolemia
+  domain:
+  - disease
+  source: PubMed 摘要（S4 首批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch1
+  source_file: glossary/pending/s4_batch1_terms.yaml
+  candidate_id: T-B1-08
+  observed_in:
+  - SRC-015104
+- id: S4B2R1-TERM-001
+  en: mismatch repair proficient
+  en_aliases:
+  - pMMR
+  zh_preferred: 错配修复功能完整
+  zh_forbidden:
+  - 错配修复缺陷
+  companion_en:
+  - mismatch repair-deficient
+  - dMMR
+  - MSI-H
+  - MSS
+  domain:
+  - biomarkers
+  source: ClinicalTrials.gov 登记结果（S4 第二批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch2_read1
+  source_file: glossary/pending/s4_batch2_read1_terms.yaml
+  candidate_id: T-B2R1-01
+  observed_in:
+  - SRC-014378
+  - SRC-030109
+- id: S4B2R1-TERM-002
+  en: modified Mayo score
+  en_aliases: []
+  zh_preferred: 改良 Mayo 评分
+  zh_forbidden:
+  - 梅奥诊所评分
+  companion_en:
+  - full Mayo score
+  - partial Mayo score
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 第二批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch2_read1
+  source_file: glossary/pending/s4_batch2_read1_terms.yaml
+  candidate_id: T-B2R1-02
+  observed_in:
+  - SRC-014341
+- id: S4B2R2-TERM-001
+  en: apnea-hypopnea index
+  en_aliases:
+  - AHI
+  zh_preferred: 呼吸暂停低通气指数
+  zh_forbidden:
+  - 呼吸暂停指数
+  companion_en:
+  - apnea index
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 第二批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch2_read2
+  source_file: glossary/pending/s4_batch2_read2_terms.yaml
+  candidate_id: B2R2-T-01
+  observed_in:
+  - SRC-014272
+- id: S4B2R2-TERM-003
+  en: polyarticular juvenile idiopathic arthritis
+  en_aliases: []
+  zh_preferred: 多关节型幼年特发性关节炎
+  zh_forbidden:
+  - 多发性关节炎
+  - 幼年类风湿关节炎
+  companion_en:
+  - juvenile idiopathic arthritis
+  domain:
+  - disease_names
+  source: JATS 全文标题（S4 第二批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch2_read2
+  source_file: glossary/pending/s4_batch2_read2_terms.yaml
+  candidate_id: B2R2-T-03
+  observed_in:
+  - SRC-015585
+- id: S4B2R2-TERM-004
+  en: Children Dermatology Life Quality Index
+  en_aliases:
+  - CDLQI
+  zh_preferred: 儿童皮肤病生活质量指数
+  zh_forbidden:
+  - 皮肤病生活质量指数
+  companion_en:
+  - Dermatology Life Quality Index
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 第二批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch2_read2
+  source_file: glossary/pending/s4_batch2_read2_terms.yaml
+  candidate_id: B2R2-T-04
+  observed_in:
+  - SRC-006530
+- id: S4B2R2-TERM-005
+  en: Physician's Global Assessment
+  en_aliases: []
+  zh_preferred: 医师整体评估
+  zh_forbidden:
+  - 患者整体评估
+  companion_en:
+  - patient global assessment
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 第二批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch2_read2
+  source_file: glossary/pending/s4_batch2_read2_terms.yaml
+  candidate_id: B2R2-T-05
+  observed_in:
+  - SRC-006530
+- id: S4B2R2-TERM-006
+  en: anti-VEGF incomplete responder
+  en_aliases: []
+  zh_preferred: 抗 VEGF 治疗应答不完全者
+  zh_forbidden:
+  - 无应答者
+  companion_en:
+  - non-responder
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 第二批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch2_read2
+  source_file: glossary/pending/s4_batch2_read2_terms.yaml
+  candidate_id: B2R2-T-06
+  observed_in:
+  - SRC-024715
+- id: S4B2R2-TERM-007
+  en: intensive lifestyle program
+  en_aliases: []
+  zh_preferred: 强化生活方式干预项目
+  zh_forbidden:
+  - 强化锻炼计划
+  companion_en:
+  - lifestyle modification
+  domain:
+  - study_design
+  source: ClinicalTrials.gov 登记结果（S4 第二批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch2_read2
+  source_file: glossary/pending/s4_batch2_read2_terms.yaml
+  candidate_id: B2R2-T-07
+  observed_in:
+  - SRC-006234
+- id: S4B2R2-TERM-008
+  en: area under curve at steady state
+  en_aliases:
+  - AUCss
+  zh_preferred: 稳态曲线下面积
+  zh_forbidden:
+  - 单次给药曲线下面积
+  companion_en:
+  - AUC0-t
+  - AUC0-inf
+  domain:
+  - pharmacokinetics
+  source: ClinicalTrials.gov 登记结果（S4 第二批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch2_read2
+  source_file: glossary/pending/s4_batch2_read2_terms.yaml
+  candidate_id: B2R2-T-08
+  observed_in:
+  - SRC-014158
+- id: S4B2-TERM-3-001
+  en: best corrected visual acuity
+  en_aliases:
+  - BCVA
+  zh_preferred: 最佳矫正视力
+  zh_forbidden:
+  - 裸眼视力
+  - 视敏度
+  companion_en:
+  - uncorrected visual acuity
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 第二批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch2_read3
+  source_file: glossary/pending/s4_batch2_read3_terms.yaml
+  candidate_id: T-B2-3-01
+  observed_in:
+  - SRC-000777
+  - SRC-014266
+- id: S4B2-TERM-3-002
+  en: sweat chloride
+  en_aliases:
+  - SwCl
+  zh_preferred: 汗氯
+  zh_forbidden:
+  - 血氯
+  companion_en:
+  - serum chloride
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 第二批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch2_read3
+  source_file: glossary/pending/s4_batch2_read3_terms.yaml
+  candidate_id: T-B2-3-02
+  observed_in:
+  - SRC-014240
+- id: S4B2-TERM-3-003
+  en: accumulation ratio
+  en_aliases:
+  - Mean Accumulation Ratio
+  zh_preferred: 蓄积比
+  zh_forbidden:
+  - 积累率
+  companion_en:
+  - accumulation of fluid
+  domain:
+  - clinical_endpoints
+  - stats
+  source: ClinicalTrials.gov 登记结果（S4 第二批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch2_read3
+  source_file: glossary/pending/s4_batch2_read3_terms.yaml
+  candidate_id: T-B2-3-03
+  observed_in:
+  - SRC-004962
+- id: S4B2-TERM-3-004
+  en: closed test procedure
+  en_aliases:
+  - Closed test procedure
+  zh_preferred: 闭合检验程序
+  zh_forbidden:
+  - 封闭试验
+  companion_en:
+  - testing hierarchy
+  domain:
+  - stats
+  source: ClinicalTrials.gov 登记结果（S4 第二批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch2_read3
+  source_file: glossary/pending/s4_batch2_read3_terms.yaml
+  candidate_id: T-B2-3-04
+  observed_in:
+  - SRC-013978
+- id: S4B2-TERM-3-005
+  en: ETDRS letters
+  en_aliases:
+  - ETDRS Letters
+  zh_preferred: ETDRS 视力表字母数
+  zh_forbidden:
+  - ETDRS 评分
+  companion_en:
+  - Early Treatment Diabetic Retinopathy Study
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 第二批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch2_read3
+  source_file: glossary/pending/s4_batch2_read3_terms.yaml
+  candidate_id: T-B2-3-05
+  observed_in:
+  - SRC-000777
+  - SRC-014266
+- id: S4B2R4-TERM-001
+  en: acquired transthyretin amyloidosis
+  en_aliases:
+  - AqTTR
+  zh_preferred: 获得性转甲状腺素蛋白淀粉样变性
+  zh_forbidden:
+  - 遗传性转甲状腺素蛋白淀粉样变性
+  companion_en:
+  - hereditary transthyretin amyloidosis
+  - wild-type transthyretin amyloidosis
+  domain:
+  - disease_names
+  source: JATS 全文（S4 第二批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch2_read4
+  source_file: glossary/pending/s4_batch2_read4_terms.yaml
+  candidate_id: B2R4-T-01
+  observed_in:
+  - SRC-021775
+- id: S4B2R4-TERM-002
+  en: willingness-to-pay
+  en_aliases:
+  - WTP
+  zh_preferred: 支付意愿
+  zh_forbidden:
+  - 愿意付费的患者
+  companion_en:
+  - cost-effectiveness threshold
+  domain:
+  - health_economics
+  source: JATS 全文（S4 第二批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch2_read4
+  source_file: glossary/pending/s4_batch2_read4_terms.yaml
+  candidate_id: B2R4-T-02
+  observed_in:
+  - SRC-017993
+- id: S4B2R4-TERM-003
+  en: standardized mean difference
+  en_aliases:
+  - SMD
+  zh_preferred: 标准化均数差
+  zh_forbidden:
+  - 标准均值误差
+  - 均数差
+  companion_en:
+  - mean difference
+  domain:
+  - stats
+  source: JATS 全文表格（S4 第二批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch2_read4
+  source_file: glossary/pending/s4_batch2_read4_terms.yaml
+  candidate_id: B2R4-T-03
+  observed_in:
+  - SRC-017993
+- id: S4B2R4-TERM-004
+  en: T-type calcium channel inhibitor
+  en_aliases:
+  - T-Type Calcium Channel Inhibitors
+  zh_preferred: T 型钙通道抑制剂
+  zh_forbidden:
+  - T 细胞钙通道抑制剂
+  companion_en:
+  - L-type calcium channel
+  domain:
+  - pharmacology
+  source: JATS 全文标题（S4 第二批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch2_read4
+  source_file: glossary/pending/s4_batch2_read4_terms.yaml
+  candidate_id: B2R4-T-04
+  observed_in:
+  - SRC-009583
+- id: S4B2R4-TERM-005
+  en: medulloblastoma
+  en_aliases: []
+  zh_preferred: 髓母细胞瘤
+  zh_forbidden:
+  - 成神经细胞瘤
+  companion_en:
+  - neuroblastoma
+  - glioblastoma
+  domain:
+  - disease_names
+  source: JATS 全文标题（S4 第二批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch2_read4
+  source_file: glossary/pending/s4_batch2_read4_terms.yaml
+  candidate_id: B2R4-T-05
+  observed_in:
+  - SRC-009583
+- id: S4B2R4-TERM-006
+  en: diabetic ketoacidosis
+  en_aliases:
+  - DKA
+  zh_preferred: 糖尿病酮症酸中毒
+  zh_forbidden:
+  - 糖尿病酮症
+  companion_en:
+  - ketosis
+  - euglycemic diabetic ketoacidosis
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记方案（S4 第二批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch2_read4
+  source_file: glossary/pending/s4_batch2_read4_terms.yaml
+  candidate_id: B2R4-T-06
+  observed_in:
+  - SRC-024804
+- id: S4B2R4-TERM-007
+  en: multifactorial intervention
+  en_aliases: []
+  zh_preferred: 多因素干预
+  zh_forbidden:
+  - 多因子干预
+  - 综合疗法
+  companion_en:
+  - multimodal
+  domain:
+  - study_design
+  source: ClinicalTrials.gov 登记方案（S4 第二批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch2_read4
+  source_file: glossary/pending/s4_batch2_read4_terms.yaml
+  candidate_id: B2R4-T-07
+  observed_in:
+  - SRC-024804
+- id: S4B3R1-TERM-001
+  en: SLE Responder Index
+  en_aliases:
+  - SRI
+  - SLE Responder Index (SRI)
+  - Systemic Lupus Erythematosus Responder Index
+  zh_preferred: SLE 应答指数（SRI）
+  zh_forbidden:
+  - SLE 缓解指数
+  companion_en:
+  - SLEDAI-2K
+  - SELENA-SLEDAI
+  - BILAG
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read1
+  source_file: glossary/pending/s4_batch3_read1_terms.yaml
+  candidate_id: B3R1-T-01
+  observed_in:
+  - SRC-014003
+  - SRC-014020
+  - SRC-014108
+  - SRC-014195
+  - SRC-023200
+- id: S4B3R1-TERM-002
+  en: SELENA-SLEDAI
+  en_aliases:
+  - SELENA SLEDAI
+  - Safety of Estrogens in Lupus Erythematosus National Assessment SLE Disease Activity Index
+  zh_preferred: SELENA-SLEDAI 评分（SLE 疾病活动指数 SELENA 版）
+  zh_forbidden:
+  - 雌激素安全性评估
+  companion_en:
+  - SLEDAI-2K
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read1
+  source_file: glossary/pending/s4_batch3_read1_terms.yaml
+  candidate_id: B3R1-T-02
+  observed_in:
+  - SRC-001258
+- id: S4B3R1-TERM-004
+  en: system organ class
+  en_aliases:
+  - System Organ Class (SOC)
+  zh_preferred: 系统器官分类
+  zh_forbidden:
+  - 标准治疗
+  companion_en:
+  - standard of care
+  - MedDRA
+  domain:
+  - safety
+  source: ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read1
+  source_file: glossary/pending/s4_batch3_read1_terms.yaml
+  candidate_id: B3R1-T-04
+  observed_in:
+  - SRC-001268
+  - SRC-023208
+  - SRC-023239
+- id: S4B3R1-TERM-005
+  en: state of disease control
+  en_aliases: []
+  zh_preferred: 疾病控制状态
+  zh_forbidden:
+  - 疾病控制率
+  companion_en:
+  - disease control rate
+  - DCR
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read1
+  source_file: glossary/pending/s4_batch3_read1_terms.yaml
+  candidate_id: B3R1-T-05
+  observed_in:
+  - SRC-023229
+- id: S4B3R1-TERM-006
+  en: best available therapy
+  en_aliases:
+  - Best Available Therapy (BAT)
+  - BAT
+  zh_preferred: 最佳可用治疗
+  zh_forbidden:
+  - 最佳支持治疗
+  companion_en:
+  - best supportive care
+  - treatment of physician's choice
+  domain:
+  - trial_design
+  source: ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read1
+  source_file: glossary/pending/s4_batch3_read1_terms.yaml
+  candidate_id: B3R1-T-06
+  observed_in:
+  - SRC-013959
+- id: S4B3R1-TERM-007
+  en: clinically significant asthma exacerbation
+  en_aliases:
+  - Clinically Significant Asthma Exacerbations
+  zh_preferred: 有临床意义的哮喘急性加重
+  zh_forbidden:
+  - 严重哮喘急性加重
+  companion_en:
+  - severe asthma exacerbation
+  - asthma exacerbation
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read1
+  source_file: glossary/pending/s4_batch3_read1_terms.yaml
+  candidate_id: B3R1-T-07
+  observed_in:
+  - SRC-013989
+- id: S4B3R1-TERM-008
+  en: reduction in spleen volume
+  en_aliases:
+  - spleen volume reduction
+  - Reduction in Spleen Volume
+  zh_preferred: 脾脏体积缩小
+  zh_forbidden:
+  - 脾长缩小
+  companion_en:
+  - reduction in spleen length
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read1
+  source_file: glossary/pending/s4_batch3_read1_terms.yaml
+  candidate_id: B3R1-T-08
+  observed_in:
+  - SRC-013957
+  - SRC-013959
+- id: S4B3R2-TERM-002
+  en: disease flare
+  en_aliases:
+  - flare
+  zh_preferred: 疾病发作（flare）
+  zh_forbidden:
+  - 复发
+  - 进展
+  companion_en:
+  - relapse
+  - progression
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read2
+  source_file: glossary/pending/s4_batch3_read2_terms.yaml
+  candidate_id: B3R2-T-02
+  observed_in:
+  - SRC-013972
+  - SRC-029633
+- id: S4B3R2-TERM-003
+  en: weight band
+  en_aliases:
+  - Weight Band
+  zh_preferred: 体重段
+  zh_forbidden:
+  - 体重组
+  companion_en:
+  - age band
+  - BMI category
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read2
+  source_file: glossary/pending/s4_batch3_read2_terms.yaml
+  candidate_id: B3R2-T-03
+  observed_in:
+  - SRC-014484
+- id: S4B3R2-TERM-004
+  en: geometric mean
+  en_aliases:
+  - GEOMETRIC_MEAN
+  zh_preferred: 几何均值
+  zh_forbidden:
+  - 平均值
+  - 算术均值
+  companion_en:
+  - arithmetic mean
+  - mean
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read2
+  source_file: glossary/pending/s4_batch3_read2_terms.yaml
+  candidate_id: B3R2-T-04
+  observed_in:
+  - SRC-014220
+  - SRC-014484
+- id: S4B3R2-TERM-005
+  en: prednisone taper
+  en_aliases:
+  - Prednisone Taper
+  zh_preferred: 泼尼松减量（减量疗程）
+  zh_forbidden:
+  - 泼尼松停药
+  companion_en:
+  - prednisone discontinuation
+  - glucocorticoid taper
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read2
+  source_file: glossary/pending/s4_batch3_read2_terms.yaml
+  candidate_id: B3R2-T-05
+  observed_in:
+  - SRC-029633
+- id: S4B3R3-TERM-002
+  en: Pemphigus Disease Area Index
+  en_aliases:
+  - PDAI
+  - Pemphigus Disease Area Index (PDAI)
+  zh_preferred: 天疱疮疾病面积指数
+  zh_forbidden:
+  - 天疱疮严重程度指数
+  companion_en:
+  - Dermatology Life Quality Index
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果和 PubMed 摘要（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read3
+  source_file: glossary/pending/s4_batch3_read3_terms.yaml
+  candidate_id: T-B3-3-02
+  observed_in:
+  - SRC-014128
+  - SRC-015668
+- id: S4B3R3-TERM-003
+  en: clinical cut-off date
+  en_aliases:
+  - CCOD
+  - clinical cut-off date (CCOD)
+  zh_preferred: 临床数据截止日期
+  zh_forbidden:
+  - 临床截止点
+  companion_en:
+  - data cut-off
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read3
+  source_file: glossary/pending/s4_batch3_read3_terms.yaml
+  candidate_id: T-B3-3-03
+  observed_in:
+  - SRC-014128
+- id: S4B3R3-TERM-004
+  en: Amyotrophic Lateral Sclerosis Functional Rating Scale-Revised
+  en_aliases:
+  - ALSFRS-R
+  zh_preferred: 肌萎缩侧索硬化功能评定量表修订版
+  zh_forbidden:
+  - 肌萎缩侧索硬化严重度评分
+  companion_en:
+  - Amyotrophic Lateral Sclerosis Functional Rating Scale
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read3
+  source_file: glossary/pending/s4_batch3_read3_terms.yaml
+  candidate_id: T-B3-3-04
+  observed_in:
+  - SRC-012943
+- id: S4B3R3-TERM-005
+  en: best overall response
+  en_aliases:
+  - BOR
+  - Best Overall Response
+  zh_preferred: 最佳总体缓解
+  zh_forbidden:
+  - 最佳缓解率
+  companion_en:
+  - overall response rate
+  - objective response rate
+  domain:
+  - clinical_endpoints
+  source: ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read3
+  source_file: glossary/pending/s4_batch3_read3_terms.yaml
+  candidate_id: T-B3-3-05
+  observed_in:
+  - SRC-010168
+- id: S4B3R3-TERM-006
+  en: very severe respiratory syncytial virus lower respiratory tract infection
+  en_aliases:
+  - very severe RSV LRTI
+  - very severe RSV-associated lower respiratory tract infection
+  zh_preferred: 极重度呼吸道合胞病毒下呼吸道感染
+  zh_forbidden:
+  - 严重呼吸道合胞病毒下呼吸道感染
+  companion_en:
+  - severe respiratory syncytial virus lower respiratory tract infection
+  domain:
+  - clinical_endpoints
+  - disease
+  source: ClinicalTrials.gov 登记结果和 PubMed 摘要（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read3
+  source_file: glossary/pending/s4_batch3_read3_terms.yaml
+  candidate_id: T-B3-3-06
+  observed_in:
+  - SRC-014257
+  - SRC-004175
+- id: S4B3R3-TERM-007
+  en: wild type population
+  en_aliases:
+  - WT population
+  - wild type (WT)
+  zh_preferred: 野生型人群
+  zh_forbidden:
+  - 未突变人群
+  companion_en:
+  - sensitizing EGFR mutation
+  - ALK translocation
+  domain:
+  - clinical_endpoints
+  - stats
+  source: ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read3
+  source_file: glossary/pending/s4_batch3_read3_terms.yaml
+  candidate_id: T-B3-3-07
+  observed_in:
+  - SRC-014141
+- id: S4B3R3-TERM-008
+  en: prognostic enrichment criteria
+  en_aliases:
+  - prognostic enrichment
+  zh_preferred: 预后富集标准
+  zh_forbidden:
+  - 预后评分标准
+  companion_en:
+  - rapid disease progression
+  domain:
+  - clinical_endpoints
+  - stats
+  source: ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read3
+  source_file: glossary/pending/s4_batch3_read3_terms.yaml
+  candidate_id: T-B3-3-08
+  observed_in:
+  - SRC-012943
+- id: S4B3R4-TERM-001
+  en: triple-class refractory
+  en_aliases:
+  - Triple-class refractory
+  zh_preferred: 三类药物难治
+  zh_forbidden:
+  - 三线难治
+  companion_en:
+  - penta-refractory
+  - relapsed or refractory
+  domain:
+  - disease
+  source: 论文全文表格与 ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read4
+  source_file: glossary/pending/s4_batch3_read4_terms.yaml
+  candidate_id: T-B3-4-01
+  observed_in:
+  - SRC-021431
+- id: S4B3R4-TERM-002
+  en: penta-refractory
+  en_aliases:
+  - Penta-refractory
+  - penta-refractory myeloma
+  zh_preferred: 五药难治
+  zh_forbidden:
+  - 五线难治
+  companion_en:
+  - triple-class refractory
+  domain:
+  - disease
+  source: 论文全文表格与 ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read4
+  source_file: glossary/pending/s4_batch3_read4_terms.yaml
+  candidate_id: T-B3-4-02
+  observed_in:
+  - SRC-021431
+- id: S4B3R4-TERM-003
+  en: paraskeletal plasmacytoma
+  en_aliases:
+  - paraskeletal plasmacytomas
+  - PSK
+  zh_preferred: 骨旁浆细胞瘤
+  zh_forbidden:
+  - 骨骼旁肿瘤
+  companion_en:
+  - extramedullary plasmacytoma
+  domain:
+  - disease
+  source: 论文全文表格与 ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read4
+  source_file: glossary/pending/s4_batch3_read4_terms.yaml
+  candidate_id: T-B3-4-03
+  observed_in:
+  - SRC-021431
+- id: S4B3R4-TERM-004
+  en: extramedullary plasmacytoma
+  en_aliases:
+  - extramedullary plasmacytomas
+  zh_preferred: 髓外浆细胞瘤
+  zh_forbidden:
+  - 骨髓外肿瘤
+  companion_en:
+  - paraskeletal plasmacytoma
+  - extramedullary disease
+  domain:
+  - disease
+  source: 论文全文表格与 ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read4
+  source_file: glossary/pending/s4_batch3_read4_terms.yaml
+  candidate_id: T-B3-4-04
+  observed_in:
+  - SRC-021431
+- id: S4B3R4-TERM-005
+  en: R2-ISS
+  en_aliases:
+  - R2-ISS stage
+  zh_preferred: R2-ISS（第二次修订的国际分期系统）
+  zh_forbidden:
+  - R2 分期
+  companion_en:
+  - ISS
+  - International Staging System
+  domain:
+  - disease
+  source: 论文全文表格与 ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read4
+  source_file: glossary/pending/s4_batch3_read4_terms.yaml
+  candidate_id: T-B3-4-05
+  observed_in:
+  - SRC-021431
+- id: S4B3R4-TERM-006
+  en: GLOBE score
+  en_aliases:
+  - GLOBE risk score
+  zh_preferred: GLOBE 评分
+  zh_forbidden:
+  - 全球评分
+  companion_en:
+  - UK-PBC risk score
+  domain:
+  - stats
+  source: 论文全文表格与 ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read4
+  source_file: glossary/pending/s4_batch3_read4_terms.yaml
+  candidate_id: T-B3-4-06
+  observed_in:
+  - SRC-011902
+- id: S4B3R4-TERM-007
+  en: UK-PBC risk score
+  en_aliases:
+  - UK‐PBC risk score
+  zh_preferred: UK-PBC 风险评分
+  zh_forbidden:
+  - 英国评分
+  companion_en:
+  - GLOBE score
+  domain:
+  - stats
+  source: 论文全文表格与 ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read4
+  source_file: glossary/pending/s4_batch3_read4_terms.yaml
+  candidate_id: T-B3-4-07
+  observed_in:
+  - SRC-011902
+- id: S4B3R4-TERM-008
+  en: Beck Scale for Suicidal Ideation
+  en_aliases:
+  - Beck Scale for Suicide Ideation
+  zh_preferred: 贝克自杀意念量表
+  zh_forbidden:
+  - 贝克抑郁量表
+  companion_en:
+  - Beck Depression Inventory
+  domain:
+  - clinical_endpoints
+  source: 论文全文表格与 ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read4
+  source_file: glossary/pending/s4_batch3_read4_terms.yaml
+  candidate_id: T-B3-4-08
+  observed_in:
+  - SRC-004708
+- id: S4B3R4-TERM-009
+  en: Montgomery-Asberg Depression Scale
+  en_aliases:
+  - Montgomery-Asberg Depression Rating Scale
+  - MADRS
+  zh_preferred: 蒙哥马利-艾斯伯格抑郁量表
+  zh_forbidden:
+  - 蒙哥马利抑郁量表
+  companion_en:
+  - Hamilton Depression Rating Scale
+  domain:
+  - clinical_endpoints
+  source: 论文全文表格与 ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read4
+  source_file: glossary/pending/s4_batch3_read4_terms.yaml
+  candidate_id: T-B3-4-09
+  observed_in:
+  - SRC-004708
+- id: S4B3R4-TERM-010
+  en: hyperostosis
+  en_aliases:
+  - Hyperostosis
+  zh_preferred: 骨质增生
+  zh_forbidden:
+  - 骨质疏松
+  companion_en:
+  - osteoporosis
+  domain:
+  - disease
+  source: 论文全文表格与 ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read4
+  source_file: glossary/pending/s4_batch3_read4_terms.yaml
+  candidate_id: T-B3-4-10
+  observed_in:
+  - SRC-019139
+- id: S4B3R4-TERM-011
+  en: adjudicated atypical femoral fracture
+  en_aliases:
+  - atypical femoral fracture
+  zh_preferred: 经裁定的非典型股骨骨折
+  zh_forbidden:
+  - 典型股骨骨折
+  companion_en:
+  - adjudicated osteonecrosis of the jaw
+  domain:
+  - disease
+  source: 论文全文表格与 ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read4
+  source_file: glossary/pending/s4_batch3_read4_terms.yaml
+  candidate_id: T-B3-4-11
+  observed_in:
+  - SRC-019139
+- id: S4B3R4-TERM-012
+  en: adjudicated osteonecrosis of the jaw
+  en_aliases:
+  - osteonecrosis of the jaw
+  - ONJ
+  zh_preferred: 经裁定的颌骨坏死
+  zh_forbidden:
+  - 颌骨骨折
+  companion_en:
+  - adjudicated atypical femoral fracture
+  domain:
+  - disease
+  source: 论文全文表格与 ClinicalTrials.gov 登记结果（S4 第三批输入包，开发集）
+  tier_level: B_PROMPT_ONLY
+  provenance: s4_pending_merged
+  source_batch: s4_batch3_read4
+  source_file: glossary/pending/s4_batch3_read4_terms.yaml
+  candidate_id: T-B3-4-12
+  observed_in:
+  - SRC-019139
