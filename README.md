@@ -3,10 +3,25 @@
 English | [中文](README.zh-CN.md)
 
 [![tests](https://github.com/oliverde9527/biotrans-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/oliverde9527/biotrans-audit/actions/workflows/ci.yml)
+![license](https://img.shields.io/badge/license-Apache--2.0-blue)
+![python](https://img.shields.io/badge/python-3.10%2B-blue)
+![gate](https://img.shields.io/badge/gate-rule--based%2C%20no%20model%20calls-lightgrey)
 
 A local, rule-based gate that checks English → Chinese translations of clinical-trial and drug-label text, and holds back the paragraphs it cannot trust.
 
-**中文摘要**：大模型翻译临床文本，读起来通顺，却可能把 `mg/kg` 写成 `mg/m²`、把两组的数字对调，或漏掉“无统计学意义”里的“无”。本项目用一套写死的规则逐段比对原文和译文，查数字、单位、否定和术语；有严重问题的段隔离，拿不准的段转人工。目前只有开发集诊断和一次验证集诊断，没有真人评审，正式评测没有运行，所以不说译文质量达到什么程度。
+## What it catches
+
+Five made-up sentence pairs, run through the gate exactly as in [Try it](#try-it-no-model-and-no-data-download). The first translation is faithful; each of the others has one thing changed.
+
+| English source | Chinese translation | What changed | Gate result | Rule that fired |
+|---|---|---|---|---|
+| The ORR was 60% in the treatment group and 20% in the control group. | 治疗组的客观缓解率为60%，对照组为20%。 | nothing | ✅ `PASS` | – |
+| The ORR was 60% in the treatment group and 20% in the control group. | 治疗组的客观缓解率为**20%**，对照组为**60%**。 | arms swapped | ⛔ `HARD_FAIL` | `ARM_VALUE_SWAP` |
+| Patients received 5.4 mg/kg Q3W. | 患者每3周接受 5.4 **mg/m2** 给药。 | unit changed | ⛔ `HARD_FAIL` | `DOSING_UNIT_CONSERVATION`, `VALUE_DIMENSION_UNVERIFIED` |
+| The hazard ratio was 0.68. | 风险比为**0.86**。 | digits swapped | ⛔ `HARD_FAIL` | `NUMERIC_CONSERVATION` |
+| The difference was not statistically significant. | 差异**具有**统计学意义。 | negation lost | ⛔ `HARD_FAIL` | `CLINICAL_LOGIC_NEGATION` |
+
+All five Chinese sentences read smoothly. `PASS` means no rule fired, not that the translation is correct; what the gate still misses is listed under [Limits](#limits).
 
 ## The problem
 
@@ -14,29 +29,34 @@ A bad clinical translation rarely looks bad. It reads smoothly while one unit, o
 
 ## How it works
 
-```
-English source (.txt)
-   |  split into paragraphs, each with a fixed anchor: P001, P002, ...
-   v
-Local translation model  <--  controlled glossary (EN term -> preferred / forbidden ZH)
-   |
-   v
-Alignment check --- a paragraph is missing, extra or empty ---> whole document refused
-   |
-   v
-Rule gate, paragraph by paragraph
-   numbers · units and schedules · values tied to the right arm · negation and
-   statistical qualifiers · comparison direction · controlled terms
-   |
-   +-- HARD_FAIL ................ quarantined
-   +-- WARN needing review ...... held for a person to rule on (logged)
-   +-- PASS / minor WARN ........ released; this means "no rule fired", not "correct"
-   |
-   v
-Report (JSON / HTML) with SHA-256 fingerprints of source, glossary and model settings
+```mermaid
+flowchart TD
+    A["English source (.txt)<br/>split into paragraphs with fixed anchors P001, P002, ..."] --> B["Local translation model"]
+    G["Controlled glossary<br/>EN term → preferred / forbidden ZH"] --> B
+    B --> C{"Alignment check"}
+    C -- "a paragraph is missing, extra or empty" --> X["Whole document refused"]
+    C -- "aligned" --> D["Rule gate, paragraph by paragraph<br/>numbers · units and schedules · values tied to the right arm<br/>negation and statistical qualifiers · comparison direction · controlled terms"]
+    D --> H["HARD_FAIL<br/>quarantined"]
+    D --> W["WARN needing review<br/>held for a person to rule on (logged)"]
+    D --> P["PASS / minor WARN<br/>released: no rule fired, not 'correct'"]
+    H --> R["Report (JSON / HTML)<br/>SHA-256 fingerprints of source, glossary and model settings"]
+    W --> R
+    P --> R
 ```
 
 The gate makes no model calls. The same input gives the same result, and every finding names the rule and the evidence.
+
+## What has been measured
+
+Development set / diagnostic, except the row marked as validation. The machine did the flagging; nobody judged the translations.
+
+| What | Result | Read it as |
+|---|---|---|
+| Three local models plus one control setup, on a computer with 8 GB of GPU memory | 0 failed runs; 15 documents, 184 paragraphs each | the pipeline runs end to end; 12 abstracts and 3 registry results, no drug labels |
+| Paragraphs flagged HARD_FAIL (gate v0.5.2, glossary in the prompt) | Index-Translate-9B 5/184, Qwen3.6-35B-A3B 3/184, Qwen4-35B-A3B 1/184 | machine flags, not a model ranking; the same samples were used to find and to fix rule errors |
+| One run on the validation set with a locked configuration (gate v0.5.4, glossary v0.5, Index-Translate-9B) | 529 documents, 3,261 paragraphs: 141 HARD_FAIL, 341 WARN, 2,779 PASS; 0 of 529 documents failed to process | validation set / diagnostic; machine flags, no human judgment; passed paragraphs were not spot-checked, so how many errors got through is unknown; 526 abstracts and 3 registry results, no drug labels |
+| Two rounds of made-up sentences with swapped numbers, written by a reviewing AI model that had not seen the rules | missed 1 of 6, then 2 of 8 | the gate still leaks; the kind missed in round one was fixed before round two, so the two rounds tested different versions |
+| Agreement between two AI reviewers on "is there a critical error" | Cohen's kappa 0.57 on 60 units; the bar set beforehand was 0.60 | below the bar, so formal scoring was paused; this is not human agreement |
 
 ## Try it (no model and no data download)
 
@@ -95,19 +115,7 @@ python -m biotrans_audit.cli --input your_text.txt --profile index-translate-9b
 python -m pytest -q
 ```
 
-When this copy was exported (25 December 2026): 590 passed, 73 skipped, 6 expected failures, 0 failed. They cover the gate rules (made-up sentence pairs: faithful, wrong, and look-alikes that must stay quiet), alignment, model adapters against a fake server, batch and resume, the hold-out guard, and the scoring code. Tests that need files not published here are skipped and say which file is missing. The expected failures are gate misses already known; they stay in the suite as such. Passing tests say the code does what was written down, not that a translation is right.
-
-## What has been measured
-
-Development set / diagnostic, except the row marked as validation. The machine did the flagging; nobody judged the translations.
-
-| What | Result | Read it as |
-|---|---|---|
-| Three local models plus one control setup, on a computer with 8 GB of GPU memory | 0 failed runs; 15 documents, 184 paragraphs each | the pipeline runs end to end; 12 abstracts and 3 registry results, no drug labels |
-| Paragraphs flagged HARD_FAIL (gate v0.5.2, glossary in the prompt) | Index-Translate-9B 5/184, Qwen3.6-35B-A3B 3/184, Qwen4-35B-A3B 1/184 | machine flags, not a model ranking; the same samples were used to find and to fix rule errors |
-| One run on the validation set with a locked configuration (gate v0.5.4, glossary v0.5, Index-Translate-9B) | 529 documents, 3,261 paragraphs: 141 HARD_FAIL, 341 WARN, 2,779 PASS; 0 of 529 documents failed to process | validation set / diagnostic; machine flags, no human judgment; passed paragraphs were not spot-checked, so how many errors got through is unknown; 526 abstracts and 3 registry results, no drug labels |
-| Two rounds of made-up sentences with swapped numbers, written by a reviewing AI model that had not seen the rules | missed 1 of 6, then 2 of 8 | the gate still leaks; the kind missed in round one was fixed before round two, so the two rounds tested different versions |
-| Agreement between two AI reviewers on "is there a critical error" | Cohen's kappa 0.57 on 60 units; the bar set beforehand was 0.60 | below the bar, so formal scoring was paused; this is not human agreement |
+When this copy was exported (27 December 2026): 590 passed, 73 skipped, 6 expected failures, 0 failed. They cover the gate rules (made-up sentence pairs: faithful, wrong, and look-alikes that must stay quiet), alignment, model adapters against a fake server, batch and resume, the hold-out guard, and the scoring code. Tests that need files not published here are skipped and say which file is missing. The expected failures are gate misses already known; they stay in the suite as such. Passing tests say the code does what was written down, not that a translation is right.
 
 ## Limits
 
