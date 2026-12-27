@@ -107,6 +107,8 @@ python -m biotrans_audit.cli --input your_text.txt --profile index-translate-9b
 
 [`examples/`](examples/) shows a finished reading page and audit page built from one ClinicalTrials.gov record (data as processed on 17 December 2026), excerpted and translated under that site's terms. It was written by an AI model, not by this program.
 
+[`examples/cra_practice/`](examples/cra_practice/) holds two practice samples on made-up data: four translation errors in patient-facing material ([English](examples/cra_practice/ICF-PATIENT-PROOFREAD.en.md), [中文](examples/cra_practice/ICF-PATIENT-PROOFREAD.zh.md)), two of which the rule gate misses, and a small site document and reconciliation checker ([English](examples/cra_practice/SITE-TRACKER-SAMPLE.en.md), [中文](examples/cra_practice/SITE-TRACKER-SAMPLE.zh.md)). Neither is clinical monitoring.
+
 [`WALKTHROUGH.md`](WALKTHROUGH.md) follows nine more made-up sentences from the finding back to the rule and the glossary entry, including two known misses.
 
 ## Tests

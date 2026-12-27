@@ -1,6 +1,6 @@
 {
- "generated_at_utc": "2026-12-27T01:59:18Z",
- "allowlist_sha256": "4e627d53eb9bd7d432ca5db9311742cb245bfcc9ed482314d3bbc317aec4a5c2",
+ "generated_at_utc": "2026-12-27T04:06:19Z",
+ "allowlist_sha256": "def55d8f4cfc167ba8e4a6fa0df75f9c079d6c586a77ce94027741d557e14852",
  "ready": true,
  "scrub": {
   "identifier_replacements": 2,
@@ -35,11 +35,11 @@
   },
   {
    "path": "README.md",
-   "sha256": "8bc97cf602bc600baca5b45eb8f622dad281ac4f9e16417c75db7b8e0d276b3b"
+   "sha256": "1cc3bfc36390f8aa2a9747b797b535952ef7d9023a43c37222c2bc9caee7118b"
   },
   {
    "path": "README.zh-CN.md",
-   "sha256": "78042ec74f16e4f58126c40a8a824c07513f385d7f760b3d48f08aba0831d3dc"
+   "sha256": "cdcfd53372aca1c9a328fe2f32e735baa05cfa3cb8729ac385215e0d6e767ad9"
   },
   {
    "path": "REUSE.toml",
@@ -64,6 +64,22 @@
   {
    "path": "examples/README.md",
    "sha256": "6cf6060d06406a63800e455b63932b4a6af4ff0be9f087e25cc03ab13057a419"
+  },
+  {
+   "path": "examples/cra_practice/ICF-PATIENT-PROOFREAD.en.md",
+   "sha256": "cc048b81163c766a2ff3b7481dcd00e91807b736669dc473418d084072a21ded"
+  },
+  {
+   "path": "examples/cra_practice/ICF-PATIENT-PROOFREAD.zh.md",
+   "sha256": "952d9e6eb09d21d765e3ab7cff78cb785c447c430524d7dfb74b8470b7cb96f4"
+  },
+  {
+   "path": "examples/cra_practice/SITE-TRACKER-SAMPLE.en.md",
+   "sha256": "7985e6b0a74b0aa478f95c77f73b706f52d8a32cce6db038dda989fa0a437f58"
+  },
+  {
+   "path": "examples/cra_practice/SITE-TRACKER-SAMPLE.zh.md",
+   "sha256": "e6fd370c0350eaf414be9d8445a05bd15a321d9b46ec0e2a0ca512c54b5d85dc"
   },
   {
    "path": "glossary/abbrev_senses_v0.5.yaml",
@@ -218,6 +234,10 @@
    "sha256": "8e65501ec4ca928f76da3953317a01bd55e68e15d370c697c88a8224ecdb351d"
   },
   {
+   "path": "tests/test_site_tracker.py",
+   "sha256": "baf847a47bf3183a45c91dd3bf18364c91c87799db658db65916a4098520f3e9"
+  },
+  {
    "path": "tests/test_split_guard_metadata_only.py",
    "sha256": "4cbef175cb5cff52e239dbc1a58c69849a70211eb0dfa0cc6f93387c6eb60bbd"
   },
@@ -268,6 +288,14 @@
   {
    "path": "tests/test_translator_cli_decoding.py",
    "sha256": "e9bb1a378b9821fe51d6b22285dec6a182bab4022bb7ff47339c6ebeb5562e49"
+  },
+  {
+   "path": "tools/site_tracker/__init__.py",
+   "sha256": "247257b55be195f2bbdc65c8433208262da95aac2e317746bcf13f9da83463c1"
+  },
+  {
+   "path": "tools/site_tracker/tracker.py",
+   "sha256": "072713bb93cf7701f8717319d69e13f69e8f7ec9e05713be00f0245c9439669a"
   },
   {
    "path": "walkthrough.py",

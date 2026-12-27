@@ -76,6 +76,8 @@ python -m biotrans_audit.cli --input your_text.txt --profile index-translate-9b
 
 [`examples/`](examples/) 里有一份做好的研读页和审计页，取自一条 ClinicalTrials.gov 记录（数据处理日期 2026-12-17），按该站条款使用，做了摘录和翻译。它由 AI 模型撰写，不是本程序的输出。
 
+[`examples/cra_practice/`](examples/cra_practice/) 里有两份用自编数据做的练习样板：面向受试者材料的四处翻译错误（[中文](examples/cra_practice/ICF-PATIENT-PROOFREAD.zh.md)、[English](examples/cra_practice/ICF-PATIENT-PROOFREAD.en.md)），其中两处规则门禁会漏；以及一个研究中心文件与对账检查的小程序（[中文](examples/cra_practice/SITE-TRACKER-SAMPLE.zh.md)、[English](examples/cra_practice/SITE-TRACKER-SAMPLE.en.md)）。两份都不是临床监查。
+
 ## 测试
 
 ```bash
