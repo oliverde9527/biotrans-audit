@@ -3,7 +3,7 @@
 [English](README.md) | 中文
 
 [![tests](https://github.com/oliverde9527/biotrans-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/oliverde9527/biotrans-audit/actions/workflows/ci.yml)
-![license](https://img.shields.io/badge/license-Apache--2.0-blue)
+![license](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 
 **检查临床试验文本英译中的规则门禁。** 它找的是读着通顺的错误：数字换了、单位变了、“无”字丢了。拿不准的段落会被拦下，每条发现都写明是哪条规则、证据是什么。
@@ -97,4 +97,4 @@ python -m biotrans_audit.cli --input your_text.txt --profile index-translate-9b
 
 规则、测试和文档由 AI 编码代理在一位项目负责人主持下编写。
 
-许可：Apache-2.0。
+许可：主体为 GPL-3.0（仅 3.0 版）；`tools/`、`scripts/` 下的小工具和 `walkthrough.py` 为 MIT，见 [`REUSE.toml`](REUSE.toml)。2026 年 12 月 27 日及之前的版本（到提交 `fa12743`）按 Apache-2.0 发布。

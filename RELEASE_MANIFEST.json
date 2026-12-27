@@ -1,6 +1,6 @@
 {
- "generated_at_utc": "2026-12-27T09:35:54Z",
- "allowlist_sha256": "9cd91a7c5066988e120d69ba7ff88200fbf8d30a698d838981b4690d48f94c70",
+ "generated_at_utc": "2026-12-27T12:56:21Z",
+ "allowlist_sha256": "02a68d176e5271ea88829a50c72d66a314a2c89a2e8bcebeaba1e9510dcdf8a5",
  "ready": true,
  "scrub": {
   "identifier_replacements": 2,
@@ -15,7 +15,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "8b2f002956d1e31870a3774378d5cff8f13184af6efb887f93af9fce5307c344"
+   "sha256": "5faa1c05a3064365279ed69f02507024793f4b76d54ee1261575c75d4d215988"
   },
   {
    "path": "INVARIANTS.md",
@@ -23,27 +23,31 @@
   },
   {
    "path": "LICENSE",
-   "sha256": "b444127f70a364a02da0de03f20fe2659d9cd07d2059ca0632f594d6451341fe"
+   "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
   },
   {
-   "path": "LICENSES/Apache-2.0.txt",
-   "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   "path": "LICENSES/GPL-3.0-only.txt",
+   "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
   },
   {
    "path": "LICENSES/LicenseRef-ClinicalTrials.gov-Terms.txt",
    "sha256": "efbf2068d22b03165fc268aedbc5e5919e9e1d2fa02fa299555c1c38c1a15d86"
   },
   {
+   "path": "LICENSES/MIT.txt",
+   "sha256": "459c75b28d508c78e9a4599e1c7298ffeae0996987e32f31ef88eac6f1f3a16e"
+  },
+  {
    "path": "README.md",
-   "sha256": "3b7ec2b52203d6fb9e4cc7dca480eaa5e53033059a822aac1df7eb1aa00f925a"
+   "sha256": "e51420b21f117522851145604d874155208aee0264f7f9374dddcb4c401500fc"
   },
   {
    "path": "README.zh-CN.md",
-   "sha256": "ad624daa9814f1d7c103f7b69324ef803211e9cd2fcc8ecd3038ce5a25084b96"
+   "sha256": "348bb615eac427e1fb6f841e921c5d24fb4c63582caa8198a4787c3149590b76"
   },
   {
    "path": "REUSE.toml",
-   "sha256": "fe565b4c6b76d1499737b0c4569706e9d45ee614f95620d52249ed983175d329"
+   "sha256": "bd27f2a7e0a2f730a8a8967003e7d04e01c125b245d05dbb2c109daecb354f8c"
   },
   {
    "path": "WALKTHROUGH.md",

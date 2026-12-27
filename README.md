@@ -3,7 +3,7 @@
 English | [中文](README.zh-CN.md)
 
 [![tests](https://github.com/oliverde9527/biotrans-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/oliverde9527/biotrans-audit/actions/workflows/ci.yml)
-![license](https://img.shields.io/badge/license-Apache--2.0-blue)
+![license](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![gate](https://img.shields.io/badge/gate-rule--based%2C%20no%20model%20calls-lightgrey)
 
@@ -98,4 +98,4 @@ It is generated from a private working repository by an allowlist export, so eac
 
 The rules, tests and documents were written with AI coding agents under one project lead.
 
-License: Apache-2.0.
+License: GPL-3.0-only for the main body; MIT for the small tools under `tools/` and `scripts/` and for `walkthrough.py`. See [`REUSE.toml`](REUSE.toml). Releases up to 27 December 2026 (commit `fa12743`) were published under Apache-2.0.

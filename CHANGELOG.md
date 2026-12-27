@@ -5,6 +5,10 @@ Nothing here is a statement about translation quality; no person has reviewed th
 
 ## Unreleased
 
+### Licence change (27 December)
+
+- Licence changed from Apache-2.0 to GPL-3.0-only for the main body and MIT for the small tools and scripts. Releases up to commit `fa12743` remain available under Apache-2.0.
+
 ### Results page and practice samples (27 December)
 
 - New: `docs/PLAN-C-RESULTS.en.md` and `.zh.md`, three attempts to reduce translation errors. None met the standard set beforehand. Development set, judged by models only.

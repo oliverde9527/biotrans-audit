@@ -1,16 +1,24 @@
 # Licence labelling for the public release (REUSE Specification 3.3). Checked with `reuse lint` on the exported tree.
+# Main body: GPL-3.0-only. Small tools and scripts: MIT. Releases up to 27 December 2026 (commit fa12743) were Apache-2.0.
 version = 1
 
 [[annotations]]
 path = "**"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 BioTrans-Audit Contributors"
-SPDX-License-Identifier = "Apache-2.0"
+SPDX-License-Identifier = "GPL-3.0-only"
 
-# Pages built from one ClinicalTrials.gov record: our excerpting, translation and layout are Apache-2.0;
+# Stand-alone tools and scripts.
+[[annotations]]
+path = ["tools/**", "scripts/**", "walkthrough.py", "docs/public/walkthrough.py"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 BioTrans-Audit Contributors"
+SPDX-License-Identifier = "MIT"
+
+# Pages built from one ClinicalTrials.gov record: our excerpting, translation and layout are GPL-3.0-only;
 # the underlying registry data stays under that site's terms.
 [[annotations]]
 path = "examples/NCT04601857/**"
 precedence = "override"
 SPDX-FileCopyrightText = "2026 BioTrans-Audit Contributors"
-SPDX-License-Identifier = "Apache-2.0 AND LicenseRef-ClinicalTrials.gov-Terms"
+SPDX-License-Identifier = "GPL-3.0-only AND LicenseRef-ClinicalTrials.gov-Terms"
