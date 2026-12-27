@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-27T04:06:19Z",
+ "generated_at_utc": "2026-12-27T04:21:39Z",
  "allowlist_sha256": "def55d8f4cfc167ba8e4a6fa0df75f9c079d6c586a77ce94027741d557e14852",
  "ready": true,
  "scrub": {
@@ -35,11 +35,11 @@
   },
   {
    "path": "README.md",
-   "sha256": "1cc3bfc36390f8aa2a9747b797b535952ef7d9023a43c37222c2bc9caee7118b"
+   "sha256": "47795cefe773267b9abd1aad67ff609b87575825b574c262a405a688e8f57747"
   },
   {
    "path": "README.zh-CN.md",
-   "sha256": "cdcfd53372aca1c9a328fe2f32e735baa05cfa3cb8729ac385215e0d6e767ad9"
+   "sha256": "b17f0c01675c275caa798afd148c5dd37ea7c4788c9c7a40f7395714fd288457"
   },
   {
    "path": "REUSE.toml",
