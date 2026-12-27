@@ -1,6 +1,6 @@
 {
- "generated_at_utc": "2026-12-27T04:21:39Z",
- "allowlist_sha256": "def55d8f4cfc167ba8e4a6fa0df75f9c079d6c586a77ce94027741d557e14852",
+ "generated_at_utc": "2026-12-27T09:35:54Z",
+ "allowlist_sha256": "9cd91a7c5066988e120d69ba7ff88200fbf8d30a698d838981b4690d48f94c70",
  "ready": true,
  "scrub": {
   "identifier_replacements": 2,
@@ -15,7 +15,7 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "b6262e572d0b1b78beeb5f1b665660fbc358148693e1ecad79e57c1a5144bee1"
+   "sha256": "8b2f002956d1e31870a3774378d5cff8f13184af6efb887f93af9fce5307c344"
   },
   {
    "path": "INVARIANTS.md",
@@ -35,11 +35,11 @@
   },
   {
    "path": "README.md",
-   "sha256": "47795cefe773267b9abd1aad67ff609b87575825b574c262a405a688e8f57747"
+   "sha256": "3b7ec2b52203d6fb9e4cc7dca480eaa5e53033059a822aac1df7eb1aa00f925a"
   },
   {
    "path": "README.zh-CN.md",
-   "sha256": "b17f0c01675c275caa798afd148c5dd37ea7c4788c9c7a40f7395714fd288457"
+   "sha256": "ad624daa9814f1d7c103f7b69324ef803211e9cd2fcc8ecd3038ce5a25084b96"
   },
   {
    "path": "REUSE.toml",
@@ -48,6 +48,14 @@
   {
    "path": "WALKTHROUGH.md",
    "sha256": "aa68058726f49213319c542e36f2438d76a8756402b9db71d2a7f84f9fa4d7e1"
+  },
+  {
+   "path": "docs/PLAN-C-RESULTS.en.md",
+   "sha256": "a58011ab1489d1571d8e8c0420178f7b96f5d93dd925a74ab09e76925c5c73ea"
+  },
+  {
+   "path": "docs/PLAN-C-RESULTS.zh.md",
+   "sha256": "e6b2c453b85321f5d6be90cf0e9546d3f958eb88797c1ff1c3cec49e4e63b09f"
   },
   {
    "path": "examples/NCT04601857/anchor_table.csv",
@@ -115,7 +123,7 @@
   },
   {
    "path": "scripts/build_human_eval_html.py",
-   "sha256": "90f57b3d1df6839d68d038c55bc670c2ee94fd8282af31b64cbff8eca885613f"
+   "sha256": "841ea13da8f7c0cf8b683f89e3c2060cfaf57aaba630c5f7eaee0338ccba7c1e"
   },
   {
    "path": "src/biotrans_audit/__init__.py",

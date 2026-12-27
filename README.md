@@ -53,6 +53,7 @@ All figures are machine flags. Nobody judged the translations, so none of these 
 | Blind test of the number rules: made-up sentences written by an AI model that had not seen the rules | missed 1 of 6, then 2 of 8 after a fix. The gate still leaks. |
 | Agreement of two AI reviewers on "is there a critical error" (development set) | Cohen's kappa 0.57 on 60 units, below the 0.60 set beforehand, so formal scoring was paused. |
 | Behind this repository, not published: values extracted by a language model from 181 trial families and traced back to their source by script; no person checked them one by one (development set) | 18,116 values: 16,882 located, 189 derived, 784 pending, 261 rejected. "Located" means the number was found at the cited place, not that population, time point and denominator were checked. |
+| Three attempts to reduce translation errors, on 32 self-selected development-set paragraphs, judged by models only | None met the standard set beforehand; the current prompt stays. [Comparison table](docs/PLAN-C-RESULTS.en.md) |
 
 ## Try it
 

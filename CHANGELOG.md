@@ -5,6 +5,12 @@ Nothing here is a statement about translation quality; no person has reviewed th
 
 ## Unreleased
 
+### Results page and practice samples (27 December)
+
+- New: `docs/PLAN-C-RESULTS.en.md` and `.zh.md`, three attempts to reduce translation errors. None met the standard set beforehand. Development set, judged by models only.
+- New: `examples/cra_practice/`, two practice samples on made-up data, and `tools/site_tracker/` with its tests.
+- Front pages rewritten to be shorter.
+
 ### Gate v0.5.4 and glossary v0.5 (25 December): candidates, not final
 
 - Fixed: the glossary used to force one meaning on abbreviations that have several ("OS" in an eye study became "overall survival"). A meaning spelled out in the document now comes first; where the meaning stays open, the prompt no longer forces a rendering.

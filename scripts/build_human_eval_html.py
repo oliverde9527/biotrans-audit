@@ -33,6 +33,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+if (ROOT / "src/biotrans_audit/path_guard.py").is_file():  # refuses and logs protected paths; not part of the public release
+    from biotrans_audit import path_guard
+    path_guard.install_default()
 from biotrans_audit.segmenter import segment_file  # noqa: E402
 
 
